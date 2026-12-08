@@ -1,4 +1,5 @@
 import { HistoryStatus, Play } from '@/types/playHistory'
+import { FirstPlay } from '@/types/statsSource'
 import { uniqBy } from 'lodash'
 import {
   getHistoryFilePath,
@@ -6,6 +7,7 @@ import {
   readHistoryFile,
   writeHistoryFile,
 } from './playHistoryFile'
+import { correctTitles, getItemKey, getTitlesVersion } from './playTitles'
 
 export type PlaysPage = {
   plays: Play[]
@@ -23,6 +25,18 @@ export type HistoryReader = {
   readPage: (cursor?: string) => Promise<PlaysPage | null>
   // When the history's first play started, for the progress
   getFirstPlayAt: () => Promise<number | null>
+  // True when the plays' rating keys are the media server's in the settings,
+  // so an item's title can be looked up by them
+  hasOwnRatingKeys?: boolean
+}
+
+// The store's plays with their items' current titles, worked out once for
+// each change to the plays or to the titles looked up
+type TitledPlays = {
+  from: Play[]
+  count: number
+  titlesVersion: number
+  plays: Play[]
 }
 
 type PlaysWaiter = {
@@ -50,6 +64,7 @@ type PlayStore = {
   toppedUpAt: number
   topUp: Promise<void> | null
   rebuildAt: number
+  titled: TitledPlays | null
 }
 
 type HistoryState = {
@@ -122,7 +137,31 @@ function createPlayStore(
     topUp: null,
     rebuildAt: now + FULL_REFRESH,
     ...snapshot,
+    titled: null,
   }
+}
+
+// A read adds pages to the same array, and a top-up replaces it
+function getTitledPlays(store: PlayStore): Play[] {
+  const { titled, plays } = store
+  const titlesVersion = getTitlesVersion()
+
+  if (
+    titled?.from === plays &&
+    titled.count === plays.length &&
+    titled.titlesVersion === titlesVersion
+  ) {
+    return titled.plays
+  }
+
+  store.titled = {
+    from: plays,
+    count: plays.length,
+    titlesVersion,
+    plays: correctTitles(store.key, plays, !!store.reader.hasOwnRatingKeys),
+  }
+
+  return store.titled.plays
 }
 
 // A store that was dropped or replaced stops reading
@@ -598,7 +637,9 @@ export async function readHistories(
 
   // A play counts in the period it started in.
   return stores.map((store, i) =>
-    hasPlays[i] ? store.plays.filter((play) => play.startedAt >= since) : [],
+    hasPlays[i]
+      ? getTitledPlays(store).filter((play) => play.startedAt >= since)
+      : [],
   )
 }
 
@@ -841,7 +882,11 @@ export async function dropStaleHistories(
 
 // The plays in memory of the histories, without waiting for any read
 export function getStoredPlays(keys: string[]): Play[] {
-  return keys.flatMap((key) => state.stores.get(key)?.plays ?? [])
+  return keys.flatMap((key) => {
+    const store = state.stores.get(key)
+
+    return store ? getTitledPlays(store) : []
+  })
 }
 
 // Each history's plays in memory only when every key has already been read
@@ -860,8 +905,45 @@ export function getCompleteStoredPlays(keys: string[]): Play[][] | null {
       return null
     }
 
-    plays.push(store.plays)
+    plays.push(getTitledPlays(store))
   }
 
   return plays
+}
+
+// A user's first play, which the source finds on its own, with the title its
+// item has in the histories in memory. A rating key only finds the item in a
+// history whose rating keys are the media server's.
+export function withStoredTitle(firstPlay: FirstPlay | null): FirstPlay | null {
+  const itemKey = firstPlay?.play && getItemKey(firstPlay.play)
+
+  if (!firstPlay?.play || !itemKey) {
+    return firstPlay
+  }
+
+  for (const store of state.stores.values()) {
+    if (itemKey.startsWith('rating:') && !store.reader.hasOwnRatingKeys) {
+      continue
+    }
+
+    const stored = getTitledPlays(store).find(
+      (play) => getItemKey(play) === itemKey,
+    )
+
+    if (stored) {
+      // Another episode of the show only has the show's title to give
+      const play =
+        stored.mediaType === 'movie'
+          ? { ...firstPlay.play, title: stored.title, year: stored.year }
+          : { ...firstPlay.play, showTitle: stored.showTitle }
+
+      return {
+        ...firstPlay,
+        title: play.showTitle || play.artistName || play.title,
+        play,
+      }
+    }
+  }
+
+  return firstPlay
 }

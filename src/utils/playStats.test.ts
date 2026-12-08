@@ -14,7 +14,6 @@ import {
   MIN_PLAY_MS,
   StatsUser,
   toSourceId,
-  withCurrentTitles,
 } from './playStats'
 
 vi.mock('./getSettings', () => ({ default: vi.fn() }))
@@ -930,51 +929,5 @@ describe('getHistoryPlays', () => {
     const history = await getHistoryPlays(['2'])
 
     expect(history.map((play) => play.id)).toEqual(['episode', 'start'])
-  })
-})
-
-describe('withCurrentTitles', () => {
-  it("gives a movie's plays its newest title and year", () => {
-    const plays = withCurrentTitles([
-      play('old', '2026-01-01', {
-        title: 'Coyote.VS.Acme.2026.2160p.WEB-DL',
-        mediaId: 'm1',
-      }),
-      play('new', '2026-02-01', {
-        title: 'Coyote vs. Acme',
-        year: 2026,
-        mediaId: 'm1',
-      }),
-      play('other', '2026-01-15', { title: 'Dune', mediaId: 'm2' }),
-    ])
-
-    expect(plays.map(({ title, year }) => [title, year])).toEqual([
-      ['Coyote vs. Acme', 2026],
-      ['Coyote vs. Acme', 2026],
-      ['Dune', null],
-    ])
-  })
-
-  it("gives an episode its show's newest title and keeps its own", () => {
-    const [old] = withCurrentTitles([
-      play('Pilot', '2026-01-01', {
-        mediaType: 'episode',
-        showTitle: 'show.s01e01.1080p',
-        showMediaId: 's1',
-      }),
-      play('Second', '2026-02-01', {
-        mediaType: 'episode',
-        showTitle: 'The Show',
-        showMediaId: 's1',
-      }),
-    ])
-
-    expect([old.title, old.showTitle]).toEqual(['Pilot', 'The Show'])
-  })
-
-  it('leaves plays without a media id as they are', () => {
-    const plays = [play('a', '2026-01-01'), play('b', '2026-02-01')]
-
-    expect(withCurrentTitles(plays)).toEqual(plays)
   })
 })

@@ -216,6 +216,7 @@ export function getTautulliHistoryReaders(
       key: `${keyPrefix}${section_id}`,
       readPage: (cursor) => fetchPlaysPage(section_id, cursor),
       getFirstPlayAt: () => getFirstPlayAt(section_id),
+      hasOwnRatingKeys: true,
     }))
 }
 

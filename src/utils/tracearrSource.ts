@@ -24,6 +24,7 @@ import { SourceMediaData } from './getMediaAdditionalData'
 import getSettings from './getSettings'
 import { fetchMediaServerId } from './mediaServer'
 import { getMediaServerUrl } from './mediaServerName'
+import { withStoredTitle } from './playHistory'
 import {
   createPlayStats,
   filterPlays,
@@ -169,7 +170,8 @@ const tracearrSource: StatsSource = {
   checkPlexOwner,
   getActivity: getTracearrActivity,
   getInactiveUser: getTracearrInactiveUser,
-  getFirstPlay: getTracearrFirstPlay,
+  getFirstPlay: async (userId) =>
+    withStoredTitle(await getTracearrFirstPlay(userId)),
   getHistoryReaders: async () => getTracearrHistoryReaders(),
   isReachable: isTracearrReachable,
   getSnapshotKey: getTracearrKey,
