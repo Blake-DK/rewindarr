@@ -23,6 +23,24 @@ describe('getTopMovieTmdbIds', () => {
 
     expect(getTopMovieTmdbIds(plays, 2)).toEqual([3, 2])
   })
+
+  it("tops up from the viewer's earlier films, most watched first", () => {
+    const play = (tmdbId: number, durationMs: number) => ({
+      mediaType: 'movie' as const,
+      tmdbId,
+      durationMs,
+    })
+
+    expect(
+      getTopMovieTmdbIds([play(1, 10), play(2, 20)], 4, [
+        play(1, 10),
+        play(2, 20),
+        play(3, 5),
+        play(4, 50),
+        play(5, 1),
+      ]),
+    ).toEqual([2, 1, 4, 3])
+  })
 })
 
 describe('seededShuffle', () => {

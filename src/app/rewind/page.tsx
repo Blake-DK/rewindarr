@@ -80,7 +80,11 @@ import {
   getRewindViewHref,
   RewindView,
 } from '@/utils/rewindView'
-import { getTopMovieTmdbIds, seededShuffle } from '@/utils/soundtrackPool'
+import {
+  getTopMovieTmdbIds,
+  seededShuffle,
+  SOUNDTRACK_POOL,
+} from '@/utils/soundtrackPool'
 import {
   getActiveUsers,
   getHistoryProgress,
@@ -617,7 +621,12 @@ async function getRewind(
       getPlexTrackUrl(settings, track?.ratingKey),
       getPreview(toSongItem(track)),
     ].filter((url) => url !== null)
-  const movieTmdbIds = getTopMovieTmdbIds(plays)
+  // Topped up from before the period when it has fewer films
+  const movieTmdbIds = getTopMovieTmdbIds(
+    plays,
+    SOUNDTRACK_POOL,
+    allPlays ?? [],
+  )
   const backingSongs = await backingSongsRequest
   // The viewer's films' scores, their top shows' when they watched no films
   const soundtrackItems = movieTmdbIds.length
