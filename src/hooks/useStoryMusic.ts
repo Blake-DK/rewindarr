@@ -666,7 +666,7 @@ export default function useStoryMusic({
     }
   }, [])
 
-  return { unlock }
+  return { unlock, current }
 }
 
 export function pickPlayerSlot<

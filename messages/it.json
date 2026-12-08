@@ -584,6 +584,7 @@
     "pageTitleEdition": "Il Rewind {year} di {name}",
     "Stories": {
       "watchedOn": "Visto il {date}",
+      "nowPlayingFilm": "{title} · visto il {date}",
       "goToStory": "Vai alla storia {index}",
       "previous": "Precedente",
       "next": "Successivo",

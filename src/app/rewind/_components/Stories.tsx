@@ -17,6 +17,7 @@ import {
   ChevronRightIcon,
   PauseIcon,
   PlayIcon,
+  MusicalNoteIcon,
   SpeakerWaveIcon,
   SpeakerXMarkIcon,
 } from '@heroicons/react/24/outline'
@@ -226,23 +227,32 @@ export default function Stories({
         !!story.stepMusic?.some(({ music }) => music.length > 0),
     )
   const waitForInteraction = useCallback(() => setIsSoundBlocked(true), [])
-  // The phone's Now Playing names the film a soundtrack is from
-  const getNowPlaying = useCallback(
-    (url: string) => {
-      const film = soundtracks?.[url]
+  // The film a soundtrack is from, under the controls and in the phone's
+  // Now Playing
+  const getFilm = useCallback(
+    (url: string | null) => {
+      const film = url ? soundtracks?.[url] : undefined
 
       return film
         ? {
             title: film.title,
-            artist: t('watchedOn', {
-              date: format.dateTime(film.watchedAt, { dateStyle: 'long' }),
-            }),
+            date: format.dateTime(film.watchedAt, { dateStyle: 'long' }),
           }
         : null
     },
-    [soundtracks, t, format],
+    [soundtracks, format],
   )
-  const { unlock } = useStoryMusic({
+  const getNowPlaying = useCallback(
+    (url: string) => {
+      const film = getFilm(url)
+
+      return film
+        ? { title: film.title, artist: t('watchedOn', { date: film.date }) }
+        : null
+    },
+    [getFilm, t],
+  )
+  const { unlock, current: currentTrack } = useStoryMusic({
     sources: getStepMusic(
       currentStory?.music ?? NO_MUSIC,
       currentStory?.stepMusic ?? NO_STEP_MUSIC,
@@ -411,6 +421,7 @@ export default function Stories({
   }, [isSoundOn, unlockMusic])
   // Music that waits for a click shows as off, so the button starts it
   const isSoundAudible = isSoundOn && !isSoundBlocked
+  const playingFilm = isSoundAudible ? getFilm(currentTrack) : null
   const toggleSound = useCallback(() => {
     const isOn = !isSoundAudible
 
@@ -844,6 +855,19 @@ export default function Stories({
             </div>
           )}
         </div>
+        {/* Kept the same height while there's music, so nothing moves */}
+        {hasMusic && (
+          <p className='mt-2 flex h-4 items-center justify-center gap-1.5 text-xs text-neutral-400'>
+            {playingFilm && (
+              <>
+                <MusicalNoteIcon className='size-3.5 shrink-0' />
+                <span className='truncate'>
+                  {t('nowPlayingFilm', playingFilm)}
+                </span>
+              </>
+            )}
+          </p>
+        )}
 
         <div className='sr-only' aria-live='polite' aria-atomic='true'>
           {announcement}

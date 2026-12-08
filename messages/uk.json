@@ -584,6 +584,7 @@
     "pageTitleEdition": "Rewind {year}: {name}",
     "Stories": {
       "watchedOn": "Переглянуто {date}",
+      "nowPlayingFilm": "{title} · переглянуто {date}",
       "goToStory": "Перейти до історії {index}",
       "previous": "Назад",
       "next": "Далі",
