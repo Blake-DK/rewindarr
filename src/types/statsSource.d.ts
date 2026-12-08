@@ -227,6 +227,10 @@ export type TasteMatch = {
   score: number
   // The genres that make them alike, the most alike first
   genres: string[]
+  // The shows both watched, the most watched between them first
+  sharedShows: string[]
+  // Their time on those shows, both of them together, in seconds
+  sharedDuration: number
 }
 
 // Music has no genres to look up, so only movies and shows rank them.

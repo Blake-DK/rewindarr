@@ -221,10 +221,39 @@ function getSharedGenres(
     .map(([key]) => names.get(key) ?? key)
 }
 
+// The shows two users both watched, the most time between them first, and
+// that time
+export function getSharedShows(
+  titles: WatchedTitle[],
+  identityId: string,
+  otherId: string,
+): Pick<TasteMatch, 'sharedShows' | 'sharedDuration'> {
+  const shared = orderBy(
+    titles.filter(
+      (title) =>
+        title.type === 'tv' &&
+        title.durations[identityId] &&
+        title.durations[otherId],
+    ),
+    (title) => title.durations[identityId] + title.durations[otherId],
+    'desc',
+  )
+
+  return {
+    sharedShows: shared.map((title) => title.item.title),
+    sharedDuration: sumBy(
+      shared,
+      (title) => title.durations[identityId] + title.durations[otherId],
+    ),
+  }
+}
+
 export function findTasteMatch(
   titles: GenredTitle[],
   identityId: string,
   candidates: MatchCandidate[],
+  // Every title both played, as `titles` only has the ones looked up
+  allTitles: WatchedTitle[] = titles,
 ): TasteMatch | null {
   const user = getProfile(titles, identityId)
 
@@ -249,6 +278,7 @@ export function findTasteMatch(
     ...omit(best.candidate, 'identityId'),
     score: best.score,
     genres: getSharedGenres(user.profile, best.profile, getNames(titles)),
+    ...getSharedShows(allTitles, identityId, best.candidate.identityId),
   }
 }
 
@@ -289,6 +319,6 @@ export async function getTopGenres(
       genred.filter((title) => title.type === 'tv'),
       identityId,
     ),
-    match: candidates && findTasteMatch(genred, identityId, candidates),
+    match: candidates && findTasteMatch(genred, identityId, candidates, titles),
   }
 }

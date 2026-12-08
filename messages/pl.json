@@ -716,7 +716,10 @@
     "TasteMatch": {
       "closest": "Na serwerze {serverName} najbardziej podobny gust macie ty i <user>{userValue}</user>",
       "score": "Wasze gusta pokrywają się w <score>{scoreValue}</score>",
-      "genres": "Wasze wspólne ulubione gatunki to <genres>{genresValue}</genres>"
+      "genres": "Wasze wspólne ulubione gatunki to <genres>{genresValue}</genres>",
+      "shows": "Oboje oglądaliście <shows>{showsValue}</shows>",
+      "moreShows": "{count, plural, one {jeszcze # serial} few {jeszcze # seriale} many {jeszcze # seriali} other {jeszcze # seriali}}",
+      "sharedTime": "Razem to <duration>{durationValue}</duration> przy tych samych serialach"
     },
     "Recommendations": {
       "intro": "Zanim pójdziesz: kilka tytułów, które <enjoy>mogą ci się spodobać</enjoy>, już czekają na {serverName}",

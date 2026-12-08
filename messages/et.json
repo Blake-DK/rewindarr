@@ -716,7 +716,10 @@
     "TasteMatch": {
       "closest": "{serverName}'i kasutajatest on sinu maitsele kõige lähemal <user>{userValue}</user>",
       "score": "Teie žanrid kattuvad <score>{scoreValue}</score> ulatuses",
-      "genres": "Teie mõlema lemmikud on <genres>{genresValue}</genres>"
+      "genres": "Teie mõlema lemmikud on <genres>{genresValue}</genres>",
+      "shows": "Te mõlemad vaatasite sarju <shows>{showsValue}</shows>",
+      "moreShows": "{count, plural, one {veel # sari} other {veel # sarja}}",
+      "sharedTime": "Kahe peale kokku <duration>{durationValue}</duration> samade sarjadega"
     },
     "Recommendations": {
       "intro": "Enne kui lähed: mõned asjad, mis <enjoy>võiksid sulle meeldida</enjoy> ja ootavad juba {serverName} serveris",

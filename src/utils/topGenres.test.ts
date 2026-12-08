@@ -5,6 +5,7 @@ import { SourceMediaData, TmdbMediaType } from './getMediaAdditionalData'
 import { EMPTY_ROW } from './playStats'
 import {
   findTasteMatch,
+  getSharedShows,
   GenredTitle,
   getGenres,
   getTopGenres,
@@ -383,5 +384,28 @@ describe('getTopGenres', () => {
       expect.objectContaining({ title: 'Movie b0' }),
     )
     expect(genres.match).toMatchObject({ userId: 'plex-b', genres: ['Drama'] })
+  })
+})
+
+describe('getSharedShows', () => {
+  it('lists the shows both watched, the most time between them first', () => {
+    expect(
+      getSharedShows(
+        [
+          watched('Severance', { a: 100, b: 50 }, 'tv'),
+          watched('The Bear', { a: 300, b: 200 }, 'tv'),
+          watched('Only mine', { a: 900 }, 'tv'),
+          watched('Dune', { a: 100, b: 100 }, 'movie'),
+        ],
+        'a',
+        'b',
+      ),
+    ).toEqual({ sharedShows: ['The Bear', 'Severance'], sharedDuration: 650 })
+  })
+
+  it('gives nothing when no show is shared', () => {
+    expect(
+      getSharedShows([watched('Mine', { a: 100 }, 'tv')], 'a', 'b'),
+    ).toEqual({ sharedShows: [], sharedDuration: 0 })
   })
 })
