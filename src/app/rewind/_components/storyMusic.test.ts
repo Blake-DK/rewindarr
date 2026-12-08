@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { getCountdownMusic, getStepMusic, rotate } from './storyMusic'
+import {
+  getCountdownMusic,
+  getFillerMusic,
+  getStepMusic,
+  rotate,
+} from './storyMusic'
 
 describe('getStepMusic', () => {
   const stepMusic = [
@@ -46,5 +51,28 @@ describe('rotate', () => {
 
   it('gives nothing for an empty list', () => {
     expect(rotate([], 3)).toEqual([])
+  })
+})
+
+describe('getFillerMusic', () => {
+  it('plays the soundtracks, then the track', () => {
+    expect(getFillerMusic(['score', 'other'], 'track')).toEqual([
+      'score',
+      'other',
+      'track',
+    ])
+  })
+
+  it('plays only the track until the soundtracks are known', () => {
+    expect(getFillerMusic(undefined, 'track')).toEqual(['track'])
+  })
+
+  it('plays the soundtracks without a track', () => {
+    expect(getFillerMusic(['score'], null)).toEqual(['score'])
+  })
+
+  it('plays nothing without either', () => {
+    expect(getFillerMusic(undefined, null)).toEqual([])
+    expect(getFillerMusic([], null)).toEqual([])
   })
 })

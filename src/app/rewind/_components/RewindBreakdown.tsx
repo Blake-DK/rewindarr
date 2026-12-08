@@ -2,9 +2,12 @@
 
 import { MEDIA_ICONS } from '@/components/icons'
 import { RewindBreakdownItem } from '@/utils/helpers'
+import clsx from 'clsx'
 import { useTranslations } from 'next-intl'
+import { useContext } from 'react'
 import RewindCat from './RewindCat'
 import ShareBar from './ShareBar'
+import { StoryStepContext } from './Stories'
 
 type Props = {
   items: RewindBreakdownItem[]
@@ -18,6 +21,7 @@ const LABEL_KEYS = {
 
 export default function RewindBreakdown({ items }: Props) {
   const t = useTranslations('Rewind.Common')
+  const { isPageView } = useContext(StoryStepContext)
   // Says whose bar is whose when there are both
   const hasLegend =
     items.some((item) => item.share !== null) &&
@@ -42,7 +46,13 @@ export default function RewindBreakdown({ items }: Props) {
         </div>
       )}
 
-      <ul className='space-y-4 text-xl sm:text-2xl'>
+      <ul
+        className={clsx(
+          'space-y-4',
+          // Smaller on the page, with the statements
+          isPageView ? 'text-base sm:text-lg' : 'text-xl sm:text-2xl',
+        )}
+      >
         {items.map((item, index) => {
           const Icon = MEDIA_ICONS[item.type]
 

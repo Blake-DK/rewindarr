@@ -561,6 +561,8 @@
     "title": "Rewind",
     "close": "Cerrar Rewind",
     "replay": "Volver a ver Rewind",
+    "pageTitle": "El Rewind de {name}",
+    "pageTitleEdition": "El Rewind {year} de {name}",
     "Stories": {
       "goToStory": "Ir a la historia {index}",
       "previous": "Anterior",

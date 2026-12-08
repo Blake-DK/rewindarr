@@ -561,6 +561,8 @@
     "title": "Rewind",
     "close": "Sulge Rewind",
     "replay": "Esita Rewind uuesti",
+    "pageTitle": "Rewind: {name}",
+    "pageTitleEdition": "Rewind {year}: {name}",
     "Stories": {
       "goToStory": "Mine loole {index}",
       "previous": "Eelmine",

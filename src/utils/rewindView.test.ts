@@ -3,6 +3,8 @@ import {
   getRewindEdition,
   getRewindView,
   getRewindViewHref,
+  isOwnRewind,
+  isRewindPage,
 } from './rewindView'
 
 describe('getRewindView', () => {
@@ -57,5 +59,37 @@ describe('getRewindViewHref', () => {
       '/rewind?view=page&year=2024',
     )
     expect(getRewindViewHref('stories', undefined)).toBe('/rewind?view=stories')
+  })
+})
+
+describe('isOwnRewind', () => {
+  it("is the signed-in viewer's own without anyone named", () => {
+    expect(isOwnRewind(new URLSearchParams('view=page'), true)).toBe(true)
+    expect(isOwnRewind(new URLSearchParams('userId='), true)).toBe(true)
+  })
+
+  it("isn't another user's, a shared link or anyone's when signed out", () => {
+    expect(isOwnRewind(new URLSearchParams('userId=5'), true)).toBe(false)
+    expect(isOwnRewind(new URLSearchParams('userId=5&key=abc'), true)).toBe(
+      false,
+    )
+    expect(isOwnRewind(new URLSearchParams(''), false)).toBe(false)
+  })
+})
+
+describe('isRewindPage', () => {
+  it("shows the viewer's own Rewind as a page when the address asks", () => {
+    expect(isRewindPage(new URLSearchParams('view=page&year=2024'), true)).toBe(
+      true,
+    )
+  })
+
+  it('plays everything else', () => {
+    expect(isRewindPage(new URLSearchParams('view=stories'), true)).toBe(false)
+    expect(isRewindPage(new URLSearchParams(''), true)).toBe(false)
+    expect(isRewindPage(new URLSearchParams('view=page&userId=5'), true)).toBe(
+      false,
+    )
+    expect(isRewindPage(new URLSearchParams('view=page'), false)).toBe(false)
   })
 })

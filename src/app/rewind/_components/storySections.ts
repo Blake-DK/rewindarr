@@ -25,3 +25,26 @@ export function removeHiddenStories<T extends { id: string }>(
 ): T[] {
   return stories.filter((story) => !hiddenStories.includes(story.id))
 }
+
+// A page has no use for the stories that open and close the player
+const PLAYER_ONLY_STORIES = ['welcome', 'goodbye']
+// Charts and lists that read better across the page
+const WIDE_PAGE_STORIES = [
+  'months',
+  'shows_top',
+  'movies_top',
+  'audio_top',
+  'users_top',
+  'summary',
+  'more',
+]
+
+// The stories the page shows, in the player's order
+export function getPageStories<T extends { id: string }>(stories: T[]): T[] {
+  return stories.filter((story) => !PLAYER_ONLY_STORIES.includes(story.id))
+}
+
+// Whether a story's card spans the page's columns
+export function isWidePageStory(id: string): boolean {
+  return WIDE_PAGE_STORIES.includes(id)
+}

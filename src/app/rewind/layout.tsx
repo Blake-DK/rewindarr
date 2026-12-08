@@ -1,4 +1,3 @@
-import CardWrapper from '@/app/_components/CardWrapper'
 import HeaderControls from '@/app/_components/HeaderControls'
 import PageTitle from '@/app/_components/PageTitle'
 import { authOptions } from '@/lib/auth'
@@ -18,6 +17,7 @@ import { cookies, headers } from 'next/headers'
 import { notFound } from 'next/navigation'
 import { cache, ReactNode, Suspense } from 'react'
 import RewindClose from './_components/RewindClose'
+import RewindFrame from './_components/RewindFrame'
 import UserSelect from './_components/UserSelect'
 import YearSelect from './_components/YearSelect'
 
@@ -30,7 +30,7 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 }
 
-// The pickers show twice, for phones and for wider screens
+// The pickers show over the page, or over the player
 const getEditions = cache(getRewindEditions)
 
 export default async function RewindLayout({ children }: Props) {
@@ -64,45 +64,45 @@ export default async function RewindLayout({ children }: Props) {
   )
 
   return (
-    <div className='page-width flex flex-1 flex-col sm:flex-none'>
-      {/* On phones the stories fill the screen in place of these */}
-      {isHome ? (
-        // With nothing to go back to, the pickers and the account menu share
-        // one row over the stories, as on phones, in place of the page
-        // corner's controls
-        <div
-          data-own-controls
-          className='mb-4 flex min-h-10 items-center gap-3 max-sm:hidden'
-        >
-          <h1 className='sr-only'>{t('title')}</h1>
-          {selects}
-          <HeaderControls className='ml-auto shrink-0' />
-        </div>
-      ) : (
-        <div className='max-sm:hidden'>
-          <PageTitle title={t('title')} />
-          {selects && (
-            <div className='mb-4 flex min-h-10 items-center gap-3'>
-              {selects}
-            </div>
-          )}
-        </div>
-      )}
-      <CardWrapper className='rewind-player sm:min-h-[80vh]'>
-        {/* The page header's place on phones, clear of the progress bar's tap
-            areas, which reach above it. It stays above the touch intro, so
-            the way out does too. */}
-        <div className='relative z-40 mb-6 flex min-h-10 items-center gap-3 sm:hidden'>
+    <RewindFrame
+      isSignedIn={!!session}
+      header={
+        isHome ? (
+          // With nothing to go back to, the pickers and the account menu
+          // share one row over the page, in place of the page corner's
+          // controls
+          <div
+            data-own-controls
+            className='mb-4 flex min-h-10 items-center gap-3'
+          >
+            <h1 className='sr-only'>{t('title')}</h1>
+            {selects}
+            <HeaderControls className='ml-auto shrink-0' />
+          </div>
+        ) : (
+          <>
+            <PageTitle title={t('title')} />
+            {selects && (
+              <div className='mb-4 flex min-h-10 items-center gap-3'>
+                {selects}
+              </div>
+            )}
+          </>
+        )
+      }
+      controls={
+        <>
           <h1 className='sr-only'>{t('title')}</h1>
           {selects}
           {/* It reads the address in the browser, which needs a boundary */}
           <Suspense>
             <RewindClose isHome={isHome} isSignedIn={!!session} />
           </Suspense>
-        </div>
-        {children}
-      </CardWrapper>
-    </div>
+        </>
+      }
+    >
+      {children}
+    </RewindFrame>
   )
 }
 

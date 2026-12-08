@@ -315,43 +315,44 @@
     }
   }
 
-  /* Rewind's card. On phones it fills the screen in place of the page,
-     reaching under the notch and the home bar. Like the page, it stays under
-     the status bar fade and starts below it. */
+  /* Rewind's player. It fills the browser window in place of the page and
+     the app around it, reaching under the notch and the home bar on phones.
+     Like the page, it stays under the status bar fade and starts below it.
+     On wider screens the stories keep to a column as wide as a page, with
+     the art and the snow filling the window. */
   .rewind-player {
-    @variant max-sm {
-      @apply fixed inset-0 z-30 rounded-none pt-[max(1.25rem,var(--page-top),env(safe-area-inset-top))] pr-[max(1.25rem,env(safe-area-inset-right))] pb-[max(1.25rem,env(safe-area-inset-bottom))] pl-[max(1.25rem,env(safe-area-inset-left))] shadow-none before:hidden;
-    }
+    @apply fixed inset-0 z-30 rounded-none pt-[max(1.25rem,var(--page-top),env(safe-area-inset-top))] pr-[max(1.25rem,env(safe-area-inset-right))] pb-[max(1.25rem,env(safe-area-inset-bottom))] pl-[max(1.25rem,env(safe-area-inset-left))] shadow-none before:hidden;
 
-    /* The stories keep to a column as wide as the card's content, with the
-       art and the snow filling the screen */
-    &:fullscreen {
-      @apply rounded-none py-8 shadow-none before:hidden;
-
+    @variant sm {
       padding-inline: max(1.25rem, (100% - 45.5rem) / 2);
     }
+
+    &:fullscreen {
+      @apply py-8;
+    }
   }
 
-  /* Nothing scrolls behind the stories while they fill a phone's screen */
+  /* Nothing scrolls behind the player, and the sidebar, which the glass
+     would show through, is hidden */
   html:has(.rewind-player) {
-    @variant max-sm {
-      @apply overflow-hidden overscroll-none;
+    @apply overflow-hidden overscroll-none;
+
+    aside[data-sidebar] {
+      @apply hidden!;
     }
   }
 
-  /* A story taller than a phone's screen fades out at the bottom while
-     there's more below, the fade shrinking away as it reaches the end.
-     Scrolled down, it fades out at the top too, before reaching the
-     progress bar over it. */
+  /* A story taller than the window fades out at the bottom while there's
+     more below, the fade shrinking away as it reaches the end. Scrolled
+     down, it fades out at the top too, before reaching the progress bar
+     over it. */
   .story-slide {
-    @variant max-sm {
-      mask-image: linear-gradient(
-        transparent 1rem,
-        #000 calc(1rem + min(2rem, var(--scrolled, 0px))),
-        #000 calc(100% - min(4rem, var(--more-below, 0px))),
-        transparent
-      );
-    }
+    mask-image: linear-gradient(
+      transparent 1rem,
+      #000 calc(1rem + min(2rem, var(--scrolled, 0px))),
+      #000 calc(100% - min(4rem, var(--more-below, 0px))),
+      transparent
+    );
   }
 
   .poster {

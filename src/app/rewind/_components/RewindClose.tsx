@@ -1,7 +1,7 @@
 'use client'
 
 import HeaderControls from '@/app/_components/HeaderControls'
-import { getRewindViewHref } from '@/utils/rewindView'
+import { getRewindViewHref, isOwnRewind } from '@/utils/rewindView'
 import { XMarkIcon } from '@heroicons/react/24/outline'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
@@ -14,16 +14,13 @@ type Props = {
   isSignedIn: boolean
 }
 
-// The way out on phones. The viewer's own stories close to their Rewind as
+// The player's way out. The viewer's own stories close to their Rewind as
 // one page, which the address names, and the rest close to the home page.
 export default function RewindClose({ isHome, isSignedIn }: Props) {
   const t = useTranslations('Rewind')
   const searchParams = useSearchParams()
   const isOwnStories =
-    isSignedIn &&
-    !searchParams.has('userId') &&
-    !searchParams.has('key') &&
-    searchParams.get('view') !== 'page'
+    isOwnRewind(searchParams, isSignedIn) && searchParams.get('view') !== 'page'
 
   if (isHome && !isOwnStories) {
     return <HeaderControls className='ml-auto shrink-0' />
