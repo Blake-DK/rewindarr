@@ -295,6 +295,20 @@ export default function ConnectionSettingsForm({
             {isTracearr && <small>{t('Connection.plexUrlHelp')}</small>}
           </span>
         </label>
+        <label className={clsx('input-wrapper', { hidden: isJellyfin })}>
+          <input
+            key={`plex-public-url-${connectionSettings.plexPublicUrl ?? ''}`}
+            type='url'
+            className='input'
+            placeholder='https://plex.example.com'
+            name='plexPublicUrl'
+            defaultValue={connectionSettings.plexPublicUrl ?? ''}
+          />
+          <span className='label'>
+            <span className='label-wrapper'>{t('Connection.publicUrl')}</span>
+            <small>{t('Connection.plexPublicUrlHelp')}</small>
+          </span>
+        </label>
         {/* Only one of these shows, for the server in use */}
         <ConnectionTest
           service='mediaServer'

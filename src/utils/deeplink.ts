@@ -22,7 +22,12 @@ export function generateDeeplinkUrl(
     return `plex://preplay/?metadataKey=%2Flibrary%2Fmetadata%2F${ratingKey}&server=${server.id}`
   }
 
-  return `https://app.plex.tv/desktop#!/server/${server.id}/details?key=%2Flibrary%2Fmetadata%2F${ratingKey}`
+  // Plex's own web app on the server's public address, or app.plex.tv
+  const webApp = server.url
+    ? `${server.url}/web/index.html`
+    : 'https://app.plex.tv/desktop'
+
+  return `${webApp}#!/server/${server.id}/details?key=%2Flibrary%2Fmetadata%2F${ratingKey}`
 }
 
 export function getDeeplinkRatingKeyFromSession(

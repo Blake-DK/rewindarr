@@ -74,6 +74,7 @@ export const DEFAULT_SETTINGS: Settings = {
     tracearrOtherServerIds: [],
     mediaServerType: 'plex',
     plexUrl: '',
+    plexPublicUrl: '',
     plexToken: '',
     jellyfinUrl: '',
     jellyfinPublicUrl: '',

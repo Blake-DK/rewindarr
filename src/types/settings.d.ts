@@ -38,6 +38,8 @@ export type ConnectionSettings = {
   // For links that open an item in the server, and Jellyfin's for signing in.
   // Each server keeps its own, like the statistics sources.
   plexUrl: string
+  // Where viewers' links open Plex's web app in place of app.plex.tv
+  plexPublicUrl?: string
   jellyfinUrl: string
   // Where viewers' links open Jellyfin, when the URL above only works from
   // the server
