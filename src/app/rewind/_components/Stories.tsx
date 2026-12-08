@@ -37,7 +37,7 @@ import {
 } from 'react'
 import StoriesIntro from './StoriesIntro'
 import StoryBackdrop from './StoryBackdrop'
-import { getStepMusic, StepMusic } from './storyMusic'
+import { getStepMusic, getUpcomingMusic, StepMusic } from './storyMusic'
 import useAutoplay from './useAutoplay'
 import useSlideFade from './useSlideFade'
 
@@ -217,6 +217,7 @@ export default function Stories({
       currentStory?.stepMusic ?? NO_STEP_MUSIC,
       step,
     ),
+    upcoming: getUpcomingMusic(currentStory, stories[currentIndex + 1]),
     isPlaying:
       isSoundOn && !isHidden && isIntroShown === false && !isSeekingToEnd,
     onBlocked: waitForInteraction,
@@ -748,17 +749,17 @@ export default function Stories({
               <ChevronLeftIcon className='size-5' />
             </button>
             <button
-              className='icon-button'
+              className='icon-button w-auto gap-1.5 px-3'
               onClick={toggleAutoplay}
               disabled={isAtEnd && !canGoBack}
               aria-pressed={isAutoplayActive}
-              aria-label={t('autoplay')}
             >
               {isAutoplayActive ? (
                 <PauseIcon className='size-5' />
               ) : (
                 <PlayIcon className='size-5' />
               )}
+              <span className='text-sm'>{t('autoplay')}</span>
             </button>
             <button
               className='icon-button'
