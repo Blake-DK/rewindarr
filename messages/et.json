@@ -471,6 +471,8 @@
       "lastRunError": "Viimati proovitud {date}: {error}",
       "preview": "Eelvaade",
       "sendToMe": "Saada mulle",
+      "inviteUserLabel": "Saada kasutajale tema kutse",
+      "inviteUserSend": "Saada talle",
       "rewindNotShared": "Rewind peab olema sisse lülitatud ja kasutajatele avatud, enne kui seda saab e-postiga saata.",
       "sendSummary": "{sent, plural, one {Saadetud # e-kiri} other {Saadetud # e-kirja}}{failed, plural, =0 {} other {, # ebaõnnestus}}{skipped, plural, =0 {} other {, # jäeti vahele}}.",
       "skipReasons": {

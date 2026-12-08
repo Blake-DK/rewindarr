@@ -149,6 +149,8 @@ export function pickRecipients(
 export async function sendRewindEmails(
   settings: Settings,
   userIds: string[],
+  // Where it goes for a user without an address of their own
+  fallbackAddress?: string,
 ): Promise<SendReport> {
   if (!canShareRewind(settings)) {
     return { status: 'error', error: 'rewindNotShared' }
@@ -161,6 +163,7 @@ export async function sendRewindEmails(
     const recipients = pickRecipients(
       await getEmailRecipients(settings),
       userIds,
+      fallbackAddress,
     )
 
     // The recipient's own libraries, as the Rewind the invite leads to has
