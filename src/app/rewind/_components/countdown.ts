@@ -4,3 +4,13 @@
 export function getCountdownStart(count: number, step: number): number {
   return Math.max(count - 1 - step, 0)
 }
+
+// Whether a story leaves its top title to the top list's countdown that
+// follows it, so the first place isn't given away before the countdown
+export function isTopLeftForCountdown(
+  count: number,
+  hiddenStories: readonly string[],
+  topListStory: string,
+): boolean {
+  return count > 1 && !hiddenStories.includes(topListStory)
+}

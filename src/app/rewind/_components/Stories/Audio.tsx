@@ -3,6 +3,7 @@ import { RewindStory } from '@/types/rewind'
 import { getServerName } from '@/utils/mediaServerName'
 import { MusicalNoteIcon } from '@heroicons/react/24/outline'
 import { useTranslations } from 'next-intl'
+import { isTopLeftForCountdown } from '../countdown'
 import CountUp from '../CountUp'
 import { isFavorite } from '../favorite'
 import PlaytimeShare from '../PlaytimeShare'
@@ -18,6 +19,14 @@ export default function StoryAudio({ userRewind, settings }: RewindStory) {
   // Without a track played twice, it's the one with the most listening time
   const isTopTrackFavorite =
     !!topTrack && (topTrack.isOnly || topTrack.plays > 1)
+  // Without a top track, the top artists' countdown names the top artist last
+  const isTopLeft =
+    !topTrack &&
+    isTopLeftForCountdown(
+      userRewind.audio.top.length,
+      settings.rewind.hiddenStories,
+      'audio_top',
+    )
 
   return (
     <>
@@ -102,7 +111,7 @@ export default function StoryAudio({ userRewind, settings }: RewindStory) {
                 </RewindStat>
               )}
             </>
-          ) : (
+          ) : isTopLeft ? null : (
             <RewindStat step={TOP_TITLE_STEP} noScale>
               <p className='mb-2'>
                 {t(

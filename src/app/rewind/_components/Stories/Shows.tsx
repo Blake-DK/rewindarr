@@ -3,6 +3,7 @@ import MediaItems from '@/components/MediaItem/MediaItems'
 import { RewindStory } from '@/types/rewind'
 import { getServerName } from '@/utils/mediaServerName'
 import { useTranslations } from 'next-intl'
+import { isTopLeftForCountdown } from '../countdown'
 import CountUp from '../CountUp'
 import { isFavorite } from '../favorite'
 import PlaytimeShare from '../PlaytimeShare'
@@ -17,6 +18,12 @@ export default function StoryShows({ userRewind, settings }: RewindStory) {
   const isOnly = userRewind.shows.top.length === 1
   // Without a rewatch, it's only the one with the most watch time
   const isTopFavorite = isFavorite(top)
+  // The top list's countdown names it last instead
+  const isTopLeft = isTopLeftForCountdown(
+    userRewind.shows.top.length,
+    settings.rewind.hiddenStories,
+    'shows_top',
+  )
 
   return (
     <>
@@ -58,30 +65,34 @@ export default function StoryShows({ userRewind, settings }: RewindStory) {
             </RewindStat>
           )}
 
-          <RewindStat step={TOP_TITLE_STEP} noScale>
-            <p className='mb-2'>
-              {t(isOnly ? 'only' : isTopFavorite ? 'favorite' : 'mostTime')}{' '}
-              <span className='rewind-cat'>{top.title}</span>
-            </p>
+          {!isTopLeft && (
+            <>
+              <RewindStat step={TOP_TITLE_STEP} noScale>
+                <p className='mb-2'>
+                  {t(isOnly ? 'only' : isTopFavorite ? 'favorite' : 'mostTime')}{' '}
+                  <span className='rewind-cat'>{top.title}</span>
+                </p>
 
-            <div className='text-base leading-normal font-normal tracking-normal'>
-              <MediaItems
-                type='show'
-                items={[top]}
-                mediaServer={userRewind.media_server}
-                rows
-                settings={settings}
-              />
-            </div>
-          </RewindStat>
+                <div className='text-base leading-normal font-normal tracking-normal'>
+                  <MediaItems
+                    type='show'
+                    items={[top]}
+                    mediaServer={userRewind.media_server}
+                    rows
+                    settings={settings}
+                  />
+                </div>
+              </RewindStat>
 
-          {/* Last time's favourite would follow on from this one */}
-          {isTopFavorite && (
-            <PreviousFavorite
-              yearOverYear={userRewind.yearOverYear}
-              type='shows'
-              step={TOP_TITLE_STEP + 1}
-            />
+              {/* Last time's favourite would follow on from this one */}
+              {isTopFavorite && (
+                <PreviousFavorite
+                  yearOverYear={userRewind.yearOverYear}
+                  type='shows'
+                  step={TOP_TITLE_STEP + 1}
+                />
+              )}
+            </>
           )}
         </>
       ) : (
