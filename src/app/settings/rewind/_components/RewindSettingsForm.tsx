@@ -17,6 +17,7 @@ import {
 import { getOpenPages, Viewer } from '@/utils/helpers'
 import { FIRST_YEAR, getRewindPeriodType } from '@/utils/rewindPeriod'
 import {
+  ArrowDownTrayIcon,
   BackwardIcon,
   CalendarDaysIcon,
   CalendarIcon,
@@ -92,6 +93,7 @@ const STORY_ICONS: Record<
   requests: STAT_ICONS.requests,
   requests_reach: STAT_ICONS.requests,
   server_year: UsersIcon,
+  data_streamed: ArrowDownTrayIcon,
   libraries: STAT_ICONS.size,
   first_play: CalendarIcon,
   personality: SparklesIcon,

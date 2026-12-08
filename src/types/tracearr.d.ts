@@ -102,6 +102,8 @@ export type TracearrHistoryRecord = TracearrMediaFields & {
   // Missing from older Tracearr versions
   total_duration_ms?: number | null
   percent_complete: number | null
+  // In kbps
+  bitrate?: number | null
   started_at: string
   is_transcode: boolean | null
   video_decision: TracearrDecision | null

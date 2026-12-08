@@ -33,6 +33,8 @@ export type Play = {
   episodeNumber: number | null
   // In Plex's words: "direct play", "copy" or "transcode". Null when unknown.
   transcodeDecision: string | null
+  // In kbps, which only Tracearr gives. Missing or null when unknown.
+  bitrate?: number | null
 }
 
 // How far Rewindarr has read the play history

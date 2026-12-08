@@ -8,6 +8,7 @@ import {
   createPlayStats,
   filterPlays,
   getExcludedIdentityIds,
+  getStreamedBytes,
   isCountedPlay,
   isPlayOfItem,
   MIN_PLAY_MS,
@@ -76,6 +77,33 @@ describe('toSourceId', () => {
     expect(toSourceId('12345')).toBe(12345)
     expect(toSourceId('a1b2c3')).toBe('a1b2c3')
     expect(toSourceId(null)).toBe(0)
+  })
+})
+
+describe('getStreamedBytes', () => {
+  it('adds up each play by its bitrate and time', () => {
+    expect(
+      getStreamedBytes([
+        // 8,000 kbps for an hour is 3.6 GB
+        play('film', '2026-03-08T12:00:00Z', {
+          bitrate: 8000,
+          durationMs: 60 * 60 * 1000,
+        }),
+        play('song', '2026-03-08T13:00:00Z', {
+          bitrate: 320,
+          durationMs: 3 * 60 * 1000,
+        }),
+      ]),
+    ).toBe(3_600_000_000 + 7_200_000)
+  })
+
+  it('is 0 without bitrates', () => {
+    expect(
+      getStreamedBytes([
+        play('tautulli', '2026-03-08T12:00:00Z'),
+        play('unknown', '2026-03-08T13:00:00Z', { bitrate: null }),
+      ]),
+    ).toBe(0)
   })
 })
 

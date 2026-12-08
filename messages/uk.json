@@ -334,6 +334,7 @@
         "requests": "Запити",
         "requests_reach": "Хто дивився замовлене вами",
         "server_year": "Рік сервера",
+        "data_streamed": "Передані дані",
         "libraries": "Розмір і вміст бібліотек",
         "first_play": "Перше відтворення",
         "personality": "Ваш глядацький тип",
@@ -656,6 +657,16 @@
       "movies": "{count, plural, one {фільм} few {фільми} many {фільмів} other {фільмів}}",
       "episodes": "{count, plural, one {епізод} few {епізоди} many {епізодів} other {епізодів}}",
       "tracks": "{count, plural, one {трек} few {треки} many {треків} other {треків}}"
+    },
+    "DataStreamed": {
+      "user": "Ви отримали з {serverName} <size>{sizeValue}</size> <data>даних</data>",
+      "server": "Усі разом отримали <size>{sizeValue}</size>"
+    },
+    "DataComparison": {
+      "phone": "Цього вистачить, щоб заповнити приблизно {count, plural, one {# телефон} few {# телефони} many {# телефонів} other {# телефону}} по 128 ГБ",
+      "bluray": "Цього вистачить, щоб заповнити приблизно {count, plural, one {# диск Blu-ray} few {# диски Blu-ray} many {# дисків Blu-ray} other {# диска Blu-ray}}",
+      "dvd": "Цього вистачить, щоб заповнити приблизно {count, plural, one {# DVD-диск} few {# DVD-диски} many {# DVD-дисків} other {# DVD-диска}}",
+      "cd": "Цього вистачить, щоб заповнити приблизно {count, plural, one {# CD-диск} few {# CD-диски} many {# CD-дисків} other {# CD-диска}}"
     },
     "Shows": {
       "duration": "На <library>серіали</library> у вас пішло <duration>{durationValue}</duration> на {serverName}",

@@ -6,6 +6,7 @@ import { secondsToTime } from './formatting'
 import { fetchRewindRequests } from './getRewind'
 import getSettings from './getSettings'
 import { isSeerrActive } from './historyRequests'
+import { getStreamedBytes } from './playStats'
 import {
   getOnlyYou,
   getRequestsReach,
@@ -40,6 +41,9 @@ export default async function getRewindSocial(
   const reach =
     requests && getRequestsReach(requests, plays, userId, minPlayPercent)
   const server = getServerYear(plays, userId, minPlayPercent)
+  const userBytes = getStreamedBytes(
+    plays.filter((play) => play.userId === userId),
+  )
 
   // The poster and ratings, with the story's own plays, time and people
   async function toItem(title?: TitleStat | null): Promise<SocialItem | null> {
@@ -89,5 +93,9 @@ export default async function getRewindSocial(
       movie: movieItem,
       show: showItem,
     },
+    // Everyone's only alongside the server's year
+    dataStreamed: userBytes
+      ? { user: userBytes, server: server ? getStreamedBytes(plays) : null }
+      : null,
   }
 }

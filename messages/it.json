@@ -334,6 +334,7 @@
         "requests": "Richieste",
         "requests_reach": "Portata delle richieste",
         "server_year": "L'anno del server",
+        "data_streamed": "Dati in streaming",
         "libraries": "Dimensione e contenuto delle librerie",
         "first_play": "Prima riproduzione",
         "personality": "Profilo da spettatore",
@@ -656,6 +657,16 @@
       "movies": "{count, plural, one {film} other {film}}",
       "episodes": "{count, plural, one {episodio} other {episodi}}",
       "tracks": "{count, plural, one {brano} other {brani}}"
+    },
+    "DataStreamed": {
+      "user": "Hai riprodotto in streaming <size>{sizeValue}</size> di <data>dati</data> da {serverName}",
+      "server": "Tutti insieme avete riprodotto <size>{sizeValue}</size>"
+    },
+    "DataComparison": {
+      "phone": "Basterebbero a riempire circa {count, plural, one {# telefono} other {# telefoni}} da 128 GB",
+      "bluray": "Basterebbero a riempire circa {count, plural, one {# disco Blu-ray} other {# dischi Blu-ray}}",
+      "dvd": "Basterebbero a riempire circa {count, plural, one {# DVD} other {# DVD}}",
+      "cd": "Basterebbero a riempire circa {count, plural, one {# CD} other {# CD}}"
     },
     "Shows": {
       "duration": "Hai dedicato <duration>{durationValue}</duration> alle <library>serie</library> su {serverName}",

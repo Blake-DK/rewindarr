@@ -334,6 +334,7 @@
         "requests": "Tellimused",
         "requests_reach": "Tellimuste vaatajad",
         "server_year": "Serveri aasta",
+        "data_streamed": "Voogedastatud andmed",
         "libraries": "Kogumike suurus ja sisu",
         "first_play": "Esimene vaatamine",
         "personality": "Vaatajatüüp",
@@ -656,6 +657,16 @@
       "movies": "{count, plural, one {film} other {filmi}}",
       "episodes": "{count, plural, one {episood} other {episoodi}}",
       "tracks": "{count, plural, one {lugu} other {lugu}}"
+    },
+    "DataStreamed": {
+      "user": "Sa voogedastasid {serverName}'ist <size>{sizeValue}</size> <data>andmeid</data>",
+      "server": "Kõik kokku voogedastasid <size>{sizeValue}</size>"
+    },
+    "DataComparison": {
+      "phone": "Sellega saaks täita umbes {count, plural, one {# telefoni} other {# telefoni}}, igaüks 128 GB",
+      "bluray": "Sellega saaks täita umbes {count, plural, one {# Blu-ray plaadi} other {# Blu-ray plaati}}",
+      "dvd": "Sellega saaks täita umbes {count, plural, one {# DVD} other {# DVD-d}}",
+      "cd": "Sellega saaks täita umbes {count, plural, one {# CD} other {# CD-d}}"
     },
     "Shows": {
       "duration": "<library>Seriaalid</library> võtsid <duration>{durationValue}</duration> sinu ajast {serverName}'is",
