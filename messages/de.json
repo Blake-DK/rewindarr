@@ -902,6 +902,12 @@
         }
       },
       "personality": "Zuschauertyp",
+      "card": {
+        "shows": "Top-Serien",
+        "movies": "Top-Filme",
+        "artists": "Top-Künstler",
+        "data": "Gestreamte Daten"
+      },
       "save": "Speichern",
       "saving": "Wird gespeichert…",
       "share": "Teilen",

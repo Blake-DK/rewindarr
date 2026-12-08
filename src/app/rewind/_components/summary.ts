@@ -92,6 +92,20 @@ export function getSummaryTitle(
     : { type: 'default', period }
 }
 
+// From whichever of shows and movies took more of the viewer's time
+export function getTopGenre({
+  genres,
+  shows,
+  movies,
+}: Pick<UserRewind, 'genres' | 'shows' | 'movies'>) {
+  const [topGenre] =
+    (movies.duration_value ?? 0) > (shows.duration_value ?? 0)
+      ? [...genres.movies, ...genres.shows]
+      : [...genres.shows, ...genres.movies]
+
+  return topGenre
+}
+
 // The viewer's most telling overall stats, leaving out those they don't have:
 // how they rank first, then their taste, their biggest moments and habits
 export function getSummaryHighlights(
@@ -106,13 +120,8 @@ export function getSummaryHighlights(
     | 'personality'
   >,
 ): SummaryHighlight[] {
-  const { duration, genres, shows, movies, moments, habits, personality } =
-    rewind
-  // From whichever of shows and movies took more of the viewer's time
-  const [topGenre] =
-    (movies.duration_value ?? 0) > (shows.duration_value ?? 0)
-      ? [...genres.movies, ...genres.shows]
-      : [...genres.shows, ...genres.movies]
+  const { duration, moments, habits, personality } = rewind
+  const topGenre = getTopGenre(rewind)
   const peakMonth = moments.monthly?.months[moments.monthly.peakIndex]
   const skipped = personality && PERSONALITY_HIGHLIGHTS[personality.type]
   const highlights: (SummaryHighlight | null)[] = [

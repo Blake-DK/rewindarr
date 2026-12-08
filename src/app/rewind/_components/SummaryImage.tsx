@@ -1,10 +1,9 @@
 import AppIcon from '@/components/AppIcon'
 import Avatar from '@/components/Avatar'
-import PosterImage from '@/components/PosterImage'
+import FadeInImage from '@/components/FadeInImage'
 import { APP_NAME } from '@/utils/constants'
 import clsx from 'clsx'
-import { Ref } from 'react'
-import SummaryStatList from './SummaryStatList'
+import { Ref, useState } from 'react'
 import { RewindSummary } from './useRewindSummary'
 
 type Props = {
@@ -12,87 +11,155 @@ type Props = {
   ref?: Ref<HTMLDivElement>
 }
 
-// Plex gold glowing in from the corners, like the stories' highlights
-const BACKGROUND = [
-  'radial-gradient(130% 55% at 0% 0%, rgb(229 160 13 / 30%), transparent 70%)',
-  'radial-gradient(110% 45% at 100% 100%, rgb(229 160 13 / 16%), transparent 70%)',
-  'linear-gradient(to bottom, #1a1a1a, #070707)',
+// Plex gold, which the picture fades into
+const FADE =
+  'linear-gradient(to bottom, rgb(229 160 13 / 0%) 30%, rgb(229 160 13 / 80%) 72%, rgb(229 160 13) 96%)'
+// Stands in for a picture: light from one corner, shade from the other and
+// fine stripes
+const PATTERN = [
+  'radial-gradient(70% 60% at 85% 5%, rgb(255 255 255 / 40%), transparent 70%)',
+  'radial-gradient(80% 70% at 0% 45%, rgb(120 53 15 / 50%), transparent 70%)',
+  'repeating-linear-gradient(135deg, rgb(0 0 0 / 7%) 0 2px, transparent 2px 16px)',
 ].join(', ')
 
-// The summary as a phone-shaped image: 360 × 640 here, three times that once
-// saved. Its pictures load right away, so one that's missing has fallen back
-// before it's drawn. Edges are borders and there are no shadows, as Safari
-// draws no rings and breaks shadows in the saved image.
+type HeroProps = {
+  heroes: RewindSummary['card']['heroes']
+}
+
+// The top title's backdrop, or its poster blurred to fill the width. Tried in
+// turn, and the pattern shows without any that load.
+function Hero({ heroes }: HeroProps) {
+  const [failedSrcs, setFailedSrcs] = useState<string[]>([])
+  const hero = heroes.find(({ src }) => !failedSrcs.includes(src))
+
+  return (
+    <div
+      className='absolute inset-x-0 top-0 h-76 overflow-hidden'
+      style={hero ? undefined : { backgroundImage: PATTERN }}
+    >
+      {hero && (
+        <FadeInImage
+          isInstant
+          preload
+          src={hero.src}
+          alt=''
+          sizes='67.5rem'
+          className={clsx(
+            'object-cover',
+            hero.isBackdrop ? 'object-center' : 'scale-125 object-top blur-lg',
+          )}
+          onError={() => setFailedSrcs((failed) => [...failed, hero.src])}
+        />
+      )}
+      <div className='absolute inset-0' style={{ backgroundImage: FADE }} />
+    </div>
+  )
+}
+
+// The summary as a phone-shaped card for a story: 360 × 640 here, three times
+// that once saved. Its pictures load right away, so one that's missing has
+// fallen back before it's drawn. Edges are borders and there are no shadows,
+// as Safari draws no rings and breaks shadows in the saved image. Each box
+// keeps its width once drawn, so text that could wrap is cut off instead.
 export default function SummaryImage({ summary, ref }: Props) {
-  const { tops, personality } = summary
+  const { heroes, lists, stats } = summary.card
+  const [total, ...extras] = stats
 
   return (
     <div
       ref={ref}
-      className='flex h-160 w-90 flex-col justify-between bg-neutral-950 p-6 text-left text-base leading-normal font-normal tracking-normal text-white'
-      style={{ backgroundImage: BACKGROUND }}
+      className='bg-plex relative flex h-160 w-90 flex-col overflow-hidden px-6 pt-36 pb-5 text-left text-base leading-normal font-normal tracking-normal text-neutral-950'
     >
-      <div className='flex items-center gap-3.5'>
-        {/* As tall as the lines beside it, as in the story */}
-        <div
-          className={clsx(
-            'relative shrink-0 overflow-hidden rounded-full border-2 border-white/20',
-            personality ? 'size-18.5' : 'size-12.5',
-          )}
-        >
-          <Avatar
-            src={summary.image}
-            name={summary.name}
-            sizes='12rem'
-            preload
-            isInstant
-          />
-        </div>
-        {/* As wide as it can be, as the image keeps each box's width, and a
-            name that fits it exactly could wrap once drawn */}
-        <div className='min-w-0 flex-1'>
+      <Hero heroes={heroes} />
+
+      <div className='relative'>
+        <div className='flex items-center gap-2'>
+          <div className='relative size-7 shrink-0 overflow-hidden rounded-full border-2 border-neutral-950'>
+            <Avatar
+              src={summary.image}
+              name={summary.name}
+              sizes='6rem'
+              preload
+              isInstant
+            />
+          </div>
           {/* Wraps rather than cut off the period, which stays whole */}
-          <p className='text-[0.8125rem] font-medium [overflow-wrap:anywhere] text-neutral-400'>
+          <p className='line-clamp-2 min-w-0 flex-1 text-xs leading-tight font-bold tracking-wide [overflow-wrap:anywhere] uppercase'>
             {summary.title}
           </p>
-          <p className='line-clamp-2 text-2xl leading-tight font-semibold [overflow-wrap:anywhere]'>
-            {summary.name}
-          </p>
-          {personality && (
-            <p className='text-plex mt-1 flex items-center gap-1.5 text-sm font-semibold'>
-              <personality.Icon className='size-4 shrink-0' />
-              <span className='truncate'>{personality.name}</span>
-            </p>
-          )}
         </div>
+        <p className='mt-1.5 line-clamp-2 text-4xl leading-none font-black tracking-tight [overflow-wrap:anywhere]'>
+          {summary.name}
+        </p>
       </div>
 
-      {tops.length > 0 && (
-        <ul className='flex justify-center gap-3'>
-          {tops.map(({ type, label, item, srcs }) => (
-            <li key={type} className={tops.length > 2 ? 'w-24' : 'w-28'}>
-              <div className='relative aspect-2/3 overflow-hidden rounded-md'>
-                <PosterImage
-                  srcs={srcs}
-                  type={type}
-                  sizes='18rem'
-                  preload
-                  isInstant
-                />
-              </div>
-              <p className='mt-2 truncate text-xs text-neutral-400'>{label}</p>
-              <p className='truncate text-sm font-medium'>{item.title}</p>
-            </li>
+      {lists.length > 0 && (
+        <div
+          className={clsx(
+            'relative mt-5 grid gap-4',
+            lists.length > 1 && 'grid-cols-2',
+          )}
+        >
+          {lists.map(({ type, label, items }) => (
+            <div key={type} className='min-w-0'>
+              <p className='truncate text-[0.6875rem] font-bold tracking-wide uppercase'>
+                {label}
+              </p>
+              <ol className='mt-1'>
+                {items.map((item, index) => (
+                  <li
+                    key={`${item.rating_key}-${index}`}
+                    className='flex h-6 items-baseline gap-2'
+                  >
+                    <span className='w-4 shrink-0 text-xl leading-6 font-black tabular-nums'>
+                      {index + 1}
+                    </span>
+                    <span className='min-w-0 truncate text-sm leading-6 font-semibold'>
+                      {item.title}
+                    </span>
+                  </li>
+                ))}
+              </ol>
+            </div>
           ))}
-        </ul>
+        </div>
       )}
 
-      <SummaryStatList
-        stats={summary.stats}
-        className='rounded-2xl border border-white/10 bg-white/6'
-      />
+      {/* Black on gold, so the numbers stand out in Plex gold */}
+      <dl className='relative mt-auto grid grid-cols-2 gap-x-4 gap-y-3 rounded-2xl border border-neutral-950 bg-neutral-950 p-4 text-white'>
+        {total && (
+          <div className='col-span-2 min-w-0'>
+            <dt className='truncate text-[0.6875rem] font-semibold tracking-wide text-white/60 uppercase'>
+              {total.label}
+            </dt>
+            <dd className='text-plex truncate text-3xl leading-tight font-black'>
+              {total.value}
+            </dd>
+          </div>
+        )}
+        {extras.map(({ key, label, value, Icon }, index) => (
+          <div
+            key={key}
+            className={clsx(
+              'min-w-0',
+              // An odd one out takes the whole row
+              index === extras.length - 1 &&
+                extras.length % 2 === 1 &&
+                'col-span-2',
+            )}
+          >
+            <dt className='truncate text-[0.6875rem] font-semibold tracking-wide text-white/60 uppercase'>
+              {label}
+            </dt>
+            <dd className='flex items-center gap-1.5 text-base leading-6 font-extrabold'>
+              <Icon className='text-plex size-4 shrink-0' aria-hidden />
+              <span className='truncate'>{value}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
 
-      <p className='flex items-center justify-center gap-1.5 text-xs font-semibold text-neutral-400'>
+      <p className='relative mt-3 flex items-center justify-center gap-1.5 text-xs font-bold'>
         <AppIcon className='size-4' preload />
         {APP_NAME}
       </p>
