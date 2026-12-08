@@ -120,16 +120,34 @@ describe('rankPeople', () => {
     ])
   })
 
-  it('leaves out people with a single title', () => {
+  it('leaves out actors with a single title', () => {
+    const actors = rankPeople(
+      [
+        credited('Inception', 100, { actors: ['Leonardo DiCaprio'] }),
+        credited('Dune', 200, { actors: ['Timothée Chalamet'] }),
+      ],
+      'actors',
+    )
+
+    expect(actors).toEqual([])
+  })
+
+  it('fills the directors with single titles after the others', () => {
     const directors = rankPeople(
       [
         credited('Inception', 100, { directors: ['Christopher Nolan'] }),
-        credited('Dune', 200, { directors: ['Denis Villeneuve'] }),
+        credited('Tenet', 100, { directors: ['Christopher Nolan'] }),
+        credited('Dune', 500, { directors: ['Denis Villeneuve'] }),
+        credited('Up', 50, { directors: ['Pete Docter'] }),
       ],
       'directors',
     )
 
-    expect(directors).toEqual([])
+    expect(directors.map((director) => director.name)).toEqual([
+      'Christopher Nolan',
+      'Denis Villeneuve',
+      'Pete Docter',
+    ])
   })
 
   it('lists at most five people', () => {

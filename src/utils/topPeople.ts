@@ -202,14 +202,20 @@ export function rankPeople(
     })
   }
 
+  // Directors with a single title fill the places the others leave, so the
+  // countdown has its five
   const ranked = [...people.values()]
-    .filter((person) => person.titles.length >= MIN_TITLES)
+    .filter(
+      (person) => role === 'directors' || person.titles.length >= MIN_TITLES,
+    )
     .map((person) => ({
       ...person,
       duration: sumBy(person.titles, (title) => title.item.total_duration),
     }))
     .sort(
       (a, b) =>
+        Number(b.titles.length >= MIN_TITLES) -
+          Number(a.titles.length >= MIN_TITLES) ||
         b.duration - a.duration ||
         b.titles.length - a.titles.length ||
         a.billing - b.billing,
