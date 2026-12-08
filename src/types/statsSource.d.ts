@@ -289,7 +289,7 @@ export type ServerMembership =
   | { status: 'unavailable' }
 
 // What links that open an item in the media server need. Plex's go through
-// app.plex.tv, so only Jellyfin's use the URL.
+// app.plex.tv unless a public URL is set, as `url`.
 export type MediaServer = {
   type: MediaServerType
   id: string

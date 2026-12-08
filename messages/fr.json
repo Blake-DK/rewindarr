@@ -194,7 +194,7 @@
     "redirected": "L'URL redirige ailleurs. Saisissez l'adresse vers laquelle elle mène.",
     "unexpectedResponse": "Réponse inattendue (HTTP {status}).",
     "certificateError": "Erreur de certificat HTTPS. Vérifiez que l'URL correspond à un certificat valide.",
-    "invalidField": "Vérifiez {field, select, tautulliUrl {l'URL de Tautulli} tautulliApiKey {la clé API de Tautulli} tracearrUrl {l'URL de Tracearr} tracearrApiKey {la clé API de Tracearr} plexUrl {l'URL de Plex} jellyfinUrl {l'URL de Jellyfin} plexToken {le jeton Plex} seerrUrl {l'URL de Seerr} seerrApiKey {la clé API de Seerr} googleAnalyticsId {l'ID Google Analytics} other {les paramètres}}.",
+    "invalidField": "Vérifiez {field, select, tautulliUrl {l'URL de Tautulli} tautulliApiKey {la clé API de Tautulli} tracearrUrl {l'URL de Tracearr} tracearrApiKey {la clé API de Tracearr} plexUrl {l'URL de Plex} plexPublicUrl {l'URL de Plex} jellyfinUrl {l'URL de Jellyfin} jellyfinPublicUrl {l'URL de Jellyfin} plexToken {le jeton Plex} seerrUrl {l'URL de Seerr} seerrPublicUrl {l'URL de Seerr} seerrApiKey {la clé API de Seerr} googleAnalyticsId {l'ID Google Analytics} other {les paramètres}}.",
     "becomeASponsor": "Devenir sponsor",
     "buyMeABeer": "Offrez-moi une bière",
     "reportAnIssue": "Signaler un problème",
@@ -224,6 +224,9 @@
       "optionalService": "{service} (facultatif)",
       "plexUrlHelp": "Ajoute des liens qui ouvrent les titres dans Plex et permet au propriétaire d'un serveur Tracearr non lié de se connecter",
       "jellyfinUrlHelp": "Pour la connexion et les liens qui ouvrent les titres dans Jellyfin",
+      "publicUrl": "URL publique (facultatif)",
+      "publicUrlHelp": "Où les liens des spectateurs ouvrent {service}, si l'URL ci-dessus ne fonctionne que depuis ce serveur. Vide utilise l'URL ci-dessus.",
+      "plexPublicUrlHelp": "Les liens ouvrent l'application web de Plex ici plutôt que sur app.plex.tv. Les iPhone et iPad ouvrent toujours l'app Plex.",
       "test": "Tester",
       "testService": "Tester {service}",
       "testing": "Test en cours…",
@@ -332,6 +335,7 @@
         "libraries": "Taille et contenu des bibliothèques",
         "first_play": "Première lecture",
         "personality": "Profil de spectateur",
+        "recommendations": "Vous pourriez aimer",
         "summary": "Résumé"
       },
       "themeMusic": "Génériques",
@@ -697,6 +701,11 @@
       "closest": "Sur {serverName}, c'est <user>{userValue}</user> qui partage le plus vos goûts",
       "score": "Vos genres correspondent à <score>{scoreValue}</score>",
       "genres": "Vous adorez tous les deux <genres>{genresValue}</genres>"
+    },
+    "Recommendations": {
+      "intro": "Avant de partir : quelques titres que <enjoy>vous pourriez aimer</enjoy>, déjà disponibles sur {serverName}",
+      "shows": "Des <shows>séries</shows> comme vos préférées",
+      "movies": "Des <movies>films</movies> comme vos préférés"
     },
     "OnlyYou": {
       "count": "{countValue, plural, one {<count># titre</count> que vous avez regardé était <only>rien qu'à vous</only>} other {<count># titres</count> que vous avez regardés étaient <only>rien qu'à vous</only>}}",

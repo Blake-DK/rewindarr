@@ -74,9 +74,12 @@ export const DEFAULT_SETTINGS: Settings = {
     tracearrOtherServerIds: [],
     mediaServerType: 'plex',
     plexUrl: '',
+    plexPublicUrl: '',
     plexToken: '',
     jellyfinUrl: '',
+    jellyfinPublicUrl: '',
     seerrUrl: '',
+    seerrPublicUrl: '',
     seerrApiKey: '',
     complete: false,
   },
@@ -288,6 +291,7 @@ export const REWIND_STORIES = [
   'libraries',
   'first_play',
   'personality',
+  'recommendations',
   'summary',
 ] as const
 

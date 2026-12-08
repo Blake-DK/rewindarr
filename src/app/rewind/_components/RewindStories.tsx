@@ -34,6 +34,7 @@ import StoryMoviesGenres from './Stories/MoviesGenres'
 import StoryMoviesTop from './Stories/MoviesTop'
 import StoryOnlyYou from './Stories/OnlyYou'
 import StoryPersonality from './Stories/Personality'
+import StoryRecommendations from './Stories/Recommendations'
 import StoryRequests from './Stories/Requests'
 import StoryRequestsReach from './Stories/RequestsReach'
 import StoryServerYear from './Stories/ServerYear'
@@ -360,6 +361,9 @@ function getStories(
       : []),
     ...(userRewind.personality
       ? [createStory('personality', StoryPersonality)]
+      : []),
+    ...(isSeerrActive && userRewind.recommendations
+      ? [createStory('recommendations', StoryRecommendations)]
       : []),
     // Sums up the stories before it, so it comes last
     ...(hasRewindPlays(userRewind)

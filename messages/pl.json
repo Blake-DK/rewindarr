@@ -194,7 +194,7 @@
     "redirected": "Ten adres URL przekierowuje pod inny adres. Wpisz adres docelowy.",
     "unexpectedResponse": "Nieoczekiwana odpowiedź (HTTP {status}).",
     "certificateError": "Błąd certyfikatu HTTPS. Sprawdź, czy certyfikat jest ważny i zgodny z podanym adresem URL.",
-    "invalidField": "Sprawdź {field, select, tautulliUrl {adres URL Tautulli} tautulliApiKey {klucz API Tautulli} tracearrUrl {adres URL Tracearr} tracearrApiKey {klucz API Tracearr} plexUrl {adres URL Plex} jellyfinUrl {adres URL Jellyfin} plexToken {token Plex} seerrUrl {adres URL Seerr} seerrApiKey {klucz API Seerr} googleAnalyticsId {identyfikator Google Analytics} other {ustawienia}}.",
+    "invalidField": "Sprawdź {field, select, tautulliUrl {adres URL Tautulli} tautulliApiKey {klucz API Tautulli} tracearrUrl {adres URL Tracearr} tracearrApiKey {klucz API Tracearr} plexUrl {adres URL Plex} plexPublicUrl {adres URL Plex} jellyfinUrl {adres URL Jellyfin} jellyfinPublicUrl {adres URL Jellyfin} plexToken {token Plex} seerrUrl {adres URL Seerr} seerrPublicUrl {adres URL Seerr} seerrApiKey {klucz API Seerr} googleAnalyticsId {identyfikator Google Analytics} other {ustawienia}}.",
     "becomeASponsor": "Zostań sponsorem",
     "buyMeABeer": "Postaw mi piwo",
     "reportAnIssue": "Zgłoś problem",
@@ -224,6 +224,9 @@
       "optionalService": "{service} (opcjonalnie)",
       "plexUrlHelp": "Dodaje odnośniki do tytułów w Plex i umożliwia logowanie niepowiązanemu właścicielowi serwera Tracearr",
       "jellyfinUrlHelp": "Umożliwia logowanie i otwieranie tytułów w Jellyfin",
+      "publicUrl": "Publiczny URL (opcjonalnie)",
+      "publicUrlHelp": "Gdzie linki widzów otwierają {service}, jeśli powyższy URL działa tylko z tego serwera. Puste oznacza powyższy URL.",
+      "plexPublicUrlHelp": "Linki otwierają aplikację webową Plex tutaj zamiast app.plex.tv. iPhone'y i iPady nadal otwierają aplikację Plex.",
       "test": "Sprawdź połączenie",
       "testService": "Sprawdź połączenie z {service}",
       "testing": "Sprawdzanie połączenia…",
@@ -332,6 +335,7 @@
         "libraries": "Rozmiar i zawartość bibliotek",
         "first_play": "Pierwsze odtworzenie",
         "personality": "Twój typ widza",
+        "recommendations": "Może ci się spodobać",
         "summary": "Podsumowanie"
       },
       "themeMusic": "Motywy muzyczne",
@@ -697,6 +701,11 @@
       "closest": "Na serwerze {serverName} najbardziej podobny gust macie ty i <user>{userValue}</user>",
       "score": "Wasze gusta pokrywają się w <score>{scoreValue}</score>",
       "genres": "Wasze wspólne ulubione gatunki to <genres>{genresValue}</genres>"
+    },
+    "Recommendations": {
+      "intro": "Zanim pójdziesz: kilka tytułów, które <enjoy>mogą ci się spodobać</enjoy>, już czekają na {serverName}",
+      "shows": "<shows>Seriale</shows> jak twoje ulubione",
+      "movies": "<movies>Filmy</movies> jak twoje ulubione"
     },
     "OnlyYou": {
       "count": "{countValue, plural, one {<count># tytuł</count> z twojej historii ma <only>tylko jednego widza</only>} few {<count># tytuły</count> z twojej historii mają <only>tylko jednego widza</only>} many {<count># tytułów</count> z twojej historii ma <only>tylko jednego widza</only>} other {<count># tytułu</count> z twojej historii ma <only>tylko jednego widza</only>}}",

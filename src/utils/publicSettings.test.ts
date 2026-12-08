@@ -43,4 +43,17 @@ describe('toPublicSettings', () => {
 
     expect(toPublicSettings(settings).connection.isSeerrActive).toBe(false)
   })
+
+  it("gives browsers Seerr's public URL when one is set", () => {
+    const settings = cloneDeep(DEFAULT_SETTINGS)
+
+    settings.connection.seerrUrl = 'http://seerr:5055'
+    settings.connection.seerrPublicUrl = 'https://requests.example.com'
+    settings.connection.seerrApiKey = 'secret-seerr-key'
+
+    expect(toPublicSettings(settings).connection).toMatchObject({
+      seerrUrl: 'https://requests.example.com',
+      isSeerrActive: true,
+    })
+  })
 })

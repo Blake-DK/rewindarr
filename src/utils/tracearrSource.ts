@@ -50,8 +50,14 @@ async function getMediaServer(): Promise<MediaServer | null> {
   }
 
   const serverId = fetched ?? (await getSnapshot(key, isString))
+  // Its links open in viewers' browsers, which may only reach the public URL.
+  // Plex's only use one when it's set, and app.plex.tv otherwise.
+  const linkUrl =
+    type === 'jellyfin'
+      ? connection.jellyfinPublicUrl || url
+      : (connection.plexPublicUrl ?? '')
 
-  return serverId ? { type, id: serverId, url } : null
+  return serverId ? { type, id: serverId, url: linkUrl } : null
 }
 
 async function getServerUser(userId: string): Promise<ServerMembership> {

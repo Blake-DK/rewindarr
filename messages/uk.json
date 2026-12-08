@@ -194,7 +194,7 @@
     "redirected": "Цей URL переспрямовує на іншу адресу. Введіть кінцеву адресу.",
     "unexpectedResponse": "Неочікувана відповідь (HTTP {status}).",
     "certificateError": "Помилка сертифіката HTTPS. Переконайтеся, що сертифікат чинний і відповідає адресі.",
-    "invalidField": "Перевірте {field, select, tautulliUrl {URL Tautulli} tautulliApiKey {ключ API Tautulli} tracearrUrl {URL Tracearr} tracearrApiKey {ключ API Tracearr} plexUrl {URL Plex} jellyfinUrl {URL Jellyfin} plexToken {токен Plex} seerrUrl {URL Seerr} seerrApiKey {ключ API Seerr} googleAnalyticsId {ідентифікатор Google Analytics} other {налаштування}}.",
+    "invalidField": "Перевірте {field, select, tautulliUrl {URL Tautulli} tautulliApiKey {ключ API Tautulli} tracearrUrl {URL Tracearr} tracearrApiKey {ключ API Tracearr} plexUrl {URL Plex} plexPublicUrl {URL Plex} jellyfinUrl {URL Jellyfin} jellyfinPublicUrl {URL Jellyfin} plexToken {токен Plex} seerrUrl {URL Seerr} seerrPublicUrl {URL Seerr} seerrApiKey {ключ API Seerr} googleAnalyticsId {ідентифікатор Google Analytics} other {налаштування}}.",
     "becomeASponsor": "Стати спонсором",
     "buyMeABeer": "Пригостити пивом",
     "reportAnIssue": "Повідомити про проблему",
@@ -224,6 +224,9 @@
       "optionalService": "{service} (необов’язково)",
       "plexUrlHelp": "Додає посилання на вміст у Plex і дає змогу власнику сервера Tracearr увійти без прив’язаного облікового запису",
       "jellyfinUrlHelp": "Для входу й відкриття вмісту за посиланнями в Jellyfin",
+      "publicUrl": "Публічна URL-адреса (необов'язково)",
+      "publicUrlHelp": "Де посилання глядачів відкривають {service}, якщо URL-адреса вище працює лише з цього сервера. Порожнє поле використовує URL-адресу вище.",
+      "plexPublicUrlHelp": "Посилання відкривають вебзастосунок Plex тут замість app.plex.tv. iPhone та iPad і далі відкривають застосунок Plex.",
       "test": "Перевірити",
       "testService": "Перевірити {service}",
       "testing": "Перевірка…",
@@ -332,6 +335,7 @@
         "libraries": "Розмір і вміст бібліотек",
         "first_play": "Перше відтворення",
         "personality": "Ваш глядацький тип",
+        "recommendations": "Може сподобатися",
         "summary": "Підсумок"
       },
       "themeMusic": "Музичні теми",
@@ -697,6 +701,11 @@
       "closest": "На {serverName} найближчі до ваших смаки має <user>{userValue}</user>",
       "score": "Ваші улюблені жанри збігаються на <score>{scoreValue}</score>",
       "genres": "Вам обом подобаються <genres>{genresValue}</genres>"
+    },
+    "Recommendations": {
+      "intro": "Перш ніж піти: кілька речей, які <enjoy>можуть тобі сподобатися</enjoy>, вже чекають на {serverName}",
+      "shows": "<shows>Серіали</shows> як твої улюблені",
+      "movies": "<movies>Фільми</movies> як твої улюблені"
     },
     "OnlyYou": {
       "count": "З усього переглянутого <only>тільки ви</only> дивилися <count>{countValue, plural, one {# твір} few {# твори} many {# творів} other {# творів}}</count>",

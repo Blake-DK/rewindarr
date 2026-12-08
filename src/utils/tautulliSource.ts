@@ -150,7 +150,13 @@ async function getMediaServer(): Promise<MediaServer | null> {
 
   const serverId = fetched ?? (await getSnapshot(key, isString))
 
-  return serverId ? { type: 'plex', id: serverId, url: '' } : null
+  return serverId
+    ? {
+        type: 'plex',
+        id: serverId,
+        url: getSettings().connection.plexPublicUrl ?? '',
+      }
+    : null
 }
 
 // The Plex server Tautulli tracks

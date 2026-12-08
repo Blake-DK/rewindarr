@@ -57,4 +57,15 @@ describe('generateDeeplinkUrl', () => {
       'https://app.plex.tv/desktop#!/server/abc123/details?key=%2Flibrary%2Fmetadata%2F10',
     )
   })
+
+  it("opens Plex's web app on its public URL, and the app on iOS", () => {
+    const server = { ...PLEX, url: 'https://plex.example.com' }
+
+    expect(generateDeeplinkUrl(10, server, false)).toBe(
+      'https://plex.example.com/web/index.html#!/server/abc123/details?key=%2Flibrary%2Fmetadata%2F10',
+    )
+    expect(generateDeeplinkUrl(10, server, true)).toBe(
+      'plex://preplay/?metadataKey=%2Flibrary%2Fmetadata%2F10&server=abc123',
+    )
+  })
 })
