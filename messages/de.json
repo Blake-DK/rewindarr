@@ -195,9 +195,6 @@
     "unexpectedResponse": "Unerwartete Antwort (HTTP {status}).",
     "certificateError": "HTTPS-Zertifikatsfehler. Prüfe, ob die URL zu einem gültigen Zertifikat passt.",
     "invalidField": "Prüfe {field, select, tautulliUrl {die Tautulli-URL} tautulliApiKey {den Tautulli-API-Schlüssel} tracearrUrl {die Tracearr-URL} tracearrApiKey {den Tracearr-API-Schlüssel} plexUrl {die Plex-URL} plexPublicUrl {die Plex-URL} jellyfinUrl {die Jellyfin-URL} jellyfinPublicUrl {die Jellyfin-URL} plexToken {das Plex-Token} seerrUrl {die Seerr-URL} seerrPublicUrl {die Seerr-URL} seerrApiKey {den Seerr-API-Schlüssel} googleAnalyticsId {die Google-Analytics-ID} other {die Einstellungen}}.",
-    "becomeASponsor": "Sponsor werden",
-    "buyMeABeer": "Bier spenden",
-    "reportAnIssue": "Problem melden",
     "Nav": {
       "label": "Navigation",
       "connection": "Verbindungen",

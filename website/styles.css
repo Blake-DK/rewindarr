@@ -190,18 +190,6 @@ code {
 }
 
 /* Marks a link that leaves the page */
-.button-heart {
-  fill: #db2777;
-}
-
-.button-coffee {
-  fill: none;
-  stroke: currentcolor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.75;
-}
-
 .button-external {
   margin-right: -0.25rem;
   fill: none;
@@ -738,21 +726,6 @@ main > section {
     --underline: rgb(248 207 92 / 35%);
 
     color: var(--gold-light);
-  }
-}
-
-.support {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-
-  p {
-    max-width: 32rem;
-    margin-top: 1rem;
-    color: var(--text-muted);
-    font-size: 1.0625rem;
-    text-wrap: balance;
   }
 }
 

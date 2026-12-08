@@ -55,7 +55,7 @@ describe('getVersion', () => {
     const version = await getVersion()
 
     expect(fetchMock).toHaveBeenCalledWith(
-      'https://api.github.com/repos/RaunoT/rewindarr/releases/latest',
+      'https://api.github.com/repos/Blake-DK/rewindarr/releases/latest',
       expect.any(Object),
     )
     expect(version).toMatchObject({
@@ -78,7 +78,7 @@ describe('getVersion', () => {
     const version = await getVersion()
 
     expect(fetchMock).toHaveBeenCalledWith(
-      'https://api.github.com/repos/RaunoT/rewindarr/releases?per_page=100',
+      'https://api.github.com/repos/Blake-DK/rewindarr/releases?per_page=100',
       expect.any(Object),
     )
     expect(version).toMatchObject({

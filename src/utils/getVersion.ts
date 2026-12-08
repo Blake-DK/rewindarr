@@ -115,8 +115,8 @@ async function refreshVersion(
   isDevelop: boolean,
 ): Promise<Version> {
   const url = isDevelop
-    ? 'https://api.github.com/repos/RaunoT/rewindarr/releases?per_page=100'
-    : 'https://api.github.com/repos/RaunoT/rewindarr/releases/latest'
+    ? 'https://api.github.com/repos/Blake-DK/rewindarr/releases?per_page=100'
+    : 'https://api.github.com/repos/Blake-DK/rewindarr/releases/latest'
 
   try {
     const res = await fetch(url, {

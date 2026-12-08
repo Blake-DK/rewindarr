@@ -143,7 +143,7 @@ export default function Sidebar({ libraries, settings }: Props) {
             {version.hasUpdate && (
               <li>
                 <a
-                  href='https://github.com/RaunoT/rewindarr/releases'
+                  href='https://github.com/Blake-DK/rewindarr/releases'
                   target='_blank'
                   rel='noopener noreferrer'
                   className='sidebar-link'

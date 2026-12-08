@@ -195,9 +195,6 @@
     "unexpectedResponse": "Ootamatu vastus (HTTP {status}).",
     "certificateError": "HTTPS-sertifikaadi viga. Kontrolli, et URL vastaks kehtivale sertifikaadile.",
     "invalidField": "Kontrolli {field, select, tautulliUrl {Tautulli URL-i} tautulliApiKey {Tautulli API võtit} tracearrUrl {Tracearr URL-i} tracearrApiKey {Tracearr API võtit} plexUrl {Plexi URL-i} plexPublicUrl {Plex URL-i} jellyfinUrl {Jellyfini URL-i} jellyfinPublicUrl {Jellyfin URL-i} plexToken {Plexi tokenit} seerrUrl {Seerr URL-i} seerrPublicUrl {Seerr URL-i} seerrApiKey {Seerr API võtit} googleAnalyticsId {Google Analyticsi ID-d} other {seadeid}}.",
-    "becomeASponsor": "Hakka sponsoriks",
-    "buyMeABeer": "Osta mulle õlut",
-    "reportAnIssue": "Teata probleemist",
     "Nav": {
       "label": "Navigatsioon",
       "connection": "Ühendus",
