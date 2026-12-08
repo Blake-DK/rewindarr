@@ -30,6 +30,9 @@ export type ConnectionSettings = {
   // chosen one's. Users, libraries and links stay the chosen server's.
   tracearrOtherServerIds: string[]
   seerrUrl?: string
+  // Where viewers' links open Seerr, when the URL above only works from the
+  // server, such as a container name
+  seerrPublicUrl?: string
   seerrApiKey?: string
   mediaServerType: MediaServerType
   // For links that open an item in the server, and Jellyfin's for signing in.

@@ -365,6 +365,20 @@ export default function ConnectionSettingsForm({
             <span className='label-wrapper'>URL</span>
           </span>
         </label>
+        <label className='input-wrapper'>
+          <input
+            key={`seerr-public-url-${connectionSettings.seerrPublicUrl ?? ''}`}
+            type='url'
+            className='input'
+            placeholder='https://requests.example.com'
+            name='seerrPublicUrl'
+            defaultValue={connectionSettings.seerrPublicUrl ?? ''}
+          />
+          <span className='label'>
+            <span className='label-wrapper'>{t('Connection.publicUrl')}</span>
+            <small>{t('Connection.seerrPublicUrlHelp')}</small>
+          </span>
+        </label>
         <ConnectionTest
           service='seerr'
           serviceName='Seerr'

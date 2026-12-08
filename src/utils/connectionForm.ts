@@ -15,6 +15,9 @@ export function readConnectionForm(formData: FormData): ConnectionSettings {
       'tracearrOtherServerIds',
     ) as string[],
     seerrUrl: normalizeUrl(formData.get('seerrUrl') as string),
+    seerrPublicUrl: normalizeUrl(
+      (formData.get('seerrPublicUrl') as string | null) ?? '',
+    ),
     seerrApiKey: formData.get('seerrApiKey') as string,
     // Tautulli only tracks Plex. Tracearr's is set from the chosen server.
     mediaServerType: getSettings().connection.mediaServerType,
