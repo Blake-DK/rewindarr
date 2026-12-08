@@ -18,6 +18,9 @@ type Player = {
 type Options = {
   // What the current story plays, in order of preference
   sources: string[]
+  // What the next steps and story will play, checked ahead so a press
+  // doesn't wait on sources that turn out to be missing
+  upcoming?: string[][]
   isPlaying: boolean
   // When the browser won't play before the visitor interacts with the page
   onBlocked: () => void
@@ -39,7 +42,10 @@ export type StoryMusicController = {
 }
 
 const VOLUME = 0.7
-const FADE_DURATION = 800
+
+// Short, so a countdown's songs change with each press
+export const FADE_DURATION = 400
+
 // Timers keep running in a hidden tab, where animation frames would stop
 // before the music fades out
 const FADE_STEP = 50
@@ -49,7 +55,7 @@ const SLOT_COUNT = 2
 
 // How long the outgoing track keeps playing while waiting for a cold switch to
 // buffer before handing over
-export const HANDOFF_TIMEOUT_MS = 1500
+export const HANDOFF_TIMEOUT_MS = 600
 
 const MAX_SEEK_ATTEMPTS = 8
 // A 46-byte silent WAV lets Safari unlock the idle slot inside the user tap
@@ -469,8 +475,11 @@ export function createStoryMusicController({
 
 // Plays the first of the story's sources that loads, fading between tracks
 // across a small pool of elements. Each track picks up where it left off.
+const NO_UPCOMING: string[][] = []
+
 export default function useStoryMusic({
   sources,
+  upcoming = NO_UPCOMING,
   isPlaying,
   onBlocked,
 }: Options) {
@@ -504,6 +513,23 @@ export default function useStoryMusic({
   useEffect(() => {
     getController().sync(current, isPlaying)
   }, [current, isPlaying, getController])
+
+  const probedRef = useRef(new Map<string, boolean>())
+  // The lists change identity on every render, so they're compared as text
+  const upcomingKey = JSON.stringify(upcoming)
+
+  useEffect(() => {
+    const lists = JSON.parse(upcomingKey) as string[][]
+    const controller = new AbortController()
+    const markFailed = (url: string) =>
+      setFailed((prev) => (prev.includes(url) ? prev : [...prev, url]))
+
+    for (const list of lists) {
+      void probeSources(list, probedRef.current, controller.signal, markFailed)
+    }
+
+    return () => controller.abort()
+  }, [upcomingKey])
 
   useEffect(() => {
     return () => {
@@ -601,4 +627,58 @@ export function fadeTo(
 
   player.fade = fade
   player.fadeTarget = target
+}
+
+// Asks for each source in turn until one answers, warming the server's
+// lookups and marking the missing ones so playback skips them. What was
+// learnt is kept in `known` for the next lists.
+export async function probeSources(
+  sources: string[],
+  known: Map<string, boolean>,
+  signal: AbortSignal,
+  onMissing: (url: string) => void,
+  request: typeof fetch = fetch,
+): Promise<void> {
+  for (const url of sources) {
+    if (url.startsWith('data:')) {
+      return
+    }
+
+    const isKnownOk = known.get(url)
+
+    if (isKnownOk !== undefined) {
+      if (isKnownOk) {
+        return
+      }
+
+      continue
+    }
+
+    try {
+      const res = await request(url, {
+        headers: { Range: 'bytes=0-1' },
+        signal,
+      })
+
+      await res.body?.cancel()
+
+      if (res.ok) {
+        known.set(url, true)
+
+        return
+      }
+
+      if (res.status === 404) {
+        known.set(url, false)
+        onMissing(url)
+
+        continue
+      }
+
+      // Anything else says nothing about the source
+      return
+    } catch {
+      return
+    }
+  }
 }

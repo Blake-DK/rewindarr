@@ -84,3 +84,16 @@ export function getFillerMusic(
 ): string[] {
   return [...(soundtracks ?? []), ...(track ? [track] : [])]
 }
+
+// What the current story's later steps and the next story will play, so it
+// can be checked ahead of the press that plays it
+export function getUpcomingMusic(
+  current: { music?: string[]; stepMusic?: StepMusic[] } | undefined,
+  next: { music?: string[]; stepMusic?: StepMusic[] } | undefined,
+): string[][] {
+  return [
+    ...(current?.stepMusic ?? []).map(({ music }) => music),
+    ...(next?.music ? [next.music] : []),
+    ...(next?.stepMusic ?? []).slice(0, 1).map(({ music }) => music),
+  ].filter((music) => music.length > 0)
+}

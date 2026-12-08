@@ -2,7 +2,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
   createStoryMusicController,
   fadeTo,
+  FADE_DURATION,
   HANDOFF_TIMEOUT_MS,
+  probeSources,
   pickPlayerSlot,
   shouldFadeOut,
 } from './useStoryMusic'
@@ -283,7 +285,7 @@ describe('fadeTo', () => {
     expect(player.audio.pause).toHaveBeenCalledTimes(1)
   })
 
-  it('fades smoothly over 800ms when volume is controllable', () => {
+  it('fades smoothly over FADE_DURATION when volume is controllable', () => {
     const player = makePlayer({ volume: 0, paused: false })
     const onDone = vi.fn()
 
@@ -292,12 +294,12 @@ describe('fadeTo', () => {
     expect(player.fade).not.toBeNull()
     expect(vi.getTimerCount()).toBe(1)
 
-    vi.advanceTimersByTime(400)
+    vi.advanceTimersByTime(FADE_DURATION / 2)
     expect(player.audio.volume).toBeGreaterThan(0)
     expect(player.audio.volume).toBeLessThan(0.7)
     expect(onDone).not.toHaveBeenCalled()
 
-    vi.advanceTimersByTime(400)
+    vi.advanceTimersByTime(FADE_DURATION / 2)
     expect(player.audio.volume).toBe(0.7)
     expect(player.fade).toBeNull()
     expect(onDone).toHaveBeenCalledTimes(1)
@@ -559,5 +561,68 @@ describe('createStoryMusicController', () => {
     controller.sync('a', true)
     expect(controller.getSlots()).toHaveLength(2)
     controller.dispose()
+  })
+})
+
+describe('probeSources', () => {
+  function answer(status: number) {
+    return Promise.resolve(new Response(null, { status }))
+  }
+
+  it('marks missing sources and stops at the first that answers', async () => {
+    const request = vi.fn((url: string) => answer(url === 'b' ? 206 : 404))
+    const known = new Map<string, boolean>()
+    const onMissing = vi.fn()
+
+    await probeSources(
+      ['a', 'b', 'c'],
+      known,
+      new AbortController().signal,
+      onMissing,
+      request as unknown as typeof fetch,
+    )
+
+    expect(request.mock.calls.map(([url]) => url)).toEqual(['a', 'b'])
+    expect(onMissing).toHaveBeenCalledWith('a')
+    expect(known).toEqual(
+      new Map([
+        ['a', false],
+        ['b', true],
+      ]),
+    )
+  })
+
+  it('asks nothing again that it already knows', async () => {
+    const request = vi.fn(() => answer(200))
+    const known = new Map([
+      ['a', false],
+      ['b', true],
+    ])
+
+    await probeSources(
+      ['a', 'b', 'c'],
+      known,
+      new AbortController().signal,
+      vi.fn(),
+      request as unknown as typeof fetch,
+    )
+
+    expect(request).not.toHaveBeenCalled()
+  })
+
+  it('stops without marking on an answer that says nothing', async () => {
+    const request = vi.fn(() => answer(500))
+    const onMissing = vi.fn()
+
+    await probeSources(
+      ['a', 'b'],
+      new Map(),
+      new AbortController().signal,
+      onMissing,
+      request as unknown as typeof fetch,
+    )
+
+    expect(request).toHaveBeenCalledTimes(1)
+    expect(onMissing).not.toHaveBeenCalled()
   })
 })

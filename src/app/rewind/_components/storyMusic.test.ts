@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   getCountdownMusic,
   getFillerMusic,
+  getUpcomingMusic,
   getStepMusic,
   rotate,
 } from './storyMusic'
@@ -74,5 +75,37 @@ describe('getFillerMusic', () => {
   it('plays nothing without either', () => {
     expect(getFillerMusic(undefined, null)).toEqual([])
     expect(getFillerMusic([], null)).toEqual([])
+  })
+})
+
+describe('getUpcomingMusic', () => {
+  it("lists the story's steps, then the next story's music and first step", () => {
+    expect(
+      getUpcomingMusic(
+        {
+          music: ['now'],
+          stepMusic: [
+            { step: 0, music: ['five'] },
+            { step: 1, music: ['four'] },
+          ],
+        },
+        {
+          music: ['next'],
+          stepMusic: [
+            { step: 2, music: ['top'] },
+            { step: 3, music: ['later'] },
+          ],
+        },
+      ),
+    ).toEqual([['five'], ['four'], ['next'], ['top']])
+  })
+
+  it('leaves out empty lists and missing stories', () => {
+    expect(
+      getUpcomingMusic(
+        { music: [], stepMusic: [{ step: 0, music: [] }] },
+        undefined,
+      ),
+    ).toEqual([])
   })
 })
