@@ -4,11 +4,23 @@ import { Play } from '@/types/playHistory'
 // doesn't keep coming back to the same few
 export const SOUNDTRACK_POOL = 50
 
-// The films the viewer spent the most time on, by TMDB ID, the most first
+type MoviePlay = Pick<Play, 'mediaType' | 'tmdbId' | 'durationMs'>
+
+// The films the viewer spent the most time on, by TMDB ID, the most first.
+// With fewer than the count in the period, the rest are their most watched
+// from before it.
 export function getTopMovieTmdbIds(
-  plays: Pick<Play, 'mediaType' | 'tmdbId' | 'durationMs'>[],
+  plays: MoviePlay[],
   count = SOUNDTRACK_POOL,
+  earlierPlays: MoviePlay[] = [],
 ): number[] {
+  const top = rankMovies(plays).slice(0, count)
+  const extra = rankMovies(earlierPlays).filter((id) => !top.includes(id))
+
+  return [...top, ...extra].slice(0, count)
+}
+
+function rankMovies(plays: MoviePlay[]): number[] {
   const durations = new Map<number, number>()
 
   for (const play of plays) {
@@ -22,7 +34,6 @@ export function getTopMovieTmdbIds(
 
   return [...durations]
     .sort((a, b) => b[1] - a[1] || a[0] - b[0])
-    .slice(0, count)
     .map(([tmdbId]) => tmdbId)
 }
 
