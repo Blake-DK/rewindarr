@@ -331,6 +331,7 @@
         "libraries": "Dimensione e contenuto delle librerie",
         "first_play": "Prima riproduzione",
         "personality": "Profilo da spettatore",
+        "recommendations": "Potrebbe piacerti",
         "summary": "Riepilogo"
       },
       "themeMusic": "Sigle",
@@ -696,6 +697,11 @@
       "closest": "Tra tutti su {serverName}, <user>{userValue}</user> è chi condivide di più i tuoi gusti",
       "score": "Affinità nei vostri generi: <score>{scoreValue}</score>",
       "genres": "Amate entrambi <genres>{genresValue}</genres>"
+    },
+    "Recommendations": {
+      "intro": "Prima di andare: qualche titolo che <enjoy>potrebbe piacerti</enjoy>, già disponibile su {serverName}",
+      "shows": "<shows>Serie</shows> come le tue preferite",
+      "movies": "<movies>Film</movies> come i tuoi preferiti"
     },
     "OnlyYou": {
       "count": "{countValue, plural, one {<count># titolo</count> che hai guardato era <only>solo tuo</only>} other {<count># titoli</count> che hai guardato erano <only>solo tuoi</only>}}",

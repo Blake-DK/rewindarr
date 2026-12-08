@@ -331,6 +331,7 @@
         "libraries": "Library size and count",
         "first_play": "First play",
         "personality": "Viewing personality",
+        "recommendations": "You might enjoy",
         "summary": "Summary"
       },
       "themeMusic": "Theme songs",
@@ -696,6 +697,11 @@
       "closest": "Of everyone on {serverName}, <user>{userValue}</user> shares your taste the most",
       "score": "Your genres are a <score>{scoreValue}</score> match",
       "genres": "You both love <genres>{genresValue}</genres>"
+    },
+    "Recommendations": {
+      "intro": "Before you go: a few things <enjoy>you might enjoy</enjoy>, already waiting on {serverName}",
+      "shows": "<shows>Shows</shows> like your favourites",
+      "movies": "<movies>Movies</movies> like your favourites"
     },
     "OnlyYou": {
       "count": "{countValue, plural, one {<count># title</count> you watched was} other {<count># titles</count> you watched were}} <only>yours alone</only>",

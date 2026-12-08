@@ -24,6 +24,7 @@ import {
   ClockIcon,
   FingerPrintIcon,
   ForwardIcon,
+  HandThumbUpIcon,
   HeartIcon,
   PhotoIcon,
   SparklesIcon,
@@ -92,10 +93,15 @@ const STORY_ICONS: Record<
   libraries: STAT_ICONS.size,
   first_play: CalendarIcon,
   personality: SparklesIcon,
+  recommendations: HandThumbUpIcon,
   summary: PhotoIcon,
 }
 // Only told with Seerr
-const REQUEST_STORIES: RewindStoryId[] = ['requests', 'requests_reach']
+const REQUEST_STORIES: RewindStoryId[] = [
+  'requests',
+  'requests_reach',
+  'recommendations',
+]
 // Where users start depends on what they can open
 const USER: Viewer = { isLoggedIn: true, isAdmin: false }
 

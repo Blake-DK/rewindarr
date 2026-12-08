@@ -331,6 +331,7 @@
         "libraries": "Bibliotheksgröße und -inhalt",
         "first_play": "Erste Wiedergabe",
         "personality": "Zuschauertyp",
+        "recommendations": "Könnte dir gefallen",
         "summary": "Zusammenfassung"
       },
       "themeMusic": "Titelmelodien",
@@ -696,6 +697,11 @@
       "closest": "Von allen auf {serverName} teilt <user>{userValue}</user> deinen Geschmack am meisten",
       "score": "Eure Genres stimmen zu <score>{scoreValue}</score> überein",
       "genres": "Ihr beide liebt <genres>{genresValue}</genres>"
+    },
+    "Recommendations": {
+      "intro": "Bevor du gehst: ein paar Dinge, die <enjoy>dir gefallen könnten</enjoy> und schon auf {serverName} warten",
+      "shows": "<shows>Serien</shows> wie deine Favoriten",
+      "movies": "<movies>Filme</movies> wie deine Favoriten"
     },
     "OnlyYou": {
       "count": "{countValue, plural, one {<count># Titel</count>, den du geschaut hast, gehörte <only>nur dir</only>} other {<count># Titel</count>, die du geschaut hast, gehörten <only>nur dir</only>}}",
