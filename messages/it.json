@@ -404,7 +404,9 @@
       "shareLinksResetDescription": "Tutti i link condivisi finora smettono di funzionare",
       "shareLinksResetDone": "I link condivisi prima non funzionano più",
       "shareLinksResetError": "Impossibile reimpostare i link",
-      "shareLinksUsers": "Utenti"
+      "shareLinksUsers": "Utenti",
+      "linkOpened": "Aperto il {date}, {count, plural, one {una volta} other {# volte}}{isFinished, select, true {, guardato fino alla fine} other {}}",
+      "linkNotOpened": "Non ancora aperto"
     },
     "Email": {
       "title": "Impostazioni email",

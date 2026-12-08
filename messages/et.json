@@ -404,7 +404,9 @@
       "shareLinksResetDescription": "Kõik seni jagatud lingid lakkavad töötamast",
       "shareLinksResetDone": "Varem jagatud lingid enam ei tööta",
       "shareLinksResetError": "Linke ei õnnestunud lähtestada",
-      "shareLinksUsers": "Kasutajad"
+      "shareLinksUsers": "Kasutajad",
+      "linkOpened": "Avatud {date}, {count, plural, one {üks kord} other {# korda}}{isFinished, select, true {, vaadatud lõpuni} other {}}",
+      "linkNotOpened": "Pole veel avatud"
     },
     "Email": {
       "title": "E-posti seaded",

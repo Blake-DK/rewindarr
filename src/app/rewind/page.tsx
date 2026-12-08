@@ -226,6 +226,11 @@ async function RewindContent({
       view={view}
       ownHrefs={ownHrefs}
       unseenEdition={unseenEdition}
+      share={
+        isShared && userId && shareKey
+          ? { userId, key: shareKey, edition: getRewindEdition(period) }
+          : null
+      }
     />
   )
 }

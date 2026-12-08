@@ -404,7 +404,9 @@
       "shareLinksResetDescription": "Усі попередні посилання перестануть працювати",
       "shareLinksResetDone": "Попередні посилання більше не працюють",
       "shareLinksResetError": "Не вдалося скинути посилання",
-      "shareLinksUsers": "Користувачі"
+      "shareLinksUsers": "Користувачі",
+      "linkOpened": "Відкрито {date}, {count, plural, one {# раз} few {# рази} many {# разів} other {# разу}}{isFinished, select, true {, переглянуто до кінця} other {}}",
+      "linkNotOpened": "Ще не відкрито"
     },
     "Email": {
       "title": "Налаштування пошти",

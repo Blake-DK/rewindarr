@@ -1,13 +1,14 @@
 'use client'
 
 import { toastQueue } from '@/components/Toasts'
+import type { RewindOpen } from '@/utils/rewindOpens'
 import {
   ArrowUpOnSquareIcon,
   CheckIcon,
   LinkIcon,
 } from '@heroicons/react/24/outline'
 import clsx from 'clsx'
-import { useTranslations } from 'next-intl'
+import { useFormatter, useTranslations } from 'next-intl'
 import { useRouter } from 'next/navigation'
 import {
   Suspense,
@@ -26,6 +27,8 @@ export type ShareUser = {
   thumb: string | null
   // Signed by the server
   path: string
+  // When their link was last played, for its latest edition
+  open: RewindOpen | null
 }
 
 type Props = {
@@ -172,6 +175,29 @@ function ShareLinkButton({ user, isDisabled }: ButtonProps) {
   )
 }
 
+// Whether they've played their link, so the admin can see who has
+function LinkOpened({ open }: { open: RewindOpen | null }) {
+  const t = useTranslations('Settings.Rewind')
+  const format = useFormatter()
+
+  return (
+    <span className='text-xs text-neutral-400'>
+      {open
+        ? t('linkOpened', {
+            date: format.dateTime(open.firstAt, {
+              day: 'numeric',
+              month: 'short',
+              hour: 'numeric',
+              minute: '2-digit',
+            }),
+            count: open.opens,
+            isFinished: String(open.finishedAt !== null),
+          })
+        : t('linkNotOpened')}
+    </span>
+  )
+}
+
 type ListProps = {
   users: Promise<ShareUser[] | null>
   isDisabled: boolean
@@ -195,7 +221,12 @@ function ShareLinkList({ users: usersRequest, isDisabled }: ListProps) {
       searchLabel={t('shareLinksSearch')}
       emptyLabel={t('shareLinksNoUsers')}
     >
-      {(user) => <ShareLinkButton user={user} isDisabled={isDisabled} />}
+      {(user) => (
+        <>
+          <LinkOpened open={user.open} />
+          <ShareLinkButton user={user} isDisabled={isDisabled} />
+        </>
+      )}
     </UserSearchList>
   )
 }

@@ -2,6 +2,7 @@ import { requireSettingsAccess } from '@/lib/access'
 import getSettings from '@/utils/getSettings'
 import { checkRequiredSettings } from '@/utils/helpers'
 import { toPublicSettings } from '@/utils/publicSettings'
+import { getLatestOpen, readRewindOpens } from '@/utils/rewindOpens'
 import { canShareRewind, getRewindSharePath } from '@/utils/rewindShare'
 import { getRewindUserName } from '@/utils/rewindUser'
 import { getActiveUsers } from '@/utils/statsSource'
@@ -23,6 +24,7 @@ async function getShareUsers(): Promise<ShareUser[] | null> {
 
   try {
     const users = await getActiveUsers(settings)
+    const opens = readRewindOpens()
 
     return users
       .flatMap((user) => {
@@ -36,6 +38,7 @@ async function getShareUsers(): Promise<ShareUser[] | null> {
                 name: getRewindUserName(user),
                 thumb: user.user_thumb || user.thumb || null,
                 path,
+                open: getLatestOpen(opens, id),
               },
             ]
           : []
