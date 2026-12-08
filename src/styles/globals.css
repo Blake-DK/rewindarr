@@ -342,6 +342,11 @@
     }
   }
 
+  /* Room at the end of the page for the View as banner, which floats over it */
+  body:has(.view-as-banner) main {
+    @apply pb-20;
+  }
+
   /* A story taller than the window fades out at the bottom while there's
      more below, the fade shrinking away as it reaches the end. Scrolled
      down, it fades out at the top too, before reaching the progress bar

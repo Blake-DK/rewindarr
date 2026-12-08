@@ -1,12 +1,12 @@
 'use server'
 
-import { authOptions } from '@/lib/auth'
+import { getAppSession } from '@/lib/viewAs'
 import { Settings } from '@/types/settings'
 import { Activity, ActivitySession } from '@/types/statsSource'
 import getSettings from '@/utils/getSettings'
 import { canViewFeature, getOwnOnlyUserId, getViewer } from '@/utils/helpers'
 import { getActivity as fetchActivity } from '@/utils/statsSource'
-import { getServerSession, Session } from 'next-auth'
+import { Session } from 'next-auth'
 
 // Only the fields the activity page renders are sent to the browser.
 const SESSION_FIELDS = [
@@ -97,7 +97,7 @@ function toPublicSession(
 
 export default async function getActivity(): Promise<Activity | null> {
   const settings = getSettings()
-  const viewer = await getServerSession(authOptions)
+  const viewer = await getAppSession()
 
   if (!canViewFeature(settings, 'activity', getViewer(viewer))) {
     return null

@@ -1,5 +1,5 @@
 import { Settings } from '@/types/settings'
-import { decode, getToken } from 'next-auth/jwt'
+import { decode, getToken, JWT } from 'next-auth/jwt'
 import { NextRequest, NextResponse } from 'next/server'
 import { recheckServerUser } from './lib/auth'
 import { CALLBACK_URL_PARAM, getCallbackPath } from './utils/callbackUrl'
@@ -9,6 +9,7 @@ import {
   checkRequiredSettings,
   getFirstHeaderValue,
   getSettingsPage,
+  getViewer,
   isInitialSetup,
   isLoginRequired,
   isPostUpdateMissingSettings,
@@ -22,6 +23,8 @@ import {
   REWIND_SHARE_HEADER,
   toShareCookie,
 } from './utils/rewindShare'
+import { getActiveUsers } from './utils/statsSource'
+import { toAppSession, VIEW_AS_COOKIE } from './utils/viewAs'
 
 // The proxy runs on the Node.js runtime, so it reads the settings file
 // directly instead of going through an HTTP round trip.
@@ -107,6 +110,18 @@ function getSessionToken(req: NextRequest) {
       return token && recheckServerUser(token)
     },
   })
+}
+
+// Who the home page is for: the signed-in user, or the user an admin views
+// the app as, by the same rules as the pages' getAppSession
+async function getHomeViewer(req: NextRequest, token: JWT) {
+  const session = await toAppSession(
+    { user: { id: token.id, isAdmin: !!token.isAdmin }, expires: '' },
+    req.cookies.get(VIEW_AS_COOKIE)?.value,
+    () => getActiveUsers(),
+  )
+
+  return getViewer(session)
 }
 
 // The user and key of a shared Rewind's link, when it's a valid one
@@ -259,7 +274,7 @@ export default async function proxy(req: NextRequest) {
     req.method === 'GET' &&
     settings &&
     !missingSetting &&
-    startsOnRewind(settings, { isLoggedIn: true, isAdmin: !!token.isAdmin })
+    startsOnRewind(settings, await getHomeViewer(req, token))
   ) {
     return NextResponse.redirect(new URL('/rewind', req.nextUrl))
   }

@@ -1,7 +1,6 @@
-import { authOptions } from '@/lib/auth'
+import { getAppSession } from '@/lib/viewAs'
 import getSettings from '@/utils/getSettings'
 import { checkRequiredSettings } from '@/utils/helpers'
-import { getServerSession } from 'next-auth'
 import { OverviewSkeleton } from '../_components/Overview'
 
 // The home page's own skeleton, so it doesn't change into another one once
@@ -9,7 +8,7 @@ import { OverviewSkeleton } from '../_components/Overview'
 // sections while their layouts load.
 export default async function Loading() {
   const settings = getSettings()
-  const session = await getServerSession(authOptions)
+  const session = await getAppSession()
 
   // The login and setup screens have nothing to stand in for
   if (

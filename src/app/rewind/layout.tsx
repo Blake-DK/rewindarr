@@ -1,6 +1,6 @@
 import HeaderControls from '@/app/_components/HeaderControls'
 import PageTitle from '@/app/_components/PageTitle'
-import { authOptions } from '@/lib/auth'
+import { getAppSession } from '@/lib/viewAs'
 import { TIME_ZONE_COOKIE_NAME } from '@/utils/constants'
 import getRewindEditions from '@/utils/getRewindEditions'
 import getSettings from '@/utils/getSettings'
@@ -11,7 +11,6 @@ import { getRewindUserName } from '@/utils/rewindUser'
 import { getActiveUsers } from '@/utils/statsSource'
 import { toTimeZone } from '@/utils/timeZone'
 import { Viewport } from 'next'
-import { getServerSession } from 'next-auth'
 import { getTranslations } from 'next-intl/server'
 import { cookies, headers } from 'next/headers'
 import { notFound } from 'next/navigation'
@@ -35,7 +34,7 @@ const getEditions = cache(getRewindEditions)
 
 export default async function RewindLayout({ children }: Props) {
   const settings = getSettings()
-  const session = await getServerSession(authOptions)
+  const session = await getAppSession()
   // Checked by the proxy, from the link's key
   const sharedUserId = (await headers()).get(REWIND_SHARE_HEADER)
 

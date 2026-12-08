@@ -9,7 +9,7 @@ import Totals, {
   TotalSkeleton,
   TotalsSkeleton,
 } from '@/components/Totals'
-import { authOptions } from '@/lib/auth'
+import { getAppSession } from '@/lib/viewAs'
 import { DashboardSearchParams } from '@/types/dashboard'
 import { HistoryEntry, HistoryKind, HistoryTotals } from '@/types/history'
 import { Settings } from '@/types/settings'
@@ -50,7 +50,7 @@ import {
 } from '@heroicons/react/24/outline'
 import { sortBy, upperFirst } from 'lodash'
 import { Metadata } from 'next'
-import { getServerSession, Session } from 'next-auth'
+import { Session } from 'next-auth'
 import { useTranslations } from 'next-intl'
 import {
   getFormatter,
@@ -484,7 +484,7 @@ export default async function HistoryPage({ searchParams }: Props) {
   const page = firstParam(rawPage)
   const rows = firstParam(rawRows)
   const settings = getSettings()
-  const session = await getServerSession(authOptions)
+  const session = await getAppSession()
 
   if (!canViewFeature(settings, 'history', getViewer(session))) {
     return notFound()

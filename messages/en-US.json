@@ -504,6 +504,14 @@
   "UserSelect": {
     "label": "Select user"
   },
+  "ViewAs": {
+    "menuItem": "View as…",
+    "title": "View as",
+    "description": "See the app as this user sees it, until you stop. Nothing you open is marked as seen for them.",
+    "error": "Couldn't load the users. Try again later.",
+    "banner": "Viewing as {name}",
+    "stop": "Stop"
+  },
   "YearSelect": {
     "label": "Select year"
   },

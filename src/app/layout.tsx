@@ -1,5 +1,4 @@
-import { authOptions } from '@/lib/auth'
-import '@/styles/globals.css'
+import { getAppSession } from '@/lib/viewAs'
 import {
   ACTIVITY_DETAILS_COOKIE_NAME,
   APP_NAME,
@@ -7,6 +6,7 @@ import {
   META_DESCRIPTION,
 } from '@/utils/constants'
 import getSettings from '@/utils/getSettings'
+import '@/styles/globals.css'
 import getVersion from '@/utils/getVersion'
 import {
   canViewFeature,
@@ -19,9 +19,9 @@ import {
 import { toPublicSettings } from '@/utils/publicSettings'
 import { REWIND_SHARE_HEADER } from '@/utils/rewindShare'
 import { getReachableLibraries } from '@/utils/statsSource'
+import { isViewingAs } from '@/utils/viewAs'
 import { SerwistProvider } from '@serwist/next/react'
 import { Metadata, Viewport } from 'next'
-import { getServerSession } from 'next-auth'
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale } from 'next-intl/server'
 import { cookies, headers } from 'next/headers'
@@ -29,6 +29,7 @@ import { ReactNode } from 'react'
 import AppProvider from './_components/AppProvider'
 import GoogleAnalytics from './_components/GoogleAnalytics'
 import SessionProviderWrapper from './_components/SessionProvider'
+import { ViewAsBanner } from './_components/ViewAs'
 
 // Link previews need the full address of the image. Without a set one, it's
 // the address the page was asked for.
@@ -105,7 +106,7 @@ export default async function RootLayout({ children }: Props) {
   const version = await getVersion({ wait: false })
   const locale = await getLocale()
   const missingSetting = checkRequiredSettings(settings)
-  const session = await getServerSession(authOptions)
+  const session = await getAppSession()
   // Set by the proxy. Reading it also keeps every page dynamically rendered,
   // which the nonce needs: a static page would have none.
   const requestHeaders = await headers()
@@ -141,7 +142,12 @@ export default async function RootLayout({ children }: Props) {
                 nonce={nonce}
               />
             )}
-            <SessionProviderWrapper session={session}>
+            {/* A new start for whoever the session is, as the provider keeps
+                the first one it's given */}
+            <SessionProviderWrapper
+              key={session?.user.id ?? ''}
+              session={session}
+            >
               <AppProvider
                 missingSetting={missingSetting}
                 version={version}
@@ -156,6 +162,12 @@ export default async function RootLayout({ children }: Props) {
                 {children}
               </AppProvider>
             </SessionProviderWrapper>
+            {isViewingAs(session) && session && (
+              <ViewAsBanner
+                name={session.user.name ?? ''}
+                image={session.user.image}
+              />
+            )}
           </NextIntlClientProvider>
         </SerwistProvider>
       </body>
