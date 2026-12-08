@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   getCountdownMusic,
   getFillerMusic,
+  getUpcomingMusic,
   getStepMusic,
   rotate,
 } from './storyMusic'
