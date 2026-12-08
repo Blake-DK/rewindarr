@@ -98,7 +98,7 @@ export function createStoryMusicController({
   onBlocked,
   onFailed,
   onEnded = () => {},
-  onPlay = showAppInNowPlaying,
+  onPlay = () => showAppInNowPlaying(),
   onDispose = clearNowPlaying,
 }: StoryMusicControllerOptions): StoryMusicController {
   const slots: Player[] = []
