@@ -39,6 +39,9 @@ export type ConnectionSettings = {
   // Each server keeps its own, like the statistics sources.
   plexUrl: string
   jellyfinUrl: string
+  // Where viewers' links open Jellyfin, when the URL above only works from
+  // the server
+  jellyfinPublicUrl?: string
   // Optional, lets Rewind play theme songs from the Plex library
   plexToken?: string
   complete: boolean

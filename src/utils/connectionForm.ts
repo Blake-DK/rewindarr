@@ -24,6 +24,9 @@ export function readConnectionForm(formData: FormData): ConnectionSettings {
     plexUrl: normalizeUrl(formData.get('plexUrl') as string),
     plexToken: ((formData.get('plexToken') as string | null) ?? '').trim(),
     jellyfinUrl: normalizeUrl(formData.get('jellyfinUrl') as string),
+    jellyfinPublicUrl: normalizeUrl(
+      (formData.get('jellyfinPublicUrl') as string | null) ?? '',
+    ),
     complete: true,
   }
 }

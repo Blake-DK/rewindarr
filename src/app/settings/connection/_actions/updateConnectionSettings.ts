@@ -47,6 +47,7 @@ const baseSchema = z.object({
   mediaServerType: z.enum(['plex', 'jellyfin']),
   plexUrl: httpUrl.or(z.literal('')),
   jellyfinUrl: httpUrl.or(z.literal('')),
+  jellyfinPublicUrl: httpUrl.optional().or(z.literal('')),
   plexToken: z.string().optional(),
   complete: z.boolean(),
 })

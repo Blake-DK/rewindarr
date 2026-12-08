@@ -318,6 +318,22 @@ export default function ConnectionSettingsForm({
               <small>{t('Connection.jellyfinUrlHelp')}</small>
             </span>
           </label>
+          <label className={clsx('input-wrapper', { hidden: !isJellyfin })}>
+            <input
+              key={`jellyfin-public-url-${connectionSettings.jellyfinPublicUrl ?? ''}`}
+              type='url'
+              className='input'
+              placeholder='https://watch.example.com'
+              name='jellyfinPublicUrl'
+              defaultValue={connectionSettings.jellyfinPublicUrl ?? ''}
+            />
+            <span className='label'>
+              <span className='label-wrapper'>{t('Connection.publicUrl')}</span>
+              <small>
+                {t('Connection.publicUrlHelp', { service: 'Jellyfin' })}
+              </small>
+            </span>
+          </label>
           <label className={clsx('input-wrapper', { hidden: isJellyfin })}>
             <input
               key={`plex-token-${connectionSettings.plexToken}`}
@@ -376,7 +392,7 @@ export default function ConnectionSettingsForm({
           />
           <span className='label'>
             <span className='label-wrapper'>{t('Connection.publicUrl')}</span>
-            <small>{t('Connection.seerrPublicUrlHelp')}</small>
+            <small>{t('Connection.publicUrlHelp', { service: 'Seerr' })}</small>
           </span>
         </label>
         <ConnectionTest

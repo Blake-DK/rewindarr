@@ -522,3 +522,25 @@ describe('getInactiveUser', () => {
     await expect(tracearrSource.getInactiveUser('2')).resolves.toBeNull()
   })
 })
+
+describe('getMediaServer', () => {
+  it('links Jellyfin titles to its public URL, and reads from the other', async () => {
+    const settings = cloneDeep(DEFAULT_SETTINGS)
+
+    settings.connection.mediaServerType = 'jellyfin'
+    settings.connection.jellyfinUrl = 'http://jellyfin:8096'
+    settings.connection.jellyfinPublicUrl = 'https://watch.example.com'
+    vi.mocked(getSettings).mockReturnValue(settings)
+    vi.mocked(fetchMediaServerId).mockResolvedValue('server-1')
+
+    await expect(tracearrSource.getMediaServer()).resolves.toEqual({
+      type: 'jellyfin',
+      id: 'server-1',
+      url: 'https://watch.example.com',
+    })
+    expect(fetchMediaServerId).toHaveBeenCalledWith(
+      'jellyfin',
+      'http://jellyfin:8096',
+    )
+  })
+})

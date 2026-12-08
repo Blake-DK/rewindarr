@@ -51,7 +51,10 @@ async function getMediaServer(): Promise<MediaServer | null> {
 
   const serverId = fetched ?? (await getSnapshot(key, isString))
 
-  return serverId ? { type, id: serverId, url } : null
+  // Its links open in viewers' browsers, which may only reach the public URL
+  const linkUrl = (type === 'jellyfin' && connection.jellyfinPublicUrl) || url
+
+  return serverId ? { type, id: serverId, url: linkUrl } : null
 }
 
 async function getServerUser(userId: string): Promise<ServerMembership> {
