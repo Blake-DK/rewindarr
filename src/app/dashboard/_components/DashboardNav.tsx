@@ -6,6 +6,7 @@ import DashboardNavContent from './DashboardNavContent'
 export type DashboardNavProps = {
   libraries: Library[]
   isUsersPageActive: boolean
+  isCollectionsPageActive: boolean
   filterAccess: DashboardFilterAccess
   isMenu?: boolean
 }

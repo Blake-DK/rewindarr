@@ -69,6 +69,8 @@
     "showMore": "Show more",
     "title": "Dashboard",
     "usersTitle": "Users",
+    "collectionsTitle": "Collections",
+    "collectionsHelp": "What was watched from the collections Agregarr keeps on Plex's home screen, as nobody's clicks on them are recorded. A play counts toward a collection when its movie or show is in the collection now, so titles added or removed later change earlier periods too.",
     "users": "{count, plural, one {# user} other {# users}}"
   },
   "DashboardFilters": {
@@ -81,7 +83,8 @@
   },
   "DashboardNavContent": {
     "label": "Dashboard navigation",
-    "users": "Users"
+    "users": "Users",
+    "collections": "Collections"
   },
   "Error": {
     "title": "Uh oh. Something went wrong!",
@@ -321,6 +324,7 @@
         "habits_hour": "Favorite hour",
         "taste_match": "Taste match",
         "only_you": "Yours alone",
+        "collections": "Collections",
         "users_top": "Top users",
         "requests": "Requests",
         "requests_reach": "Request reach",
@@ -700,6 +704,11 @@
       "nobodyElseShare": "Nobody else on {serverName} watched {countValue, plural, one {it} other {them}}. That's <share>{shareValue}</share> of the titles you watched.",
       "top": "{countValue, plural, one {It was <title>{titleValue}</title>} other {Your favorite of them was <title>{titleValue}</title>}}",
       "topMostTime": "The one you spent the most time watching was <title>{titleValue}</title>"
+    },
+    "Collections": {
+      "top": "The collection you watched the most from was <title>{titleValue}</title>",
+      "watched": "<count>{countValue, plural, one {# title} other {# titles}}</count> from it, <duration>{durationValue}</duration> in all",
+      "others": "Followed by <others>{othersValue}</others>"
     },
     "RequestsReach": {
       "users": "{usersValue, plural, one {<count># other person</count>} other {<count># other people</count>}} watched what you <requests>asked for</requests>",

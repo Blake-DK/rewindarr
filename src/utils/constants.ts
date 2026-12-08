@@ -280,6 +280,7 @@ export const REWIND_STORIES = [
   'habits_hour',
   'taste_match',
   'only_you',
+  'collections',
   'users_top',
   'requests',
   'requests_reach',

@@ -10,6 +10,10 @@ import {
 import { SocialItem } from '@/types/rewindSocial'
 import { ItemRow, Library, TopPerson } from '@/types/statsSource'
 import { TitleCard } from '@/types/titleMoments'
+import {
+  getAgregarrCollections,
+  getCollectionStats,
+} from '@/utils/agregarrCollections'
 import { PLAY_LIBRARY_TYPES, TIME_ZONE_COOKIE_NAME } from '@/utils/constants'
 import {
   formatMonthYear,
@@ -329,6 +333,12 @@ async function getRewind(
     userId: user.id,
     libraries,
   })
+  // Plex is only asked for Agregarr's collections when their story shows
+  const collectionsRequest = settings.rewind.hiddenStories.includes(
+    'collections',
+  )
+    ? null
+    : getAgregarrCollections(settings)
   const [
     locale,
     totals,
@@ -414,6 +424,14 @@ async function getRewind(
     shows: topMediaItems.shows[0],
     movies: topMediaItems.movies[0],
   })
+  const collections =
+    collectionsRequest &&
+    getCollectionStats(
+      await collectionsRequest,
+      plays,
+      settings.general.minPlayPercent,
+    ).slice(0, 3)
+  const t = await getTranslations()
   const userRewind: UserRewind = {
     duration: totals.duration,
     usersTop: usersTop?.items ?? null,
@@ -444,6 +462,11 @@ async function getRewind(
     libraries_size_is_partial: librariesTotalSize.isPartial,
     media_server: mediaServer,
     social,
+    collections: collections?.map((stats) => ({
+      title: stats.title,
+      titles: stats.titles,
+      duration: secondsToTime(stats.duration, t),
+    })),
     user: user,
     period,
   }

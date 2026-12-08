@@ -12,6 +12,7 @@ import { DashboardNavProps } from './DashboardNav'
 export default function DashboardNavContent({
   libraries,
   isUsersPageActive,
+  isCollectionsPageActive,
   filterAccess,
   isMenu,
 }: DashboardNavProps) {
@@ -45,6 +46,15 @@ export default function DashboardNavContent({
                 },
               ]
             : []),
+          ...(isCollectionsPageActive
+            ? [
+                {
+                  href: `/dashboard/collections${usersQuery}`,
+                  label: t('collections'),
+                  isCurrent: pathname === '/dashboard/collections',
+                },
+              ]
+            : []),
         ]}
       />
     )
@@ -74,6 +84,17 @@ export default function DashboardNavContent({
               aria-current={pathname === '/dashboard/users' && 'page'}
             >
               {t('users')}
+            </Link>
+          </li>
+        )}
+        {isCollectionsPageActive && (
+          <li>
+            <Link
+              href={`/dashboard/collections${usersQuery}`}
+              className='nav-link'
+              aria-current={pathname === '/dashboard/collections' && 'page'}
+            >
+              {t('collections')}
             </Link>
           </li>
         )}

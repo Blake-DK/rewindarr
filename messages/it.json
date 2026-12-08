@@ -69,6 +69,8 @@
     "showMore": "Mostra altro",
     "title": "Dashboard",
     "usersTitle": "Utenti",
+    "collectionsTitle": "Raccolte",
+    "collectionsHelp": "Ciò che è stato guardato dalle raccolte che Agregarr tiene nella schermata iniziale di Plex, dato che i clic su di esse non vengono registrati. Una riproduzione conta per una raccolta se il suo film o la sua serie ne fa parte ora, quindi i titoli aggiunti o rimossi in seguito cambiano anche i periodi precedenti.",
     "users": "{count, plural, one {# utente} other {# utenti}}"
   },
   "DashboardFilters": {
@@ -81,7 +83,8 @@
   },
   "DashboardNavContent": {
     "label": "Navigazione della dashboard",
-    "users": "Utenti"
+    "users": "Utenti",
+    "collections": "Raccolte"
   },
   "Error": {
     "title": "Ops… qualcosa è andato storto!",
@@ -321,6 +324,7 @@
         "habits_hour": "Ora preferita",
         "taste_match": "Gusti in comune",
         "only_you": "Solo tuoi",
+        "collections": "Raccolte",
         "users_top": "Top degli utenti",
         "requests": "Richieste",
         "requests_reach": "Portata delle richieste",
@@ -700,6 +704,11 @@
       "nobodyElseShare": "Nessun altro su {serverName} {countValue, plural, one {l'ha guardato} other {li ha guardati}}. Cioè il <share>{shareValue}</share> dei titoli che hai guardato.",
       "top": "{countValue, plural, one {Era <title>{titleValue}</title>} other {Il tuo preferito tra questi era <title>{titleValue}</title>}}",
       "topMostTime": "Quello che hai guardato più a lungo è stato <title>{titleValue}</title>"
+    },
+    "Collections": {
+      "top": "La raccolta che hai guardato di più è stata <title>{titleValue}</title>",
+      "watched": "<count>{countValue, plural, one {# titolo} other {# titoli}}</count> da questa, <duration>{durationValue}</duration> in tutto",
+      "others": "Seguita da <others>{othersValue}</others>"
     },
     "RequestsReach": {
       "users": "{usersValue, plural, one {<count># altra persona</count> ha guardato} other {<count># altre persone</count> hanno guardato}} quello che hai <requests>richiesto</requests>",

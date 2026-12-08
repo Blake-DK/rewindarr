@@ -69,6 +69,8 @@
     "showMore": "Näita rohkem",
     "title": "Edetabel",
     "usersTitle": "Kasutajad",
+    "collectionsTitle": "Kogumikud",
+    "collectionsHelp": "Mida vaadati kogumikest, mida Agregarr Plexi avalehel hoiab, sest klikke neile ei salvestata. Esitus loetakse kogumikku, kui selle film või sari on praegu kogumikus, nii et hiljem lisatud või eemaldatud pealkirjad muudavad ka varasemaid perioode.",
     "users": "{count, plural, one {# kasutaja} other {# kasutajat}}"
   },
   "DashboardFilters": {
@@ -81,7 +83,8 @@
   },
   "DashboardNavContent": {
     "label": "Edetabeli navigatsioon",
-    "users": "Kasutajad"
+    "users": "Kasutajad",
+    "collections": "Kogumikud"
   },
   "Error": {
     "title": "Oih. Midagi läks valesti!",
@@ -321,6 +324,7 @@
         "habits_hour": "Lemmikkellaaeg",
         "taste_match": "Sarnaseim maitse",
         "only_you": "Ainult sinu",
+        "collections": "Kogumikud",
         "users_top": "Kasutajate edetabel",
         "requests": "Tellimused",
         "requests_reach": "Tellimuste vaatajad",
@@ -700,6 +704,11 @@
       "nobodyElseShare": "Keegi teine {serverName}'is {countValue, plural, one {seda} other {neid}} ei vaadanud. See on <share>{shareValue}</share> kõigist filmidest ja sarjadest, mida vaatasid.",
       "top": "{countValue, plural, one {See oli <title>{titleValue}</title>} other {Neist sinu lemmik oli <title>{titleValue}</title>}}",
       "topMostTime": "Neist vaatasid kõige kauem <title>{titleValue}</title>"
+    },
+    "Collections": {
+      "top": "Kogumik, millest vaatasid kõige rohkem, oli <title>{titleValue}</title>",
+      "watched": "<count>{countValue, plural, one {# film või sari} other {# filmi või sarja}}</count> sellest, kokku <duration>{durationValue}</duration>",
+      "others": "Järgnesid <others>{othersValue}</others>"
     },
     "RequestsReach": {
       "users": "{usersValue, plural, one {<count># teine inimene</count> vaatas} other {<count># teist inimest</count> vaatasid}} seda, mida sa <requests>tellisid</requests>",

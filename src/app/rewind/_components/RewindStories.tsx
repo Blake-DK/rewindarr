@@ -18,6 +18,7 @@ import StoryAudio from './Stories/Audio'
 import StoryAudioTop from './Stories/AudioTop'
 import StoryBiggestDay from './Stories/BiggestDay'
 import StoryBinge from './Stories/Binge'
+import StoryCollections from './Stories/Collections'
 import StoryComfortWatch from './Stories/ComfortWatch'
 import StoryDiscoveries from './Stories/Discoveries'
 import StoryFirstPlay from './Stories/FirstPlay'
@@ -334,6 +335,9 @@ function getStories(
       : []),
     ...(userRewind.social.onlyYou
       ? [createStory('only_you', StoryOnlyYou)]
+      : []),
+    ...(userRewind.collections?.length
+      ? [createStory('collections', StoryCollections)]
       : []),
     // The other users and the server come after the viewer's own stories
     ...(userRewind.usersTop && userRewind.usersTop.length > 1

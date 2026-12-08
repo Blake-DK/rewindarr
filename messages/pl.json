@@ -69,6 +69,8 @@
     "showMore": "Pokaż więcej",
     "title": "Panel",
     "usersTitle": "Użytkownicy",
+    "collectionsTitle": "Kolekcje",
+    "collectionsHelp": "Co obejrzano z kolekcji, które Agregarr umieszcza na ekranie głównym Plex, bo kliknięcia w nie nie są zapisywane. Odtworzenie liczy się do kolekcji, jeśli jego film lub serial jest w niej teraz, więc tytuły dodane lub usunięte później zmieniają też wcześniejsze okresy.",
     "users": "{count, plural, one {# użytkownik} few {# użytkowników} many {# użytkowników} other {# użytkownika}}"
   },
   "DashboardFilters": {
@@ -81,7 +83,8 @@
   },
   "DashboardNavContent": {
     "label": "Nawigacja po panelu",
-    "users": "Użytkownicy"
+    "users": "Użytkownicy",
+    "collections": "Kolekcje"
   },
   "Error": {
     "title": "Coś poszło nie tak!",
@@ -321,6 +324,7 @@
         "habits_hour": "Ulubiona pora dnia",
         "taste_match": "Podobne gusta",
         "only_you": "Tylko u Ciebie",
+        "collections": "Kolekcje",
         "users_top": "Najaktywniejsi użytkownicy",
         "requests": "Prośby",
         "requests_reach": "Kto skorzystał z Twoich próśb",
@@ -700,6 +704,11 @@
       "nobodyElseShare": "Nikt poza tobą na serwerze {serverName} {countValue, plural, one {go} other {ich}} nie oglądał. To <share>{shareValue}</share> wszystkich obejrzanych przez ciebie tytułów.",
       "top": "{countValue, plural, one {To <title>{titleValue}</title>} other {Twój faworyt wśród nich to <title>{titleValue}</title>}}",
       "topMostTime": "Najwięcej czasu na twoim ekranie zajął tytuł <title>{titleValue}</title>"
+    },
+    "Collections": {
+      "top": "Kolekcja, z której oglądałeś najwięcej, to <title>{titleValue}</title>",
+      "watched": "<count>{countValue, plural, one {# tytuł} few {# tytuły} many {# tytułów} other {# tytułu}}</count> z niej, łącznie <duration>{durationValue}</duration>",
+      "others": "Dalej <others>{othersValue}</others>"
     },
     "RequestsReach": {
       "users": "To, co dodano na twoją <requests>prośbę</requests>, {usersValue, plural, one {obejrzała <count># inna osoba</count>} few {obejrzały <count># inne osoby</count>} many {obejrzało <count># innych osób</count>} other {obejrzało <count># innej osoby</count>}}",

@@ -69,6 +69,8 @@
     "showMore": "Mehr anzeigen",
     "title": "Dashboard",
     "usersTitle": "Benutzer",
+    "collectionsTitle": "Sammlungen",
+    "collectionsHelp": "Was aus den Sammlungen geschaut wurde, die Agregarr auf dem Plex-Startbildschirm anlegt, da Klicks darauf nicht erfasst werden. Eine Wiedergabe zählt zu einer Sammlung, wenn ihr Film oder ihre Serie jetzt darin ist. Später hinzugefügte oder entfernte Titel ändern also auch frühere Zeiträume.",
     "users": "{count, plural, one {# Benutzer} other {# Benutzer}}"
   },
   "DashboardFilters": {
@@ -81,7 +83,8 @@
   },
   "DashboardNavContent": {
     "label": "Dashboard Navigation",
-    "users": "Benutzer"
+    "users": "Benutzer",
+    "collections": "Sammlungen"
   },
   "Error": {
     "title": "Oh oh... da ist etwas schiefgelaufen!",
@@ -321,6 +324,7 @@
         "habits_hour": "Lieblingsuhrzeit",
         "taste_match": "Ähnlichster Geschmack",
         "only_you": "Nur du",
+        "collections": "Sammlungen",
         "users_top": "Top-Benutzer",
         "requests": "Anfragen",
         "requests_reach": "Reichweite der Anfragen",
@@ -700,6 +704,11 @@
       "nobodyElseShare": "Niemand sonst auf {serverName} hat {countValue, plural, one {ihn} other {sie}} geschaut. Das sind <share>{shareValue}</share> der Titel, die du geschaut hast.",
       "top": "{countValue, plural, one {Es war <title>{titleValue}</title>} other {Dein Favorit davon war <title>{titleValue}</title>}}",
       "topMostTime": "Am längsten geschaut hast du <title>{titleValue}</title>"
+    },
+    "Collections": {
+      "top": "Die Sammlung, aus der du am meisten geschaut hast, war <title>{titleValue}</title>",
+      "watched": "<count>{countValue, plural, one {# Titel} other {# Titel}}</count> daraus, insgesamt <duration>{durationValue}</duration>",
+      "others": "Gefolgt von <others>{othersValue}</others>"
     },
     "RequestsReach": {
       "users": "{usersValue, plural, one {<count># andere Person</count> hat} other {<count># andere Personen</count> haben}} geschaut, was du <requests>angefragt</requests> hast",

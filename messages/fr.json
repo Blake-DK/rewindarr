@@ -69,6 +69,8 @@
     "showMore": "Afficher plus",
     "title": "Tableau de bord",
     "usersTitle": "Utilisateurs",
+    "collectionsTitle": "Collections",
+    "collectionsHelp": "Ce qui a été regardé dans les collections qu'Agregarr place sur l'écran d'accueil de Plex, car les clics dessus ne sont pas enregistrés. Une lecture compte pour une collection si son film ou sa série y figure aujourd'hui : les titres ajoutés ou retirés plus tard changent donc aussi les périodes passées.",
     "users": "{count, plural, one {# utilisateur} other {# utilisateurs}}"
   },
   "DashboardFilters": {
@@ -81,7 +83,8 @@
   },
   "DashboardNavContent": {
     "label": "Navigation du tableau de bord",
-    "users": "Utilisateurs"
+    "users": "Utilisateurs",
+    "collections": "Collections"
   },
   "Error": {
     "title": "Oups... quelque chose s'est mal passé !",
@@ -321,6 +324,7 @@
         "habits_hour": "Heure préférée",
         "taste_match": "Goûts en commun",
         "only_you": "Rien qu'à vous",
+        "collections": "Collections",
         "users_top": "Top des utilisateurs",
         "requests": "Demandes",
         "requests_reach": "Portée des demandes",
@@ -700,6 +704,11 @@
       "nobodyElseShare": "Personne d'autre sur {serverName} ne {countValue, plural, one {l'a regardé} other {les a regardés}}. Cela représente <share>{shareValue}</share> des titres que vous avez regardés.",
       "top": "{countValue, plural, one {C'était <title>{titleValue}</title>} other {Votre favori parmi eux était <title>{titleValue}</title>}}",
       "topMostTime": "Celui que vous avez regardé le plus longtemps était <title>{titleValue}</title>"
+    },
+    "Collections": {
+      "top": "La collection que vous avez le plus regardée était <title>{titleValue}</title>",
+      "watched": "<count>{countValue, plural, one {# titre} other {# titres}}</count> de celle-ci, <duration>{durationValue}</duration> au total",
+      "others": "Suivie de <others>{othersValue}</others>"
     },
     "RequestsReach": {
       "users": "{usersValue, plural, one {<count># autre personne</count> a regardé} other {<count># autres personnes</count> ont regardé}} ce que vous avez <requests>demandé</requests>",
