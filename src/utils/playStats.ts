@@ -224,6 +224,40 @@ function getTitleKey(play: Play): string {
   }
 }
 
+// A play keeps the title its item had then, such as the file's name before
+// Plex matched it, so an item's plays all take the newest play's title
+export function withCurrentTitles(plays: Play[]): Play[] {
+  const newest = new Map<string, Play>()
+
+  for (const play of plays) {
+    const mediaId = getMediaId(play)
+    const seen = mediaId ? newest.get(mediaId) : undefined
+
+    if (mediaId && (!seen || play.startedAt > seen.startedAt)) {
+      newest.set(mediaId, play)
+    }
+  }
+
+  return plays.map((play) => {
+    const mediaId = getMediaId(play)
+    const current = mediaId ? newest.get(mediaId) : undefined
+
+    if (!current || current === play) {
+      return play
+    }
+
+    if (play.mediaType === 'movie') {
+      return current.title === play.title && current.year === play.year
+        ? play
+        : { ...play, title: current.title, year: current.year }
+    }
+
+    return current.showTitle === play.showTitle
+      ? play
+      : { ...play, showTitle: current.showTitle }
+  })
+}
+
 // Plex gives an item a new rating key when it's re-added, and imported
 // history has none, so plays group by the source's media id and otherwise by
 // title, like Tautulli's top_movies, top_tv and top_music stats.
@@ -389,7 +423,7 @@ export function createPlayStats(provider: PlaysProvider): PlayStats {
       return []
     }
 
-    return filterPlays(plays, {
+    return filterPlays(withCurrentTitles(plays), {
       since,
       until,
       identityId,
