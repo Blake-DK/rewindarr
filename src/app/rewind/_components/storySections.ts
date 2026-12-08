@@ -33,6 +33,7 @@ const WIDE_PAGE_STORIES = [
   'months',
   'shows_top',
   'movies_top',
+  'audio_discover',
   'audio_top',
   'users_top',
   'summary',

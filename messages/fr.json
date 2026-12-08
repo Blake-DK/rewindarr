@@ -319,6 +319,7 @@
         "movies_actors": "Acteurs de films",
         "movies_genres": "Genres de films",
         "audio": "Musique",
+        "audio_discover": "Musique à découvrir",
         "audio_top": "Top des artistes",
         "comfort_watch": "Valeur sûre",
         "time_travel": "Voyage dans le temps",
@@ -632,6 +633,13 @@
       "mostTimeTrackWithoutArtist": "Le morceau que vous avez écouté le plus longtemps était <track>{title}</track>",
       "topTrackPlays": "Vous l'avez écouté <count>{countValue, plural, one {une fois} other {# fois}}</count>",
       "noData": "Vous n'avez écouté aucune <audio>musique</audio> sur <from>{serverName}</from>"
+    },
+    "AudioDiscover": {
+      "noData": "Vous n'avez écouté aucune <audio>musique</audio> sur {serverName}, pourtant elle ne manque pas",
+      "counts": "Vous pouvez écouter <stat>{artists, number}</stat> {artists, plural, one {artiste} other {artistes}}, <stat>{albums, number}</stat> {albums, plural, one {album} other {albums}} et <stat>{tracks, number}</stat> {tracks, plural, one {morceau} other {morceaux}}",
+      "tracks": "Vous pouvez écouter <stat>{tracks, number}</stat> {tracks, plural, one {morceau} other {morceaux}}",
+      "artists": "Commencez par ce que les autres ont le plus écouté :",
+      "artistsAllTime": "Commencez par ce que les autres ont le plus écouté jusqu'ici :"
     },
     "ComfortWatch": {
       "movie": "Votre <comfort>valeur sûre</comfort> était un film, regardé <count>{countValue, plural, one {une fois} other {# fois}}</count>",

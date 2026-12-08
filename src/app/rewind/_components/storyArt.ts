@@ -385,6 +385,8 @@ function getStoryTitle(
       return userRewind.movies.top[0]
     case 'audio':
       return getMusicTitle(userRewind)
+    case 'audio_discover':
+      return userRewind.audioDiscover?.artists[0]
     case 'comfort_watch':
       return titleMoments.comfortWatch?.item
     case 'time_travel':

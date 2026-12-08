@@ -17,6 +17,7 @@ import { isTopLeftForCountdown } from './countdown'
 import Snow from './Snow'
 import Stories, { RewindPageContext, Story } from './Stories'
 import StoryAudio from './Stories/Audio'
+import StoryAudioDiscover from './Stories/AudioDiscover'
 import StoryAudioTop from './Stories/AudioTop'
 import StoryBiggestDay from './Stories/BiggestDay'
 import StoryBinge from './Stories/Binge'
@@ -56,6 +57,7 @@ import StoriesPage from './StoriesPage'
 import { getStoryArt } from './storyArt'
 import {
   BINGE_SHOW_STEP,
+  DISCOVER_ARTISTS_STEP,
   getCountdownMusic,
   getFillerMusic,
   rotate,
@@ -92,6 +94,8 @@ export type RewindThemes = {
   topTrack: string[]
   // The top artists' most played tracks, in their order
   artistTracks: string[][]
+  // The most played track of the first artist the music discovery suggests
+  discoverTrack: string[]
 }
 
 // What the stories after the total show, which takes the longest to read
@@ -277,6 +281,13 @@ function getStories(
             ),
           },
         ]
+      case 'audio_discover':
+        return [
+          {
+            step: DISCOVER_ARTISTS_STEP,
+            music: withTrack(music.discoverTrack),
+          },
+        ]
       case 'audio_top':
         return getCountdownMusic(
           userRewind.audio.top.map((_, i) => withTrack(music.artistTracks[i])),
@@ -351,6 +362,9 @@ function getStories(
       : []),
     ...(userRewind.duration.user && hasAudioLibraries && userRewind.audio.top[0]
       ? [createStory('audio', StoryAudio)]
+      : []),
+    ...(userRewind.audioDiscover
+      ? [createStory('audio_discover', StoryAudioDiscover)]
       : []),
     // The music story names the top track, so the top artists show even when
     // there's only one

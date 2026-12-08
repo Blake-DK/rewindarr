@@ -319,6 +319,7 @@
         "movies_actors": "Filmide näitlejad",
         "movies_genres": "Filmide žanrid",
         "audio": "Muusika",
+        "audio_discover": "Avasta muusikat",
         "audio_top": "Lemmikartistid",
         "comfort_watch": "Korduvalt vaadatud lemmik",
         "time_travel": "Ajarännak",
@@ -632,6 +633,13 @@
       "mostTimeTrackWithoutArtist": "Lugu, mida kuulasid kõige kauem, oli <track>{title}</track>",
       "topTrackPlays": "Sa kuulasid seda <count>{countValue, plural, one {ühe korra} other {# korda}}</count>",
       "noData": "Sa ei kuulanud <audio>muusikat</audio> <from>{serverName}'ist</from>"
+    },
+    "AudioDiscover": {
+      "noData": "Sa ei kuulanud {serverName}'is <audio>muusikat</audio>, aga sind ootab seal palju",
+      "counts": "Kuulata saab <stat>{artists, number}</stat> {artists, plural, one {artisti} other {artisti}}, <stat>{albums, number}</stat> {albums, plural, one {albumit} other {albumit}} ja <stat>{tracks, number}</stat> {tracks, plural, one {lugu} other {lugu}}",
+      "tracks": "Kuulata saab <stat>{tracks, number}</stat> {tracks, plural, one {lugu} other {lugu}}",
+      "artists": "Alusta sellest, mida teised kõige rohkem kuulasid:",
+      "artistsAllTime": "Alusta sellest, mida teised on kõige rohkem kuulanud:"
     },
     "ComfortWatch": {
       "movie": "Sa vaatasid oma <comfort>lemmikfilmi</comfort> <count>{countValue, plural, one {ühe korra} other {# korda}}</count>",
