@@ -44,3 +44,19 @@ export function getRewindViewHref(
 
   return `/rewind?${params}`
 }
+
+type Params = {
+  get: (name: string) => string | null
+}
+
+// The viewer's own Rewind, as the page reads it from the address: one that
+// names no one else and isn't a shared link
+export function isOwnRewind(params: Params, isSignedIn: boolean): boolean {
+  return isSignedIn && !params.get('userId') && !params.get('key')
+}
+
+// The viewer's own Rewind as one page, which the address always names, as the
+// page sends a Rewind already seen there. Everything else is the player.
+export function isRewindPage(params: Params, isSignedIn: boolean): boolean {
+  return isOwnRewind(params, isSignedIn) && params.get('view') === 'page'
+}

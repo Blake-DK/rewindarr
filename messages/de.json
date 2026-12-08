@@ -560,6 +560,8 @@
     "title": "Rewind",
     "close": "Rewind schließen",
     "replay": "Rewind erneut abspielen",
+    "pageTitle": "Rewind von {name}",
+    "pageTitleEdition": "Rewind {year} von {name}",
     "Stories": {
       "goToStory": "Gehe zu Story {index}",
       "previous": "Zurück",

@@ -56,6 +56,7 @@ import { getStoryArt } from './storyArt'
 import {
   BINGE_SHOW_STEP,
   getCountdownMusic,
+  getFillerMusic,
   rotate,
   StepMusic,
   STORY_TITLES,
@@ -128,7 +129,9 @@ export default function RewindStories({
 }: Props) {
   const totals = usePromiseValue(totalsRequest)
   const rewind = usePromiseValue(rewindRequest)
-  const music = track ? [track] : []
+  // The opening stories have no music of their own, so they play the
+  // viewer's soundtracks as soon as they're known, and the track until then
+  const music = getFillerMusic(rewind?.themes.soundtracks, track)
   const welcome: Story = {
     id: 'welcome',
     type: 'component',
@@ -162,7 +165,14 @@ export default function RewindStories({
   }, [unseenEdition, view])
 
   if (view === 'page' && ownHrefs) {
-    return <StoriesPage stories={stories} replayHref={ownHrefs.stories} />
+    return (
+      <StoriesPage
+        stories={stories}
+        user={user}
+        year={period.year}
+        replayHref={ownHrefs.stories}
+      />
+    )
   }
 
   return (
@@ -209,7 +219,7 @@ function getStories(
   // The viewer's soundtracks, then the track, stand in for a title without a
   // theme song
   function withTrack(themes: string[] = []): string[] {
-    return [...themes, ...soundtracks, ...(track ? [track] : [])]
+    return [...themes, ...getFillerMusic(soundtracks, track)]
   }
 
   // A title's theme song, or an artist's track, only plays once the story

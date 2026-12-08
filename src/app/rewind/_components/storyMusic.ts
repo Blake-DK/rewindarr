@@ -75,3 +75,12 @@ export function rotate<T>(list: readonly T[], start: number): T[] {
 
   return [...list.slice(from), ...list.slice(0, from)]
 }
+
+// What a story without music of its own plays: the viewer's soundtracks, once
+// they're known, then the admin's own track
+export function getFillerMusic(
+  soundtracks: readonly string[] | undefined,
+  track: string | null,
+): string[] {
+  return [...(soundtracks ?? []), ...(track ? [track] : [])]
+}

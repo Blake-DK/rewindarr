@@ -43,8 +43,12 @@ export default function RewindStat({
       // On phones the story scrolls, and WebKit there has left the old lines
       // of a statement that shrinks on screen. Asking for its own layer is
       // meant to keep them out.
+      // The page reads as text, the key numbers standing out from it
       className={clsx(
-        'mb-4 text-3xl leading-tight font-medium tracking-tight [overflow-wrap:anywhere] text-neutral-100 last-of-type:mb-0 max-sm:will-change-[opacity] sm:text-4xl',
+        'mb-4 font-medium [overflow-wrap:anywhere] text-neutral-100 last-of-type:mb-0',
+        isPageView
+          ? 'text-lg leading-snug sm:text-xl [&_.rewind-stat]:text-[1.25em]'
+          : 'text-3xl leading-tight tracking-tight max-sm:will-change-[opacity] sm:text-4xl',
         className,
       )}
       // So autoplay can measure what the step shows

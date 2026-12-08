@@ -368,11 +368,12 @@ export default function Stories({
     shouldRestoreFocusRef.current = true
     setIsIntroShown(false)
 
-    // The music waits for the intro, and this click lets it start
-    if (isSoundOn && hasMusic) {
+    // The music waits for the intro, and this click lets it start. The
+    // opening stories' music can arrive after it, so it's unlocked either way.
+    if (isSoundOn) {
       unlockMusic()
     }
-  }, [hasMusic, isSoundOn, unlockMusic])
+  }, [isSoundOn, unlockMusic])
   // Music that waits for a click shows as off, so the button starts it
   const isSoundAudible = isSoundOn && !isSoundBlocked
   const toggleSound = useCallback(() => {
@@ -497,11 +498,11 @@ export default function Stories({
   }, [isPressed])
 
   // Browsers only start audio on a click or a key press, so blocked music
-  // starts on the visitor's first one, wherever it is
+  // starts on the visitor's first one, wherever it is. That can come before
+  // any music is known, which then starts as soon as it arrives.
   useEffect(() => {
     if (
       (!isSoundBlocked && isMusicUnlocked) ||
-      !hasMusic ||
       !isSoundOn ||
       isIntroShown !== false
     ) {
@@ -530,14 +531,7 @@ export default function Stories({
     })
 
     return () => listeners.abort()
-  }, [
-    isSoundBlocked,
-    isMusicUnlocked,
-    hasMusic,
-    isSoundOn,
-    isIntroShown,
-    unlockMusic,
-  ])
+  }, [isSoundBlocked, isMusicUnlocked, isSoundOn, isIntroShown, unlockMusic])
 
   useEffect(() => {
     if (isIntroShown) {
@@ -666,7 +660,7 @@ export default function Stories({
         ref={sectionRef}
         // Hidden behind the intro, which covers the whole player
         className={clsx(
-          'relative flex flex-1 flex-col max-sm:min-h-0',
+          'relative flex min-h-0 flex-1 flex-col',
           isIntroShown && 'invisible',
         )}
         aria-roledescription='carousel'
@@ -722,11 +716,12 @@ export default function Stories({
           aria-label={getPositionLabel(currentIndex)}
           tabIndex={-1}
           inert={!!isIntroShown}
-          // A phone's screen can be shorter than a story, which then scrolls
+          // The window can be shorter than a story, which then scrolls
           // between the progress bar and the buttons, fading out at the edges
           // it's scrolled past. Its padding keeps the rings and shadows at the
-          // sides from being cut off.
-          className='story-slide relative w-full flex-1 pt-8 outline-none select-none [-webkit-touch-callout:none] max-sm:-mx-2 max-sm:min-h-0 max-sm:w-auto max-sm:overflow-y-auto max-sm:overscroll-contain max-sm:px-2 sm:flex sm:flex-col sm:justify-center'
+          // sides from being cut off. Centred on wider screens, a taller one
+          // still starts at the top.
+          className='story-slide relative -mx-2 min-h-0 w-auto flex-1 overflow-y-auto overscroll-contain px-2 pt-8 outline-none select-none [-webkit-touch-callout:none] sm:flex sm:flex-col sm:justify-center-safe'
           onPointerDown={handlePointerDown}
           onPointerUp={handlePointerUp}
           onFocus={handleFocus}

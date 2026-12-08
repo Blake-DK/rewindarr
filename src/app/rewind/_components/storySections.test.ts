@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { joinStorySections, removeHiddenStories } from './storySections'
+import {
+  getPageStories,
+  isWidePageStory,
+  joinStorySections,
+  removeHiddenStories,
+} from './storySections'
 
 describe('joinStorySections', () => {
   it('joins the sections in order once they are all in', () => {
@@ -56,5 +61,38 @@ describe('removeHiddenStories', () => {
 
   it('keeps every story when none are hidden', () => {
     expect(removeHiddenStories(stories, [])).toEqual(stories)
+  })
+})
+
+describe('getPageStories', () => {
+  it('leaves out the welcome and the goodbye, keeping the order', () => {
+    expect(
+      getPageStories([
+        { id: 'welcome' },
+        { id: 'total' },
+        { id: 'months' },
+        { id: 'shows' },
+        { id: 'goodbye' },
+      ]),
+    ).toEqual([{ id: 'total' }, { id: 'months' }, { id: 'shows' }])
+  })
+
+  it('keeps the stories still on the way', () => {
+    expect(getPageStories([{ id: 'welcome' }, { id: 'more' }])).toEqual([
+      { id: 'more' },
+    ])
+  })
+})
+
+describe('isWidePageStory', () => {
+  it('spans the columns for charts and lists', () => {
+    expect(isWidePageStory('months')).toBe(true)
+    expect(isWidePageStory('movies_top')).toBe(true)
+    expect(isWidePageStory('summary')).toBe(true)
+  })
+
+  it('keeps the other stories to a column', () => {
+    expect(isWidePageStory('total')).toBe(false)
+    expect(isWidePageStory('binge')).toBe(false)
   })
 })

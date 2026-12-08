@@ -99,6 +99,7 @@ import RewindStories, {
   RewindData,
   RewindThemes,
 } from './_components/RewindStories'
+import StoriesPageSkeleton from './_components/StoriesPageSkeleton'
 import Loading from './loading'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -181,7 +182,8 @@ async function RewindContent({
   const progress = await getHistoryProgress(period.since, libraries)
 
   if (progress) {
-    return <HistoryReading progress={progress} isInCard />
+    // The player is a card, the page isn't
+    return <HistoryReading progress={progress} isInCard={view !== 'page'} />
   }
 
   // Ranked once, for both the users' top and the average user
@@ -702,7 +704,7 @@ export default async function RewindPage({ searchParams }: Props) {
 
   return (
     <Suspense
-      fallback={<Loading />}
+      fallback={rewindView === 'page' ? <StoriesPageSkeleton /> : <Loading />}
       key={`${userId}|${key}|${year}|${rewindView}`}
     >
       <RewindContent

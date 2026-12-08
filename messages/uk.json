@@ -560,6 +560,8 @@
     "title": "Rewind",
     "close": "Закрити Rewind",
     "replay": "Переглянути Rewind знову",
+    "pageTitle": "Rewind: {name}",
+    "pageTitleEdition": "Rewind {year}: {name}",
     "Stories": {
       "goToStory": "Перейти до історії {index}",
       "previous": "Назад",

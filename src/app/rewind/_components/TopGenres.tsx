@@ -1,7 +1,10 @@
 'use client'
 
 import { TopGenre } from '@/types/statsSource'
+import clsx from 'clsx'
+import { useContext } from 'react'
 import ShareBar from './ShareBar'
+import { StoryStepContext } from './Stories'
 
 type Props = {
   genres: TopGenre[]
@@ -10,8 +13,16 @@ type Props = {
 // Each genre's share of the user's time on the type, like the breakdown of the
 // total time. Only the top genre is in gold, so it stands out from the rest
 export default function TopGenres({ genres }: Props) {
+  const { isPageView } = useContext(StoryStepContext)
+
   return (
-    <ol className='mt-4 space-y-4 text-xl not-italic sm:text-2xl'>
+    <ol
+      className={clsx(
+        'mt-4 space-y-4 not-italic',
+        // Smaller on the page, with the statements
+        isPageView ? 'text-base sm:text-lg' : 'text-xl sm:text-2xl',
+      )}
+    >
       {genres.map((genre, i) => {
         const isTop = i === 0
 
