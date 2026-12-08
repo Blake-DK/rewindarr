@@ -1,10 +1,8 @@
-import githubSvg from '@/assets/github.svg'
 import { canManageSettings } from '@/lib/access'
 import getSettings from '@/utils/getSettings'
 import { checkRequiredSettings } from '@/utils/helpers'
 import { toPublicSettings } from '@/utils/publicSettings'
 import { getTranslations } from 'next-intl/server'
-import Image from 'next/image'
 import { redirect } from 'next/navigation'
 import { ReactNode } from 'react'
 import PageTitle from '../_components/PageTitle'
@@ -48,17 +46,6 @@ export default async function SettingsLayout({ children }: Props) {
       </PageTitle>
       <SettingsDiscard>{children}</SettingsDiscard>
 
-      <div className='glass-sheet mt-4 flex flex-col flex-wrap justify-between gap-3 sm:flex-row'>
-        <a
-          href='https://github.com/RaunoT/rewindarr/issues'
-          target='_blank'
-          rel='noopener noreferrer'
-          className='link-light inline-flex items-center gap-2'
-        >
-          <Image src={githubSvg} alt='GitHub' className='size-6 p-0.5' />
-          {t('reportAnIssue')}
-        </a>
-      </div>
       <SettingsVersion />
     </div>
   )

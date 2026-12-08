@@ -195,7 +195,6 @@
     "unexpectedResponse": "Nieoczekiwana odpowiedź (HTTP {status}).",
     "certificateError": "Błąd certyfikatu HTTPS. Sprawdź, czy certyfikat jest ważny i zgodny z podanym adresem URL.",
     "invalidField": "Sprawdź {field, select, tautulliUrl {adres URL Tautulli} tautulliApiKey {klucz API Tautulli} tracearrUrl {adres URL Tracearr} tracearrApiKey {klucz API Tracearr} plexUrl {adres URL Plex} plexPublicUrl {adres URL Plex} jellyfinUrl {adres URL Jellyfin} jellyfinPublicUrl {adres URL Jellyfin} plexToken {token Plex} seerrUrl {adres URL Seerr} seerrPublicUrl {adres URL Seerr} seerrApiKey {klucz API Seerr} googleAnalyticsId {identyfikator Google Analytics} other {ustawienia}}.",
-    "reportAnIssue": "Zgłoś problem",
     "Nav": {
       "label": "Nawigacja",
       "connection": "Połączenie",
