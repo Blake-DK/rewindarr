@@ -195,8 +195,6 @@
     "unexpectedResponse": "Неочікувана відповідь (HTTP {status}).",
     "certificateError": "Помилка сертифіката HTTPS. Переконайтеся, що сертифікат чинний і відповідає адресі.",
     "invalidField": "Перевірте {field, select, tautulliUrl {URL Tautulli} tautulliApiKey {ключ API Tautulli} tracearrUrl {URL Tracearr} tracearrApiKey {ключ API Tracearr} plexUrl {URL Plex} plexPublicUrl {URL Plex} jellyfinUrl {URL Jellyfin} jellyfinPublicUrl {URL Jellyfin} plexToken {токен Plex} seerrUrl {URL Seerr} seerrPublicUrl {URL Seerr} seerrApiKey {ключ API Seerr} googleAnalyticsId {ідентифікатор Google Analytics} other {налаштування}}.",
-    "becomeASponsor": "Стати спонсором",
-    "buyMeABeer": "Пригостити пивом",
     "reportAnIssue": "Повідомити про проблему",
     "Nav": {
       "label": "Навігація",

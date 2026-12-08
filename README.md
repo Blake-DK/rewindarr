@@ -83,15 +83,6 @@ The application follows the browser's language when it's one of the supported on
 
 To help translate the application to your language, create a new `<language-code>.json` in the `messages` directory and translate the strings, using `en-GB.json` as a reference. Add the code to `LOCALES` in `src/utils/constants.ts`, then create a pull request for review. See [CONTRIBUTING.md](CONTRIBUTING.md) for the setup.
 
-## Donate
-
-If you like this project and wish to support it, you can do so on [GitHub Sponsors](https://github.com/sponsors/RaunoT) or [Buy Me a Coffee](https://buymeacoffee.com/fr9lzfrhdh). Thank you! ❤️
-
-### Supporters
-
-- NAS Assist
-- surlybuddhist
-
 ## Star History
 
 <a href="https://www.star-history.com/#RaunoT/rewindarr&type=date&legend=top-left">

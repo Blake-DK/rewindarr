@@ -195,8 +195,6 @@
     "unexpectedResponse": "Risposta inattesa (HTTP {status}).",
     "certificateError": "Errore del certificato HTTPS. Controlla che l'URL corrisponda a un certificato valido.",
     "invalidField": "Controlla {field, select, tautulliUrl {l'URL di Tautulli} tautulliApiKey {la chiave API di Tautulli} tracearrUrl {l'URL di Tracearr} tracearrApiKey {la chiave API di Tracearr} plexUrl {l'URL di Plex} plexPublicUrl {l'URL di Plex} jellyfinUrl {l'URL di Jellyfin} jellyfinPublicUrl {l'URL di Jellyfin} plexToken {il token di Plex} seerrUrl {l'URL di Seerr} seerrPublicUrl {l'URL di Seerr} seerrApiKey {la chiave API di Seerr} googleAnalyticsId {l'ID di Google Analytics} other {le impostazioni}}.",
-    "becomeASponsor": "Diventa sponsor",
-    "buyMeABeer": "Offrimi una birra",
     "reportAnIssue": "Segnala un problema",
     "Nav": {
       "label": "Navigazione",
