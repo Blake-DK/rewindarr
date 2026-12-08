@@ -902,6 +902,12 @@
         }
       },
       "personality": "Perfil de espectador",
+      "card": {
+        "shows": "Series favoritas",
+        "movies": "Películas favoritas",
+        "artists": "Artistas favoritos",
+        "data": "Datos transmitidos"
+      },
       "save": "Guardar",
       "saving": "Guardando…",
       "share": "Compartir",

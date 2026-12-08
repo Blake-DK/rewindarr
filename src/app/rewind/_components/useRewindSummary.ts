@@ -1,9 +1,10 @@
 import { UserRewind } from '@/types/rewind'
 import { PublicSettings } from '@/types/settings'
 import { ItemRow } from '@/types/statsSource'
-import { formatMonthYear, secondsToTime } from '@/utils/formatting'
+import { bytesToSize, formatMonthYear, secondsToTime } from '@/utils/formatting'
 import { getImageProxyUrl } from '@/utils/imageProxy'
 import {
+  ArrowDownTrayIcon,
   CalendarDaysIcon,
   ChartBarIcon,
   ClockIcon,
@@ -16,6 +17,13 @@ import { useLocale, useTranslations } from 'next-intl'
 import { ComponentType, SVGProps } from 'react'
 import { getWeekdayDate } from './habitsDate'
 import { PERSONALITY_ICONS } from './personalityIcons'
+import {
+  CardList,
+  CardStat,
+  getCardHeroes,
+  getCardLists,
+  getCardStats,
+} from './shareCard'
 import {
   getSummaryFileName,
   getSummaryHighlights,
@@ -61,6 +69,13 @@ export type RewindSummary = {
     Icon: StatIcon
   } | null
   fileName: string
+  // What the saved image shows
+  card: {
+    // Through the image proxy, tried in turn
+    heroes: { src: string; isBackdrop: boolean }[]
+    lists: (CardList & { label: string })[]
+    stats: SummaryStat[]
+  }
 }
 
 // TMDB's posters go through the image proxy too, so the saved image has
@@ -141,6 +156,41 @@ export default function useRewindSummary(
     }
   }
 
+  function toCardStat(stat: CardStat): SummaryStat {
+    switch (stat.type) {
+      case 'total':
+        return {
+          key: stat.type,
+          label: t('totalTime'),
+          value: stat.duration,
+          Icon: ClockIcon,
+        }
+      case 'genre':
+        return {
+          key: stat.type,
+          label: t('highlights.genre.label'),
+          value: stat.name,
+          Icon: TagIcon,
+        }
+      case 'data':
+        return {
+          key: stat.type,
+          label: t('card.data'),
+          value: bytesToSize(stat.bytes, 1, tRoot) ?? '',
+          Icon: ArrowDownTrayIcon,
+        }
+      case 'personality':
+        return {
+          key: stat.type,
+          label: t('personality'),
+          value: tPersonality(`types.${stat.personality}.name`),
+          Icon: PERSONALITY_ICONS[stat.personality],
+        }
+    }
+  }
+
+  const cardLists = getCardLists(userRewind)
+
   return {
     title,
     name: user.name,
@@ -167,5 +217,16 @@ export default function useRewindSummary(
         }
       : null,
     fileName: getSummaryFileName(title, user.name),
+    card: {
+      heroes: getCardHeroes(cardLists[0]?.items[0]).map((hero) => ({
+        ...hero,
+        src: getImageProxyUrl(hero.src),
+      })),
+      lists: cardLists.map((list) => ({
+        ...list,
+        label: t(`card.${list.type}`),
+      })),
+      stats: getCardStats(userRewind).map(toCardStat),
+    },
   }
 }

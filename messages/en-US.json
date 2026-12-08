@@ -902,6 +902,12 @@
         }
       },
       "personality": "Viewing personality",
+      "card": {
+        "shows": "Top shows",
+        "movies": "Top movies",
+        "artists": "Top artists",
+        "data": "Data streamed"
+      },
       "save": "Save image",
       "saving": "Saving…",
       "share": "Share",

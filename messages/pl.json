@@ -902,6 +902,12 @@
         }
       },
       "personality": "Typ widza",
+      "card": {
+        "shows": "Ulubione seriale",
+        "movies": "Ulubione filmy",
+        "artists": "Ulubieni wykonawcy",
+        "data": "Przesłane dane"
+      },
       "save": "Zapisz obraz",
       "saving": "Zapisywanie…",
       "share": "Udostępnij",

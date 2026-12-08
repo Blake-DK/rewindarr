@@ -902,6 +902,12 @@
         }
       },
       "personality": "Vaatajatüüp",
+      "card": {
+        "shows": "Lemmiksarjad",
+        "movies": "Lemmikfilmid",
+        "artists": "Lemmikartistid",
+        "data": "Voogedastatud andmed"
+      },
       "save": "Salvesta",
       "saving": "Salvestan…",
       "share": "Jaga",
