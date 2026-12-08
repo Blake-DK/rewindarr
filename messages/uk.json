@@ -154,6 +154,7 @@
     "cta": "На головну"
   },
   "AppProvider": {
+    "updateAvailable": "Доступне оновлення",
     "closeSettings": "Закрити налаштування",
     "openSettings": "Відкрити налаштування"
   },

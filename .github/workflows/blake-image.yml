@@ -2,12 +2,14 @@ name: Blake image
 
 # Builds the blake branch for docker-01v and pushes it to this fork's GHCR as
 # ghcr.io/blake-dk/rewindarr:sha-<commit>. The upstream publish workflow pushes
-# to ghcr.io/raunot, so the fork uses this one instead.
+# to ghcr.io/raunot, so the fork uses this one instead. Each build is also
+# published as a release, which the app's update check reads, so every build
+# needs a new version.
 on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version shown in the app, e.g. 5.19.0'
+        description: 'Version shown in the app and its release, higher than the last, e.g. 5.20.0'
         type: string
         required: true
 
@@ -18,9 +20,23 @@ jobs:
   build:
     runs-on: ubuntu-24.04
     permissions:
-      contents: read
+      contents: write
       packages: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      VERSION: ${{ inputs.version }}
     steps:
+      - name: Check the version is new
+        run: |
+          if ! [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::The version must look like 5.20.0"
+            exit 1
+          fi
+          if gh release view "v$VERSION" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "::error::v$VERSION is already released. Pick a higher version."
+            exit 1
+          fi
+
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -49,3 +65,11 @@ jobs:
           cache-to: type=gha,mode=max
           provenance: false
           sbom: false
+
+      - name: Publish the release
+        run: >-
+          gh release create "v$VERSION"
+          --repo "$GITHUB_REPOSITORY"
+          --target "$GITHUB_SHA"
+          --title "v$VERSION"
+          --generate-notes

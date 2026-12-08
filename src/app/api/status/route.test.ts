@@ -10,9 +10,11 @@ beforeEach(() => {
 
 describe('GET /api/status', () => {
   it('maps version info to the status payload', async () => {
-    vi.mocked(getVersion).mockReturnValue({
+    vi.mocked(getVersion).mockResolvedValue({
       currentVersion: '5.5.0',
+      latestVersion: '5.6.0',
       channel: 'stable',
+      hasUpdate: true,
     })
 
     const res = await GET()
@@ -21,6 +23,7 @@ describe('GET /api/status', () => {
     await expect(res.json()).resolves.toEqual({
       version: '5.5.0',
       channel: 'stable',
+      updateAvailable: true,
     })
   })
 })

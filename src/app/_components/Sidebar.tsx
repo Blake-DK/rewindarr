@@ -17,6 +17,7 @@ import {
   Viewer,
 } from '@/utils/helpers'
 import {
+  ArrowPathIcon,
   BackwardIcon,
   ClockIcon,
   Cog6ToothIcon,
@@ -31,6 +32,7 @@ import { usePathname } from 'next/navigation'
 import { ReactNode, Suspense, use, useContext } from 'react'
 import AccountMenu from './AccountMenu'
 import { GlobalContext } from './GlobalContextProvider'
+import { AppInfoContext } from './HeaderControls'
 
 type Props = {
   libraries: Promise<Library[] | null>
@@ -40,6 +42,7 @@ type Props = {
 export default function Sidebar({ libraries, settings }: Props) {
   const pathname = usePathname()
   const { data: session, status } = useSession()
+  const { version } = useContext(AppInfoContext)
   const {
     dashboard: { isPersonal: personal, period, sortBy },
   } = useContext(GlobalContext)
@@ -137,6 +140,21 @@ export default function Sidebar({ libraries, settings }: Props) {
             >
               {t('Settings.title')}
             </SidebarLink>
+            {version.hasUpdate && (
+              <li>
+                <a
+                  href='https://github.com/Blake-DK/rewindarr/releases'
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='sidebar-link'
+                >
+                  <ArrowPathIcon />
+                  <span className='truncate'>
+                    {t('AppProvider.updateAvailable')}
+                  </span>
+                </a>
+              </li>
+            )}
           </ul>
         )}
 
