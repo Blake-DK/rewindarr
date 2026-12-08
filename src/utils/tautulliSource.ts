@@ -25,6 +25,7 @@ import {
 import getSettings from './getSettings'
 import { isHostDown } from './hostBackoff'
 import { LibrariesSize, sumLibrariesSize } from './librariesSize'
+import { withStoredTitle } from './playHistory'
 import {
   createPlayStats,
   StatsUser,
@@ -562,7 +563,7 @@ const tautulliSource: StatsSource = {
   getServerUser,
   getActivity,
   getInactiveUser,
-  getFirstPlay,
+  getFirstPlay: async (userId) => withStoredTitle(await getFirstPlay(userId)),
   getHistoryReaders: async (libraries) =>
     getTautulliHistoryReaders(libraries ?? (await getAllLibraries()) ?? []),
   isReachable: isTautulliReachable,

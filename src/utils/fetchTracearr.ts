@@ -961,9 +961,11 @@ async function fetchPlaysPage(
 function createHistoryReader(
   key: string,
   getId: () => Promise<string | null>,
+  hasOwnRatingKeys = false,
 ): HistoryReader {
   return {
     key,
+    hasOwnRatingKeys,
     readPage: async (cursor) => {
       const serverId = await getId()
 
@@ -992,7 +994,7 @@ export function getTracearrHistoryReaders(): HistoryReader[] {
   void dropStaleSnapshots(snapshotPrefix)
 
   return [
-    createHistoryReader(keys[0], getServerId),
+    createHistoryReader(keys[0], getServerId, true),
     ...getOtherServerIds(settings).map((serverId, i) =>
       createHistoryReader(keys[i + 1], async () => serverId),
     ),

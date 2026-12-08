@@ -417,3 +417,43 @@ describe('playHistory', () => {
     expect(base.cursors).toEqual([undefined, undefined, undefined, undefined])
   })
 })
+
+describe('the titles of the plays', () => {
+  const OLD_TITLE = 'Coyote.VS.Acme.2026.2160p.iT.WEB-DL'
+
+  it('gives every play of an item its newest title, older periods too', async () => {
+    const tracearr = reader(TRACEARR_KEY, () => [
+      play('new', 1, { title: 'Coyote vs. Acme', mediaId: 'm1' }),
+      play('old', 30, { title: OLD_TITLE, mediaId: 'm1' }),
+    ])
+    const { getStoredPlays, readPlays } = await load()
+    const read = await readPlays([tracearr.reader], 0)
+
+    expect(read.map((play) => play.title)).toEqual([
+      'Coyote vs. Acme',
+      'Coyote vs. Acme',
+    ])
+    expect(getStoredPlays([TRACEARR_KEY]).map((play) => play.title)).toEqual([
+      'Coyote vs. Acme',
+      'Coyote vs. Acme',
+    ])
+  })
+
+  it("gives a user's first play the title its item has now", async () => {
+    const tracearr = reader(TRACEARR_KEY, () => [
+      play('new', 1, { title: 'Coyote vs. Acme', year: 2026, mediaId: 'm1' }),
+      play('old', 30, { title: OLD_TITLE, mediaId: 'm1' }),
+    ])
+    const { readPlays, withStoredTitle } = await load()
+    const first = play('old', 30, { title: OLD_TITLE, mediaId: 'm1' })
+
+    await readPlays([tracearr.reader], 0)
+
+    expect(
+      withStoredTitle({ date: '2026-01-01', title: OLD_TITLE, play: first }),
+    ).toMatchObject({
+      title: 'Coyote vs. Acme',
+      play: { title: 'Coyote vs. Acme', year: 2026 },
+    })
+  })
+})
