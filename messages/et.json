@@ -328,6 +328,7 @@
         "libraries": "Kogumike suurus ja sisu",
         "first_play": "Esimene vaatamine",
         "personality": "Vaatajatüüp",
+        "recommendations": "Võiks meeldida",
         "summary": "Kokkuvõte"
       },
       "themeMusic": "Tunnusmeloodiad",
@@ -693,6 +694,11 @@
       "closest": "{serverName}'i kasutajatest on sinu maitsele kõige lähemal <user>{userValue}</user>",
       "score": "Teie žanrid kattuvad <score>{scoreValue}</score> ulatuses",
       "genres": "Teie mõlema lemmikud on <genres>{genresValue}</genres>"
+    },
+    "Recommendations": {
+      "intro": "Enne kui lähed: mõned asjad, mis <enjoy>võiksid sulle meeldida</enjoy> ja ootavad juba {serverName} serveris",
+      "shows": "<shows>Sarjad</shows> nagu sinu lemmikud",
+      "movies": "<movies>Filmid</movies> nagu sinu lemmikud"
     },
     "OnlyYou": {
       "count": "{countValue, plural, one {<count># film või sari</count>, mida vaatasid, oli} other {<count># filmi või sarja</count>, mida vaatasid, olid}} <only>ainult sinu</only>",

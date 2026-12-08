@@ -49,6 +49,7 @@ import {
 } from '@/utils/musicPreview'
 import { getPlexThemeUrl, getPlexTrackUrl } from '@/utils/plexAudio'
 import { toPublicSettings } from '@/utils/publicSettings'
+import getRecommendations from '@/utils/recommendations'
 import { getRewindMoments } from '@/utils/rewindMoments'
 import { getMusicUrl, getThemeSongUrl } from '@/utils/rewindMusic'
 import {
@@ -473,6 +474,13 @@ async function getRewind(
     const requestTotals = await getRequestsTotals(user.id, period, plays)
 
     userRewind.requests = requestTotals
+
+    if (!settings.rewind.hiddenStories.includes('recommendations')) {
+      userRewind.recommendations = await getRecommendations(
+        topMediaItems,
+        allPlays ?? plays,
+      )
+    }
   }
 
   const { isThemeMusicActive } = settings.rewind

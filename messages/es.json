@@ -328,6 +328,7 @@
         "libraries": "Tamaño y recuento de bibliotecas",
         "first_play": "Primera reproducción",
         "personality": "Perfil de espectador",
+        "recommendations": "Te podría gustar",
         "summary": "Resumen"
       },
       "themeMusic": "Sintonías",
@@ -693,6 +694,11 @@
       "closest": "De todos en {serverName}, <user>{userValue}</user> es quien más comparte tus gustos",
       "score": "Tienen un <score>{scoreValue}</score> de afinidad en géneros",
       "genres": "A ambos les encantan <genres>{genresValue}</genres>"
+    },
+    "Recommendations": {
+      "intro": "Antes de irte: algunas cosas que <enjoy>te podrían gustar</enjoy>, ya disponibles en {serverName}",
+      "shows": "<shows>Series</shows> como tus favoritas",
+      "movies": "<movies>Películas</movies> como tus favoritas"
     },
     "OnlyYou": {
       "count": "{countValue, plural, one {<count># título</count> que viste fue <only>solo tuyo</only>} other {<count># títulos</count> que viste fueron <only>solo tuyos</only>}}",

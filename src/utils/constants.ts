@@ -287,6 +287,7 @@ export const REWIND_STORIES = [
   'libraries',
   'first_play',
   'personality',
+  'recommendations',
   'summary',
 ] as const
 

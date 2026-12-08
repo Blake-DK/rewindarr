@@ -328,6 +328,7 @@
         "libraries": "Rozmiar i zawartość bibliotek",
         "first_play": "Pierwsze odtworzenie",
         "personality": "Twój typ widza",
+        "recommendations": "Może ci się spodobać",
         "summary": "Podsumowanie"
       },
       "themeMusic": "Motywy muzyczne",
@@ -693,6 +694,11 @@
       "closest": "Na serwerze {serverName} najbardziej podobny gust macie ty i <user>{userValue}</user>",
       "score": "Wasze gusta pokrywają się w <score>{scoreValue}</score>",
       "genres": "Wasze wspólne ulubione gatunki to <genres>{genresValue}</genres>"
+    },
+    "Recommendations": {
+      "intro": "Zanim pójdziesz: kilka tytułów, które <enjoy>mogą ci się spodobać</enjoy>, już czekają na {serverName}",
+      "shows": "<shows>Seriale</shows> jak twoje ulubione",
+      "movies": "<movies>Filmy</movies> jak twoje ulubione"
     },
     "OnlyYou": {
       "count": "{countValue, plural, one {<count># tytuł</count> z twojej historii ma <only>tylko jednego widza</only>} few {<count># tytuły</count> z twojej historii mają <only>tylko jednego widza</only>} many {<count># tytułów</count> z twojej historii ma <only>tylko jednego widza</only>} other {<count># tytułu</count> z twojej historii ma <only>tylko jednego widza</only>}}",

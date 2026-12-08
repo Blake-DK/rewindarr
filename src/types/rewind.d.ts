@@ -62,6 +62,12 @@ type LibraryRewind = LibraryTotals & {
   top: ItemRow[]
 }
 
+// Titles like the viewer's top ones, on the media server and new to them
+export type RewindRecommendations = {
+  shows: ItemRow[]
+  movies: ItemRow[]
+}
+
 export type UserRewind = {
   usersTop: ItemRow[] | null
   libraries: Library[]
@@ -84,6 +90,8 @@ export type UserRewind = {
         watched: RequestsWatched | null
       })
     | null
+  // From Seerr, null without any or without Seerr
+  recommendations?: RewindRecommendations | null
   // How the user watched, null with too little to go on
   personality?: RewindPersonality | null
   media_server: MediaServer | null

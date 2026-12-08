@@ -328,6 +328,7 @@
         "libraries": "Taille et contenu des bibliothèques",
         "first_play": "Première lecture",
         "personality": "Profil de spectateur",
+        "recommendations": "Vous pourriez aimer",
         "summary": "Résumé"
       },
       "themeMusic": "Génériques",
@@ -693,6 +694,11 @@
       "closest": "Sur {serverName}, c'est <user>{userValue}</user> qui partage le plus vos goûts",
       "score": "Vos genres correspondent à <score>{scoreValue}</score>",
       "genres": "Vous adorez tous les deux <genres>{genresValue}</genres>"
+    },
+    "Recommendations": {
+      "intro": "Avant de partir : quelques titres que <enjoy>vous pourriez aimer</enjoy>, déjà disponibles sur {serverName}",
+      "shows": "Des <shows>séries</shows> comme vos préférées",
+      "movies": "Des <movies>films</movies> comme vos préférés"
     },
     "OnlyYou": {
       "count": "{countValue, plural, one {<count># titre</count> que vous avez regardé était <only>rien qu'à vous</only>} other {<count># titres</count> que vous avez regardés étaient <only>rien qu'à vous</only>}}",
