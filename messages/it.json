@@ -472,6 +472,8 @@
       "lastRunError": "Ultimo tentativo {date}: {error}",
       "preview": "Anteprima",
       "sendToMe": "Invia a me",
+      "inviteUserLabel": "Invia l'invito a un utente",
+      "inviteUserSend": "Invia",
       "rewindNotShared": "Il Rewind deve essere attivo e aperto agli utenti prima di poterlo inviare per email.",
       "sendSummary": "{sent, plural, one {# email inviata} other {# email inviate}}{failed, plural, =0 {} one {, # non riuscita} other {, # non riuscite}}{skipped, plural, =0 {} one {, # saltata} other {, # saltate}}.",
       "skipReasons": {

@@ -472,6 +472,8 @@
       "lastRunError": "Остання спроба ({date}): {error}",
       "preview": "Попередній перегляд",
       "sendToMe": "Надіслати мені",
+      "inviteUserLabel": "Надіслати запрошення одному користувачеві",
+      "inviteUserSend": "Надіслати",
       "rewindNotShared": "Щоб надіслати запрошення, увімкніть Rewind і відкрийте доступ користувачам.",
       "sendSummary": "Надіслано листів: {sent, number}{failed, plural, =0 {} other {, помилок: #}}{skipped, plural, =0 {} other {, пропущено: #}}.",
       "skipReasons": {

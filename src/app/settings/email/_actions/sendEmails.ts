@@ -5,7 +5,12 @@ import { authOptions } from '@/lib/auth'
 import { buildTestEmail } from '@/utils/emailContent'
 import { getEmailIntl } from '@/utils/emailIntl'
 import { isEmailAddress } from '@/utils/emailRecipients'
-import { SendOutcome, SendReport, sendNewsletter } from '@/utils/emailSend'
+import {
+  SendOutcome,
+  SendReport,
+  sendNewsletter,
+  sendRewindEmails,
+} from '@/utils/emailSend'
 import getSettings from '@/utils/getSettings'
 import { isMailServerSet, restoreMailPassword, sendEmail } from '@/utils/mailer'
 import {
@@ -115,4 +120,37 @@ export async function sendNewsletterToMe(): Promise<SendActionResult> {
       fallbackAddress: session.user.email ?? undefined,
     }),
   )
+}
+
+// The signed-in admin's own Rewind invite, as their users will get it, so
+// they can follow its link through
+export async function sendRewindInviteToMe(): Promise<SendActionResult> {
+  if (!(await canManageEmail())) {
+    return deny()
+  }
+
+  const session = await getServerSession(authOptions)
+
+  if (!session?.user.id) {
+    return deny()
+  }
+
+  return toResult(
+    await sendRewindEmails(
+      getSettings(),
+      [session.user.id],
+      session.user.email ?? undefined,
+    ),
+  )
+}
+
+// One user's own Rewind invite, sent to them ahead of the release day
+export async function sendRewindInviteToUser(
+  userId: string,
+): Promise<SendActionResult> {
+  if (!(await canManageEmail()) || typeof userId !== 'string' || !userId) {
+    return deny()
+  }
+
+  return toResult(await sendRewindEmails(getSettings(), [userId]))
 }

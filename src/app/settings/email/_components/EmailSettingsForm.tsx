@@ -20,8 +20,12 @@ import { useActionState, useState, useSyncExternalStore } from 'react'
 import { Switch } from 'react-aria-components'
 import SettingsForm from '../../_components/SettingsForm'
 import { INVITE_OFFERED_FIELD } from '../_actions/emailForm'
-import { sendNewsletterToMe } from '../_actions/sendEmails'
+import {
+  sendNewsletterToMe,
+  sendRewindInviteToMe,
+} from '../_actions/sendEmails'
 import saveEmailSettings from '../_actions/updateEmailSettings'
+import EmailInviteToUser from './EmailInviteToUser'
 import EmailTest from './EmailTest'
 import EmailTryIt from './EmailTryIt'
 import EmailUsers from './EmailUsers'
@@ -517,6 +521,15 @@ export default function EmailSettingsForm({
                 )}
               </div>
             )}
+            {/* Each user's own invite, ahead of the day: the admin's to follow
+                through, or one user's to check */}
+            <div className='grid gap-3 sm:pl-50'>
+              <EmailTryIt
+                previewHref={`/api/settings/email-preview?${new URLSearchParams({ type: 'rewind', userId: adminId })}`}
+                send={sendRewindInviteToMe}
+              />
+              <EmailInviteToUser recipients={recipients} />
+            </div>
           </>
         ) : (
           // Nothing to turn on without a release day

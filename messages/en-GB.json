@@ -472,6 +472,8 @@
       "lastRunError": "Last tried on {date}: {error}",
       "preview": "Preview",
       "sendToMe": "Send to me",
+      "inviteUserLabel": "Send one user their invite",
+      "inviteUserSend": "Send to them",
       "rewindNotShared": "Rewind has to be on and open to users before it can be emailed.",
       "sendSummary": "{sent, plural, one {Sent # email} other {Sent # emails}}{failed, plural, =0 {} other {, # failed}}{skipped, plural, =0 {} other {, # skipped}}.",
       "skipReasons": {

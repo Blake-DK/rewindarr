@@ -472,6 +472,8 @@
       "lastRunError": "Ostatnia próba ({date}): {error}",
       "preview": "Podgląd",
       "sendToMe": "Wyślij do mnie",
+      "inviteUserLabel": "Wyślij zaproszenie jednemu użytkownikowi",
+      "inviteUserSend": "Wyślij",
       "rewindNotShared": "Aby wysyłać podsumowania e-mailem, włącz Rewind i udostępnij tę funkcję użytkownikom.",
       "sendSummary": "{sent, plural, one {Wysłano # wiadomość} few {Wysłano # wiadomości} many {Wysłano # wiadomości} other {Wysłano # wiadomości}}{failed, plural, =0 {} other {, błędy: #}}{skipped, plural, =0 {} other {, pominięto: #}}.",
       "skipReasons": {
