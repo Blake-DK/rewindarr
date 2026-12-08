@@ -69,6 +69,8 @@
     "showMore": "Показати більше",
     "title": "Панель статистики",
     "usersTitle": "Користувачі",
+    "collectionsTitle": "Колекції",
+    "collectionsHelp": "Що переглянули з колекцій, які Agregarr тримає на головному екрані Plex, бо кліки по них ніхто не записує. Перегляд зараховується колекції, якщо його фільм чи серіал є в ній зараз, тож додані чи прибрані пізніше твори змінюють і попередні періоди.",
     "users": "{count, plural, one {# користувач} few {# користувачі} many {# користувачів} other {# користувачів}}"
   },
   "DashboardFilters": {
@@ -81,7 +83,8 @@
   },
   "DashboardNavContent": {
     "label": "Навігація панеллю статистики",
-    "users": "Користувачі"
+    "users": "Користувачі",
+    "collections": "Колекції"
   },
   "Error": {
     "title": "Щось пішло не так!",
@@ -324,6 +327,7 @@
         "habits_hour": "Улюблена година",
         "taste_match": "Спільні смаки",
         "only_you": "Тільки ви",
+        "collections": "Колекції",
         "users_top": "Найактивніші користувачі",
         "requests": "Запити",
         "requests_reach": "Хто дивився замовлене вами",
@@ -709,6 +713,11 @@
       "nobodyElseShare": "На {serverName} {countValue, plural, one {його} other {їх}} більше ніхто не дивився. Це <share>{shareValue}</share> від усього, що ви переглянули.",
       "top": "{countValue, plural, one {Серед переглянутого — <title>«{titleValue}»</title>} other {Ваш фаворит серед них — <title>«{titleValue}»</title>}}",
       "topMostTime": "Найдовше ви дивилися <title>«{titleValue}»</title>"
+    },
+    "Collections": {
+      "top": "Найбільше ви дивилися з колекції <title>«{titleValue}»</title>",
+      "watched": "<count>{countValue, plural, one {# твір} few {# твори} many {# творів} other {# твору}}</count> з неї, загалом <duration>{durationValue}</duration>",
+      "others": "Далі <others>{othersValue}</others>"
     },
     "RequestsReach": {
       "users": "Кількість інших глядачів, які дивилися <requests>замовлене вами</requests>: <count>{usersValue, number}</count>",

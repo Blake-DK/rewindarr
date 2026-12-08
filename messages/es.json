@@ -69,6 +69,8 @@
     "showMore": "Mostrar más",
     "title": "Panel",
     "usersTitle": "Usuarios",
+    "collectionsTitle": "Colecciones",
+    "collectionsHelp": "Lo que se vio de las colecciones que Agregarr mantiene en la pantalla de inicio de Plex, ya que nadie registra los clics en ellas. Una reproducción cuenta para una colección si su película o serie está ahora en ella, así que los títulos añadidos o quitados después también cambian los periodos anteriores.",
     "users": "{count, plural, one {# usuario} other {# usuarios}}"
   },
   "DashboardFilters": {
@@ -81,7 +83,8 @@
   },
   "DashboardNavContent": {
     "label": "Navegación del panel",
-    "users": "Usuarios"
+    "users": "Usuarios",
+    "collections": "Colecciones"
   },
   "Error": {
     "title": "¡Vaya! Algo salió mal",
@@ -324,6 +327,7 @@
         "habits_hour": "Hora favorita",
         "taste_match": "Gustos en común",
         "only_you": "Solo tuyos",
+        "collections": "Colecciones",
         "users_top": "Top de usuarios",
         "requests": "Solicitudes",
         "requests_reach": "Alcance de las solicitudes",
@@ -709,6 +713,11 @@
       "nobodyElseShare": "Nadie más en {serverName} {countValue, plural, one {lo vio} other {los vio}}. Eso es el <share>{shareValue}</share> de los títulos que viste.",
       "top": "{countValue, plural, one {Fue <title>{titleValue}</title>} other {Tu favorito entre ellos fue <title>{titleValue}</title>}}",
       "topMostTime": "El título que más tiempo viste fue <title>{titleValue}</title>"
+    },
+    "Collections": {
+      "top": "La colección de la que más viste fue <title>{titleValue}</title>",
+      "watched": "<count>{countValue, plural, one {# título} other {# títulos}}</count> de ella, <duration>{durationValue}</duration> en total",
+      "others": "Le siguen <others>{othersValue}</others>"
     },
     "RequestsReach": {
       "users": "{usersValue, plural, one {<count># persona más</count> vio} other {<count># personas más</count> vieron}} lo que <requests>pediste</requests>",

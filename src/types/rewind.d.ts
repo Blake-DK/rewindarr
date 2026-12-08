@@ -68,6 +68,14 @@ export type RewindRecommendations = {
   movies: ItemRow[]
 }
 
+// One of the Agregarr collections the viewer watched the most from
+export type RewindCollection = {
+  title: string
+  // Its movies or shows the viewer watched
+  titles: number
+  duration: string
+}
+
 export type UserRewind = {
   usersTop: ItemRow[] | null
   libraries: Library[]
@@ -139,6 +147,8 @@ export type UserRewind = {
     } | null
   } | null
   social: RewindSocial
+  // The top 3 by watch time, left out without Plex, Agregarr or the story
+  collections?: RewindCollection[]
   // From the user's plays in the period
   moments: RewindMoments
   user: RewindUser

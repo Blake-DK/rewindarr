@@ -1,5 +1,6 @@
 import PageTitle from '@/app/_components/PageTitle'
 import { authOptions } from '@/lib/auth'
+import { getAgregarrCollections } from '@/utils/agregarrCollections'
 import getSettings from '@/utils/getSettings'
 import {
   canViewFeature,
@@ -32,6 +33,10 @@ export default async function DashboardLayout({ children }: Props) {
   const t = await getTranslations('Dashboard')
   const isUsersPageActive = isUsersPageVisible(settings, session)
   const filterAccess = getDashboardFilterAccess(settings, session)
+  // Admins only, and only once Agregarr has made a collection
+  const isCollectionsPageActive =
+    getViewer(session).isAdmin &&
+    (await getAgregarrCollections(settings)).length > 0
 
   return (
     <div className='page-width flex flex-1 flex-col lg:flex-none'>
@@ -42,6 +47,7 @@ export default async function DashboardLayout({ children }: Props) {
           <DashboardNav
             libraries={activeLibraries}
             isUsersPageActive={isUsersPageActive}
+            isCollectionsPageActive={isCollectionsPageActive}
             filterAccess={filterAccess}
             isMenu
           />
@@ -50,6 +56,7 @@ export default async function DashboardLayout({ children }: Props) {
         <DashboardNav
           libraries={activeLibraries}
           isUsersPageActive={isUsersPageActive}
+          isCollectionsPageActive={isCollectionsPageActive}
           filterAccess={filterAccess}
         />
       </PageTitle>

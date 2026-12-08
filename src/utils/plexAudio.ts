@@ -124,7 +124,7 @@ export function isTrackPath(path: unknown): path is string {
 }
 
 // A redirect isn't followed, as the token would go with it
-async function fetchPlex(
+export async function fetchPlex(
   settings: Settings,
   path: string,
   headers: Record<string, string>,
