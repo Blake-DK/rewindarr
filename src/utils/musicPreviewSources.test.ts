@@ -3,6 +3,7 @@ import { isHostDown, markHostDown } from './hostBackoff'
 import { SoundtrackTitle } from './musicPreviewMatch'
 import {
   fetchDeezerPreview,
+  findArtistSongs,
   isPreviewUrl,
   MusicPreviewError,
   searchArtistPicture,
@@ -442,5 +443,80 @@ describe('searchArtistPicture', () => {
         settle(searchArtistPicture('Albert King')),
       ).resolves.toBeNull()
     }
+  })
+})
+
+describe('findArtistSongs', () => {
+  function answer(name: string) {
+    mockServices({
+      '/search/artist': {
+        data: [
+          { id: 2, name: `${name} Tribute` },
+          { id: 1, name },
+        ],
+      },
+      '/artist/1/top': {
+        data: [
+          { id: 10, title: 'Time', artist: { name }, preview: DEEZER_PREVIEW },
+          {
+            id: 11,
+            title: 'Desert Chant',
+            artist: { name: 'Someone Else' },
+            preview: DEEZER_PREVIEW,
+          },
+          { id: 12, title: 'No Preview', artist: { name } },
+          {
+            id: 13,
+            title: 'Gone',
+            artist: { name },
+            preview: DEEZER_PREVIEW,
+            readable: false,
+          },
+          { id: 14, title: 'Time', artist: { name }, preview: DEEZER_PREVIEW },
+        ],
+      },
+    })
+  }
+
+  it('gives the top tracks with a preview of the artist of the same name', async () => {
+    answer('Hans Zimmer')
+
+    await expect(settle(findArtistSongs('hans zimmer'))).resolves.toEqual([
+      { artist: 'Hans Zimmer', title: 'Time' },
+      { artist: 'Someone Else', title: 'Desert Chant' },
+    ])
+    expect(asked()).toContain('https://api.deezer.com/artist/1/top?limit=50')
+  })
+
+  it('looks an artist up once a day', async () => {
+    answer('Ramin Djawadi')
+    await settle(findArtistSongs('Ramin Djawadi'))
+    await settle(findArtistSongs(' ramin djawadi '))
+    expect(fetchMock).toHaveBeenCalledTimes(2)
+
+    vi.advanceTimersByTime(24 * 60 * 60 * 1000 + 1)
+    answer('Ramin Djawadi')
+    await settle(findArtistSongs('Ramin Djawadi'))
+    expect(fetchMock).toHaveBeenCalledTimes(4)
+  })
+
+  it('gives nothing for an artist Deezer has none of', async () => {
+    mockServices({ '/search/artist': { data: [] } })
+
+    await expect(settle(findArtistSongs('Nobody At All'))).resolves.toEqual([])
+  })
+
+  it('looks an artist up again after a failed lookup', async () => {
+    fetchMock.mockResolvedValueOnce(new Response(null, { status: 500 }))
+
+    await expect(
+      settle(findArtistSongs('John Williams')),
+    ).resolves.toBeInstanceOf(MusicPreviewError)
+
+    answer('John Williams')
+    await expect(settle(findArtistSongs('John Williams'))).resolves.toEqual([
+      { artist: 'John Williams', title: 'Time' },
+      { artist: 'Someone Else', title: 'Desert Chant' },
+    ])
   })
 })

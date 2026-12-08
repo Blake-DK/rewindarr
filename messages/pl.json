@@ -344,6 +344,8 @@
       },
       "themeMusic": "Motywy muzyczne",
       "themeMusicDescription": "Odtwarza muzykę z ulubionych tytułów widza",
+      "backingArtist": "Wykonawca muzyki w tle",
+      "backingArtistDescription": "Gdy motywy muzyczne są włączone, historie bez własnej muzyki odtwarzają najpopularniejsze utwory tego wykonawcy, np. Hansa Zimmera. Zostaw puste, aby grały ścieżki dźwiękowe z filmów widza.",
       "musicTrack": "Muzyka w tle",
       "musicTrackDescription": "Do {size}",
       "musicFileDetails": "{format} · {size}",

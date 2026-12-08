@@ -344,6 +344,8 @@
       },
       "themeMusic": "Génériques",
       "themeMusicDescription": "Joue la musique des favoris du spectateur",
+      "backingArtist": "Artiste de la musique de fond",
+      "backingArtistDescription": "Avec les génériques activés, les stories sans musique propre jouent les titres les plus populaires de cet artiste, par exemple Hans Zimmer. Laissez vide pour les bandes originales des films du spectateur.",
       "musicTrack": "Musique de fond",
       "musicTrackDescription": "Jusqu'à {size}",
       "musicFileDetails": "{format} · {size}",

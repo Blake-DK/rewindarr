@@ -59,8 +59,6 @@ import {
   BINGE_SHOW_STEP,
   DISCOVER_ARTISTS_STEP,
   getCountdownMusic,
-  getFillerMusic,
-  rotate,
   StepMusic,
   STORY_TITLES,
   TITLE_STEPS,
@@ -69,8 +67,7 @@ import {
 } from './storyMusic'
 import { joinStorySections, removeHiddenStories } from './storySections'
 
-// The soundtracks a story tries in turn
-const STORY_SOUNDTRACKS = 4
+const NO_MUSIC: string[] = []
 
 type StoryComponent = {
   userRewind: UserRewind
@@ -88,8 +85,9 @@ export type RewindThemes = {
   directorThemes: string[][]
   // The binged show's theme songs, best first
   bingeThemes: string[]
-  // Soundtracks from the viewer's top titles, for stories without their own
-  soundtracks: string[]
+  // One playlist, shuffled for the viewer, for whenever a story has no music
+  // of its own: an artist's tracks or the viewer's films' soundtracks
+  backing: string[]
   // The theme songs of the titles the other stories name, or an artist's
   // most played track
   titleThemes: Record<TitleSlot, string[]>
@@ -137,16 +135,16 @@ export default function RewindStories({
 }: Props) {
   const totals = usePromiseValue(totalsRequest)
   const rewind = usePromiseValue(rewindRequest)
-  // The opening stories have no music of their own, so they play the
-  // viewer's soundtracks as soon as they're known, and the track until then
-  const music = getFillerMusic(rewind?.themes.soundtracks, track)
+  // The stories without music of their own play the backing playlist once
+  // it's known, and the track until then
+  const backing = rewind?.themes.backing ?? NO_MUSIC
+  const fallback = track ? [track] : NO_MUSIC
   const welcome: Story = {
     id: 'welcome',
     type: 'component',
     component: () => (
       <StoryWelcome userRewind={{ user, period }} settings={settings} />
     ),
-    music,
   }
   // Its place is known before its numbers are
   const total: Story = totals
@@ -154,13 +152,12 @@ export default function RewindStories({
         id: 'total',
         type: 'component',
         component: () => <StoryTotal userRewind={totals} settings={settings} />,
-        music,
       }
-    : { id: 'total', type: 'loading', music }
+    : { id: 'total', type: 'loading' }
   const stories = removeHiddenStories(
     joinStorySections<Story>(
-      [[welcome], [total], rewind ? getStories(rewind, settings, track) : null],
-      { id: 'more', type: 'loading', music },
+      [[welcome], [total], rewind ? getStories(rewind, settings) : null],
+      { id: 'more', type: 'loading' },
     ),
     settings.rewind.hiddenStories,
   )
@@ -188,6 +185,8 @@ export default function RewindStories({
       {settings.rewind.isSnowActive && <Snow />}
       <Stories
         stories={stories}
+        backing={backing}
+        fallback={fallback}
         isAutoplayDefault={settings.rewind.isAutoplayActive}
         autoplaySpeed={settings.rewind.autoplaySpeed}
       />
@@ -199,39 +198,25 @@ export default function RewindStories({
 function getStories(
   { userRewind, themes: music }: RewindData,
   settings: PublicSettings,
-  track: string | null,
 ): Story[] {
-  let storyCount = 0
-
   function createStory(
     id: RewindStoryId | 'goodbye',
     Component: FC<StoryComponent>,
   ): Story {
-    // Each story starts on another of the soundtracks, with a few after it
-    // in case that one has no preview
-    soundtracks = rotate(music.soundtracks, storyCount++).slice(
-      0,
-      STORY_SOUNDTRACKS,
-    )
-
     return {
       id,
       type: 'component',
       component: () => (
         <Component userRewind={userRewind} settings={settings} />
       ),
-      music: withTrack(),
       stepMusic: getTitleMusic(id),
       art: getStoryArt(id, userRewind),
     }
   }
 
-  let soundtracks: string[] = []
-
-  // The viewer's soundtracks, then the track, stand in for a title without a
-  // theme song
-  function withTrack(themes: string[] = []): string[] {
-    return [...themes, ...getFillerMusic(soundtracks, track)]
+  // A title without a theme song plays the backing playlist
+  function own(themes: string[] | undefined): string[] {
+    return themes ?? NO_MUSIC
   }
 
   // A title's theme song, or an artist's track, only plays once the story
@@ -241,18 +226,18 @@ function getStories(
       case 'shows':
         return isTopLeft(userRewind.shows.top.length, 'shows_top')
           ? []
-          : [{ step: TOP_TITLE_STEP, music: withTrack(music.showThemes[0]) }]
+          : [{ step: TOP_TITLE_STEP, music: own(music.showThemes[0]) }]
       case 'movies':
         return isTopLeft(userRewind.movies.top.length, 'movies_top')
           ? []
-          : [{ step: TOP_TITLE_STEP, music: withTrack(music.movieThemes[0]) }]
+          : [{ step: TOP_TITLE_STEP, music: own(music.movieThemes[0]) }]
       case 'shows_top':
         return getCountdownMusic(
-          userRewind.shows.top.map((_, i) => withTrack(music.showThemes[i])),
+          userRewind.shows.top.map((_, i) => own(music.showThemes[i])),
         )
       case 'movies_top':
         return getCountdownMusic(
-          userRewind.movies.top.map((_, i) => withTrack(music.movieThemes[i])),
+          userRewind.movies.top.map((_, i) => own(music.movieThemes[i])),
         )
       case 'shows_actors':
         return getPeopleMusic(
@@ -267,7 +252,7 @@ function getStories(
       case 'movies_directors':
         return getPeopleMusic(userRewind.people.directors, music.directorThemes)
       case 'binge':
-        return [{ step: BINGE_SHOW_STEP, music: withTrack(music.bingeThemes) }]
+        return [{ step: BINGE_SHOW_STEP, music: own(music.bingeThemes) }]
       case 'audio':
         // The top artists' countdown plays the top artist's track instead
         if (
@@ -281,7 +266,7 @@ function getStories(
           {
             step: TOP_TITLE_STEP,
             // Without a top track, the story names the top artist
-            music: withTrack(
+            music: own(
               userRewind.audio.topTrack
                 ? music.topTrack
                 : music.artistTracks[0],
@@ -292,17 +277,17 @@ function getStories(
         return [
           {
             step: DISCOVER_ARTISTS_STEP,
-            music: withTrack(music.discoverTrack),
+            music: own(music.discoverTrack),
           },
         ]
       case 'audio_top':
         return getCountdownMusic(
-          userRewind.audio.top.map((_, i) => withTrack(music.artistTracks[i])),
+          userRewind.audio.top.map((_, i) => own(music.artistTracks[i])),
         )
       default:
         return (STORY_TITLES[id as RewindStoryId] ?? []).map((slot) => ({
           step: TITLE_STEPS[slot],
-          music: withTrack(music.titleThemes[slot]),
+          music: own(music.titleThemes[slot]),
         }))
     }
   }
@@ -319,7 +304,7 @@ function getStories(
 
   // Each person plays their most watched title's theme song as they show
   function getPeopleMusic(people: unknown[], themes: string[][]): StepMusic[] {
-    return getCountdownMusic(people.map((_, i) => withTrack(themes[i])))
+    return getCountdownMusic(people.map((_, i) => own(themes[i])))
   }
 
   const isSeerrActive = settings.connection.isSeerrActive

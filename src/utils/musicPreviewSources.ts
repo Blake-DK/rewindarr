@@ -1,4 +1,4 @@
-import { orderBy } from 'lodash'
+import { orderBy, uniqBy } from 'lodash'
 import qs from 'qs'
 import { isGatewayError, isHostDown, markHostDown } from './hostBackoff'
 import { isDeezerArtistPicture } from './imageUpstream'
@@ -49,6 +49,7 @@ type DeezerAlbum = {
 }
 
 type DeezerArtist = {
+  id?: number
   name?: string
   picture_big?: string
 }
@@ -97,6 +98,10 @@ const MAX_ALBUMS = 2
 const MAX_COMPOSERS = 2
 // Deezer's answer for an ID it doesn't have
 const DEEZER_NO_DATA = 800
+// An artist's most popular tracks that play as Rewind's backing music
+const ARTIST_TOP_LIMIT = 50
+// How long an artist's tracks are kept before they're looked up again
+const ARTIST_SONGS_TTL_MS = 24 * 60 * 60 * 1000
 // Where the previews are served from. The link comes from the service's
 // answer, and the server fetches it, so nowhere else is.
 const PREVIEW_HOSTS = ['dzcdn.net', 'itunes.apple.com', 'mzstatic.com']
@@ -104,8 +109,13 @@ const PREVIEW_HOSTS = ['dzcdn.net', 'itunes.apple.com', 'mzstatic.com']
 // otherwise keep to the limits on its own.
 const globalForSources = globalThis as unknown as {
   rewindarrMusicPreviewTurns?: Map<string, number>
+  rewindarrArtistSongs?: Map<
+    string,
+    { songs: Promise<Song[]>; expiresAt: number }
+  >
 }
 const turns = (globalForSources.rewindarrMusicPreviewTurns ??= new Map())
+const artistSongs = (globalForSources.rewindarrArtistSongs ??= new Map())
 
 export function isPreviewUrl(url: unknown): url is string {
   if (typeof url !== 'string' || !URL.canParse(url)) {
@@ -472,4 +482,58 @@ export async function searchArtistPicture(
   return isDeezerArtistPicture(picture) && !picture.includes('/artist//')
     ? picture
     : null
+}
+
+// The artist's most popular tracks on Deezer that have a preview. The search's
+// result with the same name, else its first.
+async function searchArtistSongs(name: string): Promise<Song[]> {
+  const search = await fetchDeezer<{ data?: DeezerArtist[] }>(
+    `/search/artist?${qs.stringify({ q: name, limit: 5 })}`,
+  )
+  const results = search?.data ?? []
+  const artist =
+    results.find(
+      (result) => result.name?.toLocaleLowerCase() === name.toLocaleLowerCase(),
+    ) ?? results[0]
+
+  if (!artist?.id) {
+    return []
+  }
+
+  const top = await fetchDeezer<{ data?: DeezerTrack[] }>(
+    `/artist/${artist.id}/top?${qs.stringify({ limit: ARTIST_TOP_LIMIT })}`,
+  )
+
+  return uniqBy(
+    (top?.data ?? [])
+      .filter(isPlayable)
+      .map((track) => ({
+        artist: track.artist?.name || artist.name || name,
+        title: track.title ?? '',
+      }))
+      .filter((song) => song.title),
+    (song) => `${song.artist}|${song.title}`.toLocaleLowerCase(),
+  )
+}
+
+// Kept for a day, so it isn't looked up for every Rewind. A lookup that fails
+// is tried again next time.
+export function findArtistSongs(name: string): Promise<Song[]> {
+  const key = name.trim().toLocaleLowerCase()
+  const cached = artistSongs.get(key)
+
+  if (cached && cached.expiresAt > Date.now()) {
+    return cached.songs
+  }
+
+  const songs = searchArtistSongs(name.trim())
+
+  artistSongs.set(key, { songs, expiresAt: Date.now() + ARTIST_SONGS_TTL_MS })
+  songs.catch(() => {
+    if (artistSongs.get(key)?.songs === songs) {
+      artistSongs.delete(key)
+    }
+  })
+
+  return songs
 }

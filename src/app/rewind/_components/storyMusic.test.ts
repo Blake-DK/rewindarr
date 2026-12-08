@@ -1,11 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  getCountdownMusic,
-  getFillerMusic,
-  getUpcomingMusic,
-  getStepMusic,
-  rotate,
-} from './storyMusic'
+import { getCountdownMusic, getUpcomingMusic, getStepMusic } from './storyMusic'
 
 describe('getStepMusic', () => {
   const stepMusic = [
@@ -40,41 +34,6 @@ describe('getCountdownMusic', () => {
 
   it('has nothing to play without places', () => {
     expect(getCountdownMusic([])).toEqual([])
-  })
-})
-
-describe('rotate', () => {
-  it('starts from the place given and wraps round', () => {
-    expect(rotate(['a', 'b', 'c'], 0)).toEqual(['a', 'b', 'c'])
-    expect(rotate(['a', 'b', 'c'], 1)).toEqual(['b', 'c', 'a'])
-    expect(rotate(['a', 'b', 'c'], 4)).toEqual(['b', 'c', 'a'])
-  })
-
-  it('gives nothing for an empty list', () => {
-    expect(rotate([], 3)).toEqual([])
-  })
-})
-
-describe('getFillerMusic', () => {
-  it('plays the soundtracks, then the track', () => {
-    expect(getFillerMusic(['score', 'other'], 'track')).toEqual([
-      'score',
-      'other',
-      'track',
-    ])
-  })
-
-  it('plays only the track until the soundtracks are known', () => {
-    expect(getFillerMusic(undefined, 'track')).toEqual(['track'])
-  })
-
-  it('plays the soundtracks without a track', () => {
-    expect(getFillerMusic(['score'], null)).toEqual(['score'])
-  })
-
-  it('plays nothing without either', () => {
-    expect(getFillerMusic(undefined, null)).toEqual([])
-    expect(getFillerMusic([], null)).toEqual([])
   })
 })
 

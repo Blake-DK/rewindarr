@@ -87,6 +87,11 @@ type StoryView = {
 
 type Props = {
   stories: Story[]
+  // Played through in turn, and kept playing from story to story, while a
+  // story has no music of its own
+  backing?: string[]
+  // What plays when nothing else can, such as the admin's own track
+  fallback?: string[]
   // The admin's, until the viewer turns autoplay on or off themselves
   isAutoplayDefault?: boolean
   autoplaySpeed?: AutoplaySpeed
@@ -146,6 +151,8 @@ function getServerIsHidden() {
 
 export default function Stories({
   stories,
+  backing = NO_MUSIC,
+  fallback = NO_MUSIC,
   isAutoplayDefault = false,
   autoplaySpeed = 'normal',
 }: Props) {
@@ -205,11 +212,14 @@ export default function Stories({
     [],
   )
   const fullscreen = useFullscreen(getPlayer)
-  const hasMusic = stories.some(
-    (story) =>
-      !!story.music?.length ||
-      !!story.stepMusic?.some(({ music }) => music.length > 0),
-  )
+  const hasMusic =
+    backing.length > 0 ||
+    fallback.length > 0 ||
+    stories.some(
+      (story) =>
+        !!story.music?.length ||
+        !!story.stepMusic?.some(({ music }) => music.length > 0),
+    )
   const waitForInteraction = useCallback(() => setIsSoundBlocked(true), [])
   const { unlock } = useStoryMusic({
     sources: getStepMusic(
@@ -217,6 +227,8 @@ export default function Stories({
       currentStory?.stepMusic ?? NO_STEP_MUSIC,
       step,
     ),
+    backing,
+    fallback,
     upcoming: getUpcomingMusic(currentStory, stories[currentIndex + 1]),
     isPlaying:
       isSoundOn && !isHidden && isIntroShown === false && !isSeekingToEnd,

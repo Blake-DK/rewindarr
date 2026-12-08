@@ -344,6 +344,8 @@
       },
       "themeMusic": "Tunnusmeloodiad",
       "themeMusicDescription": "Mängib muusikat vaataja lemmikutest",
+      "backingArtist": "Taustamuusika esitaja",
+      "backingArtistDescription": "Kui tunnusmeloodiad on sees, mängivad omaenda muusikata lood selle esitaja populaarseimaid lugusid, näiteks Hans Zimmeri omi. Jäta tühjaks, et mängida vaataja filmide heliribasid.",
       "musicTrack": "Taustamuusika",
       "musicTrackDescription": "Kuni {size}",
       "musicFileDetails": "{format} · {size}",
