@@ -12,11 +12,16 @@ import { RewindStoryId } from '@/utils/constants'
 import { hasRewindPlays } from '@/utils/helpers'
 import { RewindView } from '@/utils/rewindView'
 import { WatchedFilm } from '@/utils/soundtrackPool'
-import { FC, useEffect } from 'react'
+import { FC, useCallback, useEffect } from 'react'
 import markRewindSeen from '../_actions/markRewindSeen'
+import recordRewindOpen from '../_actions/recordRewindOpen'
 import { isTopLeftForCountdown } from './countdown'
 import Snow from './Snow'
-import Stories, { RewindPageContext, Story } from './Stories'
+import Stories, {
+  RewindFinishedContext,
+  RewindPageContext,
+  Story,
+} from './Stories'
 import StoryAudio from './Stories/Audio'
 import StoryAudioDiscover from './Stories/AudioDiscover'
 import StoryAudioTop from './Stories/AudioTop'
@@ -124,6 +129,8 @@ type Props = {
   // Remembered once the player starts, so the viewer's own Rewind opens as
   // a page next time. Null once it has been.
   unseenEdition: string | null
+  // A shared link's, so its opens are counted. Null for any other.
+  share: { userId: string; key: string; edition: string } | null
 }
 
 export default function RewindStories({
@@ -136,6 +143,7 @@ export default function RewindStories({
   view,
   ownHrefs,
   unseenEdition,
+  share,
 }: Props) {
   const totals = usePromiseValue(totalsRequest)
   const rewind = usePromiseValue(rewindRequest)
@@ -174,6 +182,27 @@ export default function RewindStories({
     }
   }, [unseenEdition, view])
 
+  const shareUserId = share?.userId
+  const shareKey = share?.key
+  const shareEdition = share?.edition
+
+  // Counted where the admin can see who opened their link
+  useEffect(() => {
+    if (shareUserId && shareKey && shareEdition && view === 'stories') {
+      recordRewindOpen(shareUserId, shareKey, shareEdition, 'opened').catch(
+        () => {},
+      )
+    }
+  }, [shareUserId, shareKey, shareEdition, view])
+
+  const markFinished = useCallback(() => {
+    if (shareUserId && shareKey && shareEdition) {
+      recordRewindOpen(shareUserId, shareKey, shareEdition, 'finished').catch(
+        () => {},
+      )
+    }
+  }, [shareUserId, shareKey, shareEdition])
+
   if (view === 'page' && ownHrefs) {
     return (
       <StoriesPage
@@ -187,15 +216,17 @@ export default function RewindStories({
 
   return (
     <RewindPageContext value={ownHrefs?.page ?? null}>
-      {settings.rewind.isSnowActive && <Snow />}
-      <Stories
-        stories={stories}
-        backing={backing}
-        fallback={fallback}
-        soundtracks={soundtracks}
-        isAutoplayDefault={settings.rewind.isAutoplayActive}
-        autoplaySpeed={settings.rewind.autoplaySpeed}
-      />
+      <RewindFinishedContext value={markFinished}>
+        {settings.rewind.isSnowActive && <Snow />}
+        <Stories
+          stories={stories}
+          backing={backing}
+          fallback={fallback}
+          soundtracks={soundtracks}
+          isAutoplayDefault={settings.rewind.isAutoplayActive}
+          autoplaySpeed={settings.rewind.autoplaySpeed}
+        />
+      </RewindFinishedContext>
     </RewindPageContext>
   )
 }

@@ -13,10 +13,14 @@ import {
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
 import Link from 'next/link'
-import { useContext } from 'react'
+import { useContext, useEffect } from 'react'
 import RewindCat from '../RewindCat'
 import RewindStat from '../RewindStat'
-import { RewindPageContext, StoryRestartContext } from '../Stories'
+import {
+  RewindFinishedContext,
+  RewindPageContext,
+  StoryRestartContext,
+} from '../Stories'
 
 function getJourneyKey(
   hasMovies: boolean,
@@ -58,12 +62,17 @@ export default function StoryGoodbye({ userRewind, settings }: RewindStory) {
   const t = useTranslations('Rewind.Goodbye')
   const restart = useContext(StoryRestartContext)
   const pageHref = useContext(RewindPageContext)
+  const markFinished = useContext(RewindFinishedContext)
   const hasPlays = hasRewindPlays(userRewind)
   const { data: session, status } = useSession()
   // Opened from a shared link without signing in
   const isSignedOut = status === 'unauthenticated'
   // Home would only lead back here
   const isHome = startsOnRewind(settings, getViewer(session ?? null))
+
+  useEffect(() => {
+    markFinished()
+  }, [markFinished])
 
   return (
     <>

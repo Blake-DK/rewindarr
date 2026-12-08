@@ -66,6 +66,9 @@ export const StoryRestartContext = createContext<() => void>(() => {})
 // page
 export const RewindPageContext = createContext<string | null>(null)
 
+// Called once the last story shows, to count a shared link watched to the end
+export const RewindFinishedContext = createContext<() => void>(() => {})
+
 export type Story = {
   // Names the story in analytics
   id: string

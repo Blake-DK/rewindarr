@@ -404,7 +404,9 @@
       "shareLinksResetDescription": "Wszystkie udostępnione dotąd linki przestaną działać",
       "shareLinksResetDone": "Wcześniej udostępnione linki już nie działają",
       "shareLinksResetError": "Nie udało się zresetować linków",
-      "shareLinksUsers": "Użytkownicy"
+      "shareLinksUsers": "Użytkownicy",
+      "linkOpened": "Otwarto {date}, {count, plural, one {raz} few {# razy} many {# razy} other {# razy}}{isFinished, select, true {, obejrzano do końca} other {}}",
+      "linkNotOpened": "Jeszcze nie otwarto"
     },
     "Email": {
       "title": "Ustawienia poczty",
