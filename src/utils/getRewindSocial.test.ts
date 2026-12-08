@@ -169,6 +169,7 @@ describe('getRewindSocial', () => {
 
   it('adds up what the user and everyone streamed', async () => {
     withSettings(['1'])
+
     // 8,000 kbps for an hour is 3.6 GB
     const withBitrate = async ({ userId }: DurationQuery) =>
       (userId ? ALICE_PLAYS : SERVER_PLAYS).map((item) => ({
