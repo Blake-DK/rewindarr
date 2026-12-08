@@ -159,6 +159,7 @@ export const DEFAULT_SETTINGS: Settings = {
     fromName: APP_NAME,
     replyTo: '',
     appUrl: '',
+    rewindSubject: '',
     locale: 'en-GB',
     addresses: {},
     unsubscribed: [],

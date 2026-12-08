@@ -135,6 +135,7 @@ async function validateAndSave(
     appUrl: z.string().refine((value) => !value || isWebUrl(value), {
       message: t('appUrlError'),
     }),
+    rewindSubject: z.string().max(200).optional(),
     locale: z.enum(LOCALES as [string, ...string[]]),
     addresses: z
       .record(

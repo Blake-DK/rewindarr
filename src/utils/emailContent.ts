@@ -17,6 +17,7 @@ import {
   toAppImageUrl,
 } from './emailLinks'
 import { EmailRecipient } from './emailRecipients'
+import { fillSubject } from './emailSubject'
 import { getInitials, secondsToTime } from './formatting'
 import { OutgoingEmail } from './mailer'
 import { getRewindPeriod } from './rewindPeriod'
@@ -208,8 +209,10 @@ export async function buildRewindEmail(
   const name = recipient.name
   // Stops the ones on the release day. One sent from the settings still goes.
   const unsubscribeUrl = getUnsubscribeUrl(appUrl, recipient.id, 'invite')
-  const subject =
-    year === null
+  const customSubject = settings.email.rewindSubject?.trim()
+  const subject = customSubject
+    ? fillSubject(customSubject, { year, server: serverName, name })
+    : year === null
       ? t('Email.Rewind.subject', { server: serverName })
       : t('Email.Rewind.subjectYear', { server: serverName, year })
   const { html, text } = renderEmail({

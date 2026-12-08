@@ -293,6 +293,30 @@ export default function EmailSettingsForm({
             <span className='label-wrapper'>{t('language')}</span>
           </span>
         </label>
+        <label className='input-wrapper'>
+          <input
+            key={`rewind-subject-${emailSettings.rewindSubject}`}
+            type='text'
+            className='input'
+            name='rewindSubject'
+            maxLength={200}
+            placeholder={t('rewindSubjectPlaceholder', {
+              year: '{year}',
+              server: '{server}',
+            })}
+            defaultValue={emailSettings.rewindSubject}
+          />
+          <span className='label'>
+            <span className='label-wrapper'>{t('rewindSubject')}</span>
+            <small>
+              {t('rewindSubjectDescription', {
+                year: '{year}',
+                server: '{server}',
+                name: '{name}',
+              })}
+            </small>
+          </span>
+        </label>
       </section>
       <section className='group-settings group'>
         <h2 className='heading-settings'>{t('newsletter')}</h2>

@@ -206,6 +206,9 @@ export type EmailSettings = {
   // Where the links and images in the emails lead, as their readers can't
   // use the address the admin opened the settings from
   appUrl: string
+  // The Rewind invite's subject, with {year}, {server} and {name} filled in.
+  // Empty for the default.
+  rewindSubject?: string
   // The emails are written in one language, as users choose theirs in their
   // browser
   locale: string

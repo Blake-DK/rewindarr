@@ -84,6 +84,7 @@ export function readEmailForm(
   const data: Partial<EmailSettings> = {
     ...readMailServerForm(formData),
     appUrl: normalizeUrl(readText(formData, 'appUrl')),
+    rewindSubject: readText(formData, 'rewindSubject'),
     locale: readText(formData, 'locale'),
     isNewsletterActive,
     complete: true,
