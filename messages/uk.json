@@ -404,6 +404,9 @@
       "shareLinksResetDescription": "Усі попередні посилання перестануть працювати",
       "shareLinksResetDone": "Попередні посилання більше не працюють",
       "shareLinksResetError": "Не вдалося скинути посилання",
+      "shareLinksResetTitle": "Скинути всі посилання?",
+      "shareLinksResetConfirm": "Усі досі надіслані посилання на Rewind перестануть працювати, зокрема ті, що в листах-запрошеннях. Кожному користувачу знадобиться нове посилання.",
+      "shareLinksResetKeep": "Залишити посилання",
       "shareLinksUsers": "Користувачі",
       "linkOpened": "Відкрито {date}, {count, plural, one {# раз} few {# рази} many {# разів} other {# разу}}{isFinished, select, true {, переглянуто до кінця} other {}}",
       "linkNotOpened": "Ще не відкрито"

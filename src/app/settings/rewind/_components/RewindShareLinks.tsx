@@ -18,6 +18,14 @@ import {
   useSyncExternalStore,
   useTransition,
 } from 'react'
+import {
+  Button,
+  Dialog,
+  Heading,
+  Modal,
+  ModalOverlay,
+  Text,
+} from 'react-aria-components'
 import UserSearchList from '../../_components/UserSearchList'
 import resetShareLinks from '../_actions/resetShareLinks'
 
@@ -237,8 +245,11 @@ export default function RewindShareLinks({ users }: Props) {
   const t = useTranslations('Settings.Rewind')
   const router = useRouter()
   const [isPending, startTransition] = useTransition()
+  // Asked first, as it breaks every link already sent
+  const [isConfirming, setIsConfirming] = useState(false)
 
   function reset() {
+    setIsConfirming(false)
     startTransition(async () => {
       const isReset = await resetShareLinks()
 
@@ -268,11 +279,51 @@ export default function RewindShareLinks({ users }: Props) {
           <button
             type='button'
             className='button button-sm button--glass'
-            onClick={reset}
+            onClick={() => setIsConfirming(true)}
             disabled={isPending}
           >
             {t('shareLinksReset')}
           </button>
+          <ModalOverlay
+            isOpen={isConfirming}
+            onOpenChange={setIsConfirming}
+            isDismissable
+            className='sheet-overlay sm:items-center sm:justify-center sm:p-4'
+          >
+            <Modal className='glass-sheet sheet sheet--dialog'>
+              <Dialog
+                role='alertdialog'
+                className='flex flex-col gap-6 outline-none'
+              >
+                <div className='grid gap-2'>
+                  <Heading slot='title' className='text-lg font-semibold'>
+                    {t('shareLinksResetTitle')}
+                  </Heading>
+                  <Text
+                    slot='description'
+                    elementType='p'
+                    className='text-sm text-neutral-300'
+                  >
+                    {t('shareLinksResetConfirm')}
+                  </Text>
+                </div>
+                <div className='flex gap-3'>
+                  <Button
+                    className='data-focus-visible:focus-ring flex-1 rounded-full px-6 py-2.5 font-semibold ring-1 ring-white/20 transition-colors ring-inset hover:bg-white/10'
+                    onPress={() => setIsConfirming(false)}
+                    // Keeping the links is the safe answer, so Enter gives it
+                    // oxlint-disable-next-line jsx-a11y/no-autofocus
+                    autoFocus
+                  >
+                    {t('shareLinksResetKeep')}
+                  </Button>
+                  <Button className='button flex-1' onPress={reset}>
+                    {t('shareLinksReset')}
+                  </Button>
+                </div>
+              </Dialog>
+            </Modal>
+          </ModalOverlay>
           <p className='text-xs text-neutral-400'>
             {t('shareLinksResetDescription')}
           </p>

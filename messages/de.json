@@ -404,6 +404,9 @@
       "shareLinksResetDescription": "Alle bisher geteilten Links funktionieren dann nicht mehr",
       "shareLinksResetDone": "Zuvor geteilte Links funktionieren nicht mehr",
       "shareLinksResetError": "Links konnten nicht zurückgesetzt werden",
+      "shareLinksResetTitle": "Alle Links zurücksetzen?",
+      "shareLinksResetConfirm": "Jeder bisher geteilte Rewind-Link funktioniert nicht mehr, auch die in den Einladungs-E-Mails. Jeder Nutzer braucht dann einen neuen Link.",
+      "shareLinksResetKeep": "Links behalten",
       "shareLinksUsers": "Benutzer",
       "linkOpened": "Geöffnet am {date}, {count, plural, one {einmal} other {# Mal}}{isFinished, select, true {, bis zum Ende angesehen} other {}}",
       "linkNotOpened": "Noch nicht geöffnet"

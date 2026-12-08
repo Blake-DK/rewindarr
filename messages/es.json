@@ -404,6 +404,9 @@
       "shareLinksResetDescription": "Todos los enlaces compartidos hasta ahora dejan de funcionar",
       "shareLinksResetDone": "Los enlaces compartidos antes ya no funcionan",
       "shareLinksResetError": "No se pudieron restablecer los enlaces",
+      "shareLinksResetTitle": "¿Restablecer todos los enlaces?",
+      "shareLinksResetConfirm": "Todos los enlaces de Rewind compartidos hasta ahora dejarán de funcionar, incluidos los de los correos de invitación. Cada usuario necesitará un enlace nuevo.",
+      "shareLinksResetKeep": "Mantener enlaces",
       "shareLinksUsers": "Usuarios",
       "linkOpened": "Abierto el {date}, {count, plural, one {una vez} other {# veces}}{isFinished, select, true {, visto hasta el final} other {}}",
       "linkNotOpened": "Aún no abierto"

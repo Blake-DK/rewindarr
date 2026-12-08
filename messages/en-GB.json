@@ -404,6 +404,9 @@
       "shareLinksResetDescription": "Stops every link shared so far from working",
       "shareLinksResetDone": "Links shared before no longer work",
       "shareLinksResetError": "Couldn't reset the links",
+      "shareLinksResetTitle": "Reset every link?",
+      "shareLinksResetConfirm": "Every Rewind link shared so far stops working, including the ones in the invite emails. Each user will need a new link.",
+      "shareLinksResetKeep": "Keep links",
       "shareLinksUsers": "Users",
       "linkOpened": "Opened {date}, {count, plural, one {once} other {# times}}{isFinished, select, true {, watched to the end} other {}}",
       "linkNotOpened": "Not opened yet"
