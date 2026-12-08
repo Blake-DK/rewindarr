@@ -67,6 +67,9 @@ import {
 } from './storyMusic'
 import { joinStorySections, removeHiddenStories } from './storySections'
 
+// The soundtracks a story tries in turn
+const STORY_SOUNDTRACKS = 4
+
 type StoryComponent = {
   userRewind: UserRewind
   settings: PublicSettings
@@ -200,8 +203,12 @@ function getStories(
     id: RewindStoryId | 'goodbye',
     Component: FC<StoryComponent>,
   ): Story {
-    // Each story starts on another of the soundtracks
-    soundtracks = rotate(music.soundtracks, storyCount++)
+    // Each story starts on another of the soundtracks, with a few after it
+    // in case that one has no preview
+    soundtracks = rotate(music.soundtracks, storyCount++).slice(
+      0,
+      STORY_SOUNDTRACKS,
+    )
 
     return {
       id,
