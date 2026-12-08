@@ -583,6 +583,7 @@
     "pageTitle": "Rewind: {name}",
     "pageTitleEdition": "Rewind {year}: {name}",
     "Stories": {
+      "watchedOn": "Vaadatud {date}",
       "goToStory": "Mine loole {index}",
       "previous": "Eelmine",
       "next": "Järgmine",
@@ -949,6 +950,8 @@
       "weWillBeHere": "Igal juhul oleme olemas ka järgmine kord",
       "insightsAndStats": "veelgi huvitavama <insightsAndStats>statistikaga.</insightsAndStats>",
       "untilThen": "Seniks, naudi kogu sisu, mis {serverName}'il on pakkuda.",
+      "signIn": "Logi sisse",
+      "signInForMore": "Logi sisse, et näha kogu oma statistikat, ajalugu ja seda, mida teised vaatavad.",
       "watchAgain": "Vaata uuesti",
       "backToHome": "Tagasi avalehele",
       "seePage": "Vaata kõike ühel lehel",

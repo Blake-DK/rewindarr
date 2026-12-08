@@ -36,6 +36,17 @@ describe('showAppInNowPlaying', () => {
     })
   })
 
+  it('names the film a soundtrack is from when it is known', () => {
+    const mediaSession = stubMediaSession()
+
+    showAppInNowPlaying({ title: 'Dune', artist: 'Watched 3 March 2026' })
+
+    expect(mediaSession.metadata).toMatchObject({
+      title: 'Dune',
+      artist: 'Watched 3 March 2026',
+    })
+  })
+
   it('reuses the same MediaMetadata when the page title has not changed', () => {
     const mediaSession = stubMediaSession()
 

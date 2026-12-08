@@ -20,23 +20,31 @@ function getMediaSession(): MediaSession | null {
   return navigator.mediaSession ?? null
 }
 
-export function showAppInNowPlaying() {
+export type NowPlaying = { title: string; artist: string }
+
+// The film a soundtrack is from when it's known, else the page's title
+export function showAppInNowPlaying(label?: NowPlaying | null) {
   const mediaSession = getMediaSession()
 
   if (!mediaSession) {
     return
   }
 
+  const title = label?.title ?? document.title
+  const artist = label?.artist ?? ''
+
   if (
     shownMetadata &&
     mediaSession.metadata === shownMetadata &&
-    shownMetadata.title === document.title
+    shownMetadata.title === title &&
+    shownMetadata.artist === artist
   ) {
     return
   }
 
   shownMetadata = new MediaMetadata({
-    title: document.title,
+    title,
+    artist,
     artwork: ARTWORK,
   })
   mediaSession.metadata = shownMetadata

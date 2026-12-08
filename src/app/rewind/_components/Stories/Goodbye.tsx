@@ -3,6 +3,7 @@ import { getViewer, hasRewindPlays, startsOnRewind } from '@/utils/helpers'
 import { getServerName } from '@/utils/mediaServerName'
 import {
   ArrowPathIcon,
+  ArrowRightEndOnRectangleIcon,
   FilmIcon,
   HomeIcon,
   MusicalNoteIcon,
@@ -58,7 +59,9 @@ export default function StoryGoodbye({ userRewind, settings }: RewindStory) {
   const restart = useContext(StoryRestartContext)
   const pageHref = useContext(RewindPageContext)
   const hasPlays = hasRewindPlays(userRewind)
-  const { data: session } = useSession()
+  const { data: session, status } = useSession()
+  // Opened from a shared link without signing in
+  const isSignedOut = status === 'unauthenticated'
   // Home would only lead back here
   const isHome = startsOnRewind(settings, getViewer(session ?? null))
 
@@ -114,6 +117,11 @@ export default function StoryGoodbye({ userRewind, settings }: RewindStory) {
       </RewindStat>
       <RewindStat step={3} noScale>
         <p>{t('untilThen', { serverName: getServerName(settings) })}</p>
+        {isSignedOut && (
+          <p className='mt-4 text-base leading-normal font-normal tracking-normal text-neutral-300'>
+            {t('signInForMore')}
+          </p>
+        )}
         {/* Next is disabled on the last story, so these lead on from it */}
         <div className='mt-8 flex flex-wrap gap-3 text-base leading-normal font-normal tracking-normal'>
           <button type='button' className='button' onClick={restart}>
@@ -121,7 +129,12 @@ export default function StoryGoodbye({ userRewind, settings }: RewindStory) {
             {t('watchAgain')}
           </button>
           {/* The viewer's own Rewind goes on to it as one page */}
-          {pageHref ? (
+          {isSignedOut ? (
+            <Link href='/' className='button button--glass'>
+              <ArrowRightEndOnRectangleIcon className='size-5' />
+              {t('signIn')}
+            </Link>
+          ) : pageHref ? (
             <Link href={pageHref} className='button button--glass'>
               <NewspaperIcon className='size-5' />
               {t('seePage')}
