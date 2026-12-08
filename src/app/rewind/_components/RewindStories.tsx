@@ -11,6 +11,7 @@ import { PublicSettings } from '@/types/settings'
 import { RewindStoryId } from '@/utils/constants'
 import { hasRewindPlays } from '@/utils/helpers'
 import { FC } from 'react'
+import { isTopLeftForCountdown } from './countdown'
 import Snow from './Snow'
 import Stories, { Story } from './Stories'
 import StoryAudio from './Stories/Audio'
@@ -180,11 +181,13 @@ function getStories(
   function getTitleMusic(id: RewindStoryId | 'goodbye'): StepMusic[] {
     switch (id) {
       case 'shows':
-        return [{ step: TOP_TITLE_STEP, music: withTrack(music.showThemes[0]) }]
+        return isTopLeft(userRewind.shows.top.length, 'shows_top')
+          ? []
+          : [{ step: TOP_TITLE_STEP, music: withTrack(music.showThemes[0]) }]
       case 'movies':
-        return [
-          { step: TOP_TITLE_STEP, music: withTrack(music.movieThemes[0]) },
-        ]
+        return isTopLeft(userRewind.movies.top.length, 'movies_top')
+          ? []
+          : [{ step: TOP_TITLE_STEP, music: withTrack(music.movieThemes[0]) }]
       case 'shows_top':
         return getCountdownMusic(
           userRewind.shows.top.map((_, i) => withTrack(music.showThemes[i])),
@@ -208,6 +211,14 @@ function getStories(
       case 'binge':
         return [{ step: BINGE_SHOW_STEP, music: withTrack(music.bingeThemes) }]
       case 'audio':
+        // The top artists' countdown plays the top artist's track instead
+        if (
+          !userRewind.audio.topTrack &&
+          isTopLeft(userRewind.audio.top.length, 'audio_top')
+        ) {
+          return []
+        }
+
         return [
           {
             step: TOP_TITLE_STEP,
@@ -229,6 +240,16 @@ function getStories(
           music: withTrack(music.titleThemes[slot]),
         }))
     }
+  }
+
+  // The shows, movies and music stories leave their top title to the top
+  // list's countdown, when it plays
+  function isTopLeft(count: number, topListStory: RewindStoryId): boolean {
+    return isTopLeftForCountdown(
+      count,
+      settings.rewind.hiddenStories,
+      topListStory,
+    )
   }
 
   // Each person plays their most watched title's theme song as they show

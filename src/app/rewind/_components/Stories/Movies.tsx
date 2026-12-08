@@ -3,6 +3,7 @@ import { RewindStory } from '@/types/rewind'
 import { getServerName } from '@/utils/mediaServerName'
 import { FilmIcon } from '@heroicons/react/24/outline'
 import { useTranslations } from 'next-intl'
+import { isTopLeftForCountdown } from '../countdown'
 import CountUp from '../CountUp'
 import { isFavorite } from '../favorite'
 import PlaytimeShare from '../PlaytimeShare'
@@ -17,6 +18,12 @@ export default function StoryMovies({ userRewind, settings }: RewindStory) {
   const isOnly = userRewind.movies.top.length === 1
   // Without a rewatch, it's only the one with the most watch time
   const isTopFavorite = isFavorite(top)
+  // The top list's countdown names it last instead
+  const isTopLeft = isTopLeftForCountdown(
+    userRewind.movies.top.length,
+    settings.rewind.hiddenStories,
+    'movies_top',
+  )
 
   return (
     <>
@@ -59,30 +66,34 @@ export default function StoryMovies({ userRewind, settings }: RewindStory) {
             </RewindStat>
           )}
 
-          <RewindStat step={TOP_TITLE_STEP} noScale>
-            <p className='mb-2'>
-              {t(isOnly ? 'only' : isTopFavorite ? 'favorite' : 'mostTime')}{' '}
-              <span className='rewind-cat'>{top.title}</span>
-            </p>
+          {!isTopLeft && (
+            <>
+              <RewindStat step={TOP_TITLE_STEP} noScale>
+                <p className='mb-2'>
+                  {t(isOnly ? 'only' : isTopFavorite ? 'favorite' : 'mostTime')}{' '}
+                  <span className='rewind-cat'>{top.title}</span>
+                </p>
 
-            <div className='text-base leading-normal font-normal tracking-normal'>
-              <MediaItems
-                type='movie'
-                items={[top]}
-                mediaServer={userRewind.media_server}
-                rows
-                settings={settings}
-              />
-            </div>
-          </RewindStat>
+                <div className='text-base leading-normal font-normal tracking-normal'>
+                  <MediaItems
+                    type='movie'
+                    items={[top]}
+                    mediaServer={userRewind.media_server}
+                    rows
+                    settings={settings}
+                  />
+                </div>
+              </RewindStat>
 
-          {/* Last time's favourite would follow on from this one */}
-          {isTopFavorite && (
-            <PreviousFavorite
-              yearOverYear={userRewind.yearOverYear}
-              type='movies'
-              step={TOP_TITLE_STEP + 1}
-            />
+              {/* Last time's favourite would follow on from this one */}
+              {isTopFavorite && (
+                <PreviousFavorite
+                  yearOverYear={userRewind.yearOverYear}
+                  type='movies'
+                  step={TOP_TITLE_STEP + 1}
+                />
+              )}
+            </>
           )}
         </>
       ) : (

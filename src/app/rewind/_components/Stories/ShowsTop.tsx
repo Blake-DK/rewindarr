@@ -2,13 +2,16 @@ import { MEDIA_ICONS } from '@/components/icons'
 import MediaItems from '@/components/MediaItem/MediaItems'
 import { RewindStory } from '@/types/rewind'
 import { useTranslations } from 'next-intl'
+import { isFavorite } from '../favorite'
+import PreviousFavorite from '../PreviousFavorite'
 import RewindCat from '../RewindCat'
 import RewindStat from '../RewindStat'
 import useCountdown from '../useCountdown'
 
 export default function StoryShowsTop({ userRewind, settings }: RewindStory) {
   const t = useTranslations('Rewind.Common')
-  const shownFrom = useCountdown(userRewind.shows.top.length)
+  const { top } = userRewind.shows
+  const shownFrom = useCountdown(top.length)
 
   return (
     <>
@@ -18,14 +21,14 @@ export default function StoryShowsTop({ userRewind, settings }: RewindStory) {
             top: (chunks) => (
               <RewindCat icon={<MEDIA_ICONS.show />}>{chunks}</RewindCat>
             ),
-            count: userRewind.shows.top.length,
+            count: top.length,
           })}
         </p>
 
         <div className='text-base leading-normal font-normal tracking-normal'>
           <MediaItems
             type='show'
-            items={userRewind.shows.top}
+            items={top}
             mediaServer={userRewind.media_server}
             rows
             settings={settings}
@@ -33,6 +36,14 @@ export default function StoryShowsTop({ userRewind, settings }: RewindStory) {
           />
         </div>
       </RewindStat>
+      {/* After the first place, as the show story leaves it to this one */}
+      {isFavorite(top[0]) && (
+        <PreviousFavorite
+          yearOverYear={userRewind.yearOverYear}
+          type='shows'
+          step={top.length}
+        />
+      )}
     </>
   )
 }
