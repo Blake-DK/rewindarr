@@ -56,6 +56,7 @@ import { getStoryArt } from './storyArt'
 import {
   BINGE_SHOW_STEP,
   getCountdownMusic,
+  rotate,
   StepMusic,
   STORY_TITLES,
   TITLE_STEPS,
@@ -80,6 +81,8 @@ export type RewindThemes = {
   directorThemes: string[][]
   // The binged show's theme songs, best first
   bingeThemes: string[]
+  // Soundtracks from the viewer's top titles, for stories without their own
+  soundtracks: string[]
   // The theme songs of the titles the other stories name, or an artist's
   // most played track
   titleThemes: Record<TitleSlot, string[]>
@@ -180,10 +183,15 @@ function getStories(
   settings: PublicSettings,
   track: string | null,
 ): Story[] {
+  let storyCount = 0
+
   function createStory(
     id: RewindStoryId | 'goodbye',
     Component: FC<StoryComponent>,
   ): Story {
+    // Each story starts on another of the soundtracks
+    soundtracks = rotate(music.soundtracks, storyCount++)
+
     return {
       id,
       type: 'component',
@@ -196,9 +204,12 @@ function getStories(
     }
   }
 
-  // The track also stands in for a title without a theme song
+  let soundtracks: string[] = []
+
+  // The viewer's soundtracks, then the track, stand in for a title without a
+  // theme song
   function withTrack(themes: string[] = []): string[] {
-    return track ? [...themes, track] : themes
+    return [...themes, ...soundtracks, ...(track ? [track] : [])]
   }
 
   // A title's theme song, or an artist's track, only plays once the story

@@ -626,6 +626,20 @@ async function getRewind(
     showThemes: topMediaItems.shows.map((show) => getShowThemes(show)),
     bingeThemes: getShowThemes(userRewind.moments.binge?.item),
     movieThemes: topMediaItems.movies.map(getMovieThemes),
+    // The viewer's own films' scores play where a story has no music of its
+    // own, their shows' when they watched no films
+    soundtracks: isThemeMusicActive
+      ? (topMediaItems.movies.length
+          ? topMediaItems.movies.map((movie) =>
+              toSoundtrackItem('movie', movie.tmdb_id),
+            )
+          : topMediaItems.shows.map((show) =>
+              toSoundtrackItem('show', show.tmdb_id),
+            )
+        )
+          .map(getPreview)
+          .filter((url) => url !== null)
+      : [],
     showActorThemes: getPersonThemes(people.showActors, getShowThemes),
     movieActorThemes: getPersonThemes(people.movieActors, getMovieThemes),
     directorThemes: getPersonThemes(people.directors, getMovieThemes),
