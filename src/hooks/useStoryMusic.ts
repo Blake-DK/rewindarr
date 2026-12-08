@@ -42,8 +42,10 @@ export type StoryMusicController = {
 }
 
 const VOLUME = 0.7
+
 // Short, so a countdown's songs change with each press
 export const FADE_DURATION = 400
+
 // Timers keep running in a hidden tab, where animation frames would stop
 // before the music fades out
 const FADE_STEP = 50
