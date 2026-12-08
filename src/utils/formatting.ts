@@ -58,7 +58,8 @@ export function bytesToSize(
 ): string | undefined {
   if (!Number.isFinite(bytes) || bytes <= 0) return
 
-  const k = 1024
+  // Decimal units, as disk and data sizes are sold and the comparisons count
+  const k = 1000
   const dm = decimals < 0 ? 0 : decimals
   const sizes = ['Bytes', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB']
 
