@@ -176,10 +176,7 @@ export function ViewAsBanner({ name, image }: BannerProps) {
 
   return (
     <div className='view-as-banner pointer-events-none fixed inset-x-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-45 flex justify-center'>
-      <div
-        role='status'
-        className='glass-pill pointer-events-auto flex max-w-full min-w-0 items-center gap-2 p-1 pl-1.5 text-sm'
-      >
+      <div className='glass-pill pointer-events-auto flex max-w-full min-w-0 items-center gap-2 p-1 pl-1.5 text-sm'>
         <span className='relative size-7 shrink-0 overflow-hidden rounded-full'>
           <Avatar src={image} name={name} sizes='1.75rem' />
         </span>
