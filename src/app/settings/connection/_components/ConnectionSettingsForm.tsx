@@ -295,6 +295,20 @@ export default function ConnectionSettingsForm({
             {isTracearr && <small>{t('Connection.plexUrlHelp')}</small>}
           </span>
         </label>
+        <label className={clsx('input-wrapper', { hidden: isJellyfin })}>
+          <input
+            key={`plex-public-url-${connectionSettings.plexPublicUrl ?? ''}`}
+            type='url'
+            className='input'
+            placeholder='https://plex.example.com'
+            name='plexPublicUrl'
+            defaultValue={connectionSettings.plexPublicUrl ?? ''}
+          />
+          <span className='label'>
+            <span className='label-wrapper'>{t('Connection.publicUrl')}</span>
+            <small>{t('Connection.plexPublicUrlHelp')}</small>
+          </span>
+        </label>
         {/* Only one of these shows, for the server in use */}
         <ConnectionTest
           service='mediaServer'
@@ -316,6 +330,22 @@ export default function ConnectionSettingsForm({
               {/* oxlint-disable-next-line react/jsx-no-literals */}
               <span className='label-wrapper'>URL</span>
               <small>{t('Connection.jellyfinUrlHelp')}</small>
+            </span>
+          </label>
+          <label className={clsx('input-wrapper', { hidden: !isJellyfin })}>
+            <input
+              key={`jellyfin-public-url-${connectionSettings.jellyfinPublicUrl ?? ''}`}
+              type='url'
+              className='input'
+              placeholder='https://watch.example.com'
+              name='jellyfinPublicUrl'
+              defaultValue={connectionSettings.jellyfinPublicUrl ?? ''}
+            />
+            <span className='label'>
+              <span className='label-wrapper'>{t('Connection.publicUrl')}</span>
+              <small>
+                {t('Connection.publicUrlHelp', { service: 'Jellyfin' })}
+              </small>
             </span>
           </label>
           <label className={clsx('input-wrapper', { hidden: isJellyfin })}>
@@ -363,6 +393,20 @@ export default function ConnectionSettingsForm({
           <span className='label'>
             {/* oxlint-disable-next-line react/jsx-no-literals */}
             <span className='label-wrapper'>URL</span>
+          </span>
+        </label>
+        <label className='input-wrapper'>
+          <input
+            key={`seerr-public-url-${connectionSettings.seerrPublicUrl ?? ''}`}
+            type='url'
+            className='input'
+            placeholder='https://requests.example.com'
+            name='seerrPublicUrl'
+            defaultValue={connectionSettings.seerrPublicUrl ?? ''}
+          />
+          <span className='label'>
+            <span className='label-wrapper'>{t('Connection.publicUrl')}</span>
+            <small>{t('Connection.publicUrlHelp', { service: 'Seerr' })}</small>
           </span>
         </label>
         <ConnectionTest
