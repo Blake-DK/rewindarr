@@ -584,6 +584,7 @@
     "pageTitleEdition": "Rewind {year}: {name}",
     "Stories": {
       "watchedOn": "Vaadatud {date}",
+      "nowPlayingFilm": "{title} · vaadatud {date}",
       "goToStory": "Mine loole {index}",
       "previous": "Eelmine",
       "next": "Järgmine",

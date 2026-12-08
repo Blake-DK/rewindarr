@@ -584,6 +584,7 @@
     "pageTitleEdition": "{name}'s {year} Rewind",
     "Stories": {
       "watchedOn": "Watched {date}",
+      "nowPlayingFilm": "{title} · watched {date}",
       "goToStory": "Go to story {index}",
       "previous": "Previous",
       "next": "Next",

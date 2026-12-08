@@ -21,6 +21,8 @@ export default function Loading() {
       <div className='mt-4 flex'>
         <div className='skeleton h-10 w-[108px]' />
       </div>
+      {/* The line naming the film a soundtrack is from */}
+      <div className='mt-2 h-4' />
     </div>
   )
 }
