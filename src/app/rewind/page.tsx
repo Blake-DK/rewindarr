@@ -76,6 +76,7 @@ import {
   getRewindViewHref,
   RewindView,
 } from '@/utils/rewindView'
+import { getTopMovieTmdbIds } from '@/utils/soundtrackPool'
 import {
   getActiveUsers,
   getHistoryProgress,
@@ -591,6 +592,7 @@ async function getRewind(
       getPlexTrackUrl(settings, track?.ratingKey),
       getPreview(toSongItem(track)),
     ].filter((url) => url !== null)
+  const movieTmdbIds = getTopMovieTmdbIds(plays)
   const artistTracks = isThemeMusicActive
     ? getArtistTopTracks(
         plays,
@@ -627,13 +629,11 @@ async function getRewind(
     showThemes: topMediaItems.shows.map((show) => getShowThemes(show)),
     bingeThemes: getShowThemes(userRewind.moments.binge?.item),
     movieThemes: topMediaItems.movies.map(getMovieThemes),
-    // The viewer's own films' scores play where a story has no music of its
-    // own, their shows' when they watched no films
+    // The scores of the viewer's top 50 films play where a story has no music
+    // of its own, their top shows' when they watched no films
     soundtracks: isThemeMusicActive
-      ? (topMediaItems.movies.length
-          ? topMediaItems.movies.map((movie) =>
-              toSoundtrackItem('movie', movie.tmdb_id),
-            )
+      ? (movieTmdbIds.length
+          ? movieTmdbIds.map((tmdbId) => toSoundtrackItem('movie', tmdbId))
           : topMediaItems.shows.map((show) =>
               toSoundtrackItem('show', show.tmdb_id),
             )
