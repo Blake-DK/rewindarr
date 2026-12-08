@@ -25,11 +25,15 @@ export default function RewindStat({
   noScale = false,
   isAnimated = true,
 }: Props) {
-  const { step: storyStep, registerStep } = useContext(StoryStepContext)
+  const {
+    step: storyStep,
+    registerStep,
+    isPageView,
+  } = useContext(StoryStepContext)
   const shouldReduceMotion = usePrefersReducedMotion()
   const isShown = storyStep >= step
-  // Makes room for the statements after it
-  const isScaledDown = !noScale && storyStep > step
+  // Makes room for the statements after it, which the page has
+  const isScaledDown = !noScale && !isPageView && storyStep > step
 
   // So the story controls can step to this statement
   useEffect(() => registerStep(step), [registerStep, step])
@@ -46,7 +50,7 @@ export default function RewindStat({
       // So autoplay can measure what the step shows
       data-story-step={step}
       variants={isAnimated ? animateRewindStat : undefined}
-      initial={shouldReduceMotion ? false : 'hidden'}
+      initial={shouldReduceMotion || isPageView ? false : 'hidden'}
       animate={isScaledDown ? ['show', 'scaleDown'] : ['show']}
       transition={shouldReduceMotion ? instantTransition : undefined}
       style={{ originX: 0, originY: '100%' }}

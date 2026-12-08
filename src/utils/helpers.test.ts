@@ -28,6 +28,7 @@ import {
   isSettingsPageLocked,
   isSettingsPath,
   isUsersPageVisible,
+  startsOnRewind,
   Viewer,
 } from './helpers'
 
@@ -571,6 +572,47 @@ describe('getHomeTiles', () => {
 
     expect(getHomeTiles(settings, user, 2).rewind).toBe(false)
     expect(getHomeTiles(settings, admin, 2).rewind).toBe(true)
+  })
+})
+
+describe('startsOnRewind', () => {
+  it('leaves users on the home page by default', () => {
+    expect(startsOnRewind(DEFAULT_SETTINGS, user)).toBe(false)
+  })
+
+  it('sends users who are not admins to Rewind when the admin asks', () => {
+    const settings = cloneDeep(DEFAULT_SETTINGS)
+
+    settings.rewind.isRewindHome = true
+
+    expect(startsOnRewind(settings, user)).toBe(true)
+    expect(startsOnRewind(settings, admin)).toBe(false)
+    expect(startsOnRewind(settings, visitor)).toBe(false)
+  })
+
+  it("doesn't send users to a Rewind they can't open", () => {
+    const settings = cloneDeep(DEFAULT_SETTINGS)
+
+    settings.rewind.isRewindHome = true
+    settings.rewind.isAdminOnly = true
+
+    expect(startsOnRewind(settings, user)).toBe(false)
+
+    settings.rewind.isAdminOnly = false
+    settings.rewind.isActive = false
+
+    expect(startsOnRewind(settings, user)).toBe(false)
+  })
+
+  it('sends everyone to Rewind when it is all they can open', () => {
+    const settings = cloneDeep(DEFAULT_SETTINGS)
+
+    settings.activity.isActive = false
+    settings.dashboard.isActive = false
+    settings.history.isActive = false
+
+    expect(startsOnRewind(settings, user)).toBe(true)
+    expect(startsOnRewind(settings, admin)).toBe(true)
   })
 })
 

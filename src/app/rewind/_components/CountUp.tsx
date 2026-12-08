@@ -3,7 +3,8 @@
 import usePrefersReducedMotion from '@/hooks/usePrefersReducedMotion'
 import { animate, motion, useMotionValue, useTransform } from 'motion/react'
 import { useFormatter } from 'next-intl'
-import { ReactNode, useEffect, useState } from 'react'
+import { ReactNode, useContext, useEffect, useState } from 'react'
+import { StoryStepContext } from './Stories'
 
 type Props = {
   value: number
@@ -19,7 +20,9 @@ const MIN_VALUE = 10
 export default function CountUp({ value, children }: Props) {
   const format = useFormatter()
   const shouldReduceMotion = usePrefersReducedMotion()
-  const isAnimated = !shouldReduceMotion && value >= MIN_VALUE
+  // The page shows every number at once, mostly out of sight
+  const { isPageView } = useContext(StoryStepContext)
+  const isAnimated = !shouldReduceMotion && !isPageView && value >= MIN_VALUE
   const [isCounting, setIsCounting] = useState(isAnimated)
   const count = useMotionValue(0)
   const text = useTransform(count, (latest) =>

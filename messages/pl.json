@@ -301,6 +301,8 @@
       "title": "Ustawienia Rewind",
       "startsOnRewind": "Użytkownicy trafiają od razu do Rewind, bo to jedyna dostępna dla nich strona.",
       "startsOnHome": "Użytkownicy zaczynają od strony głównej. Aby od razu trafiali do Rewind, wyłącz następujące strony lub udostępnij je tylko administratorom: <pages></pages>.",
+      "rewindHome": "Najpierw otwieraj Rewind",
+      "rewindHomeDescription": "Zalogowani użytkownicy, którzy nie są administratorami, trafiają ze strony głównej od razu do swojego Rewind",
       "cards": "Relacje",
       "hiddenStories": "Ukryte relacje",
       "stories": {
@@ -557,6 +559,7 @@
   "Rewind": {
     "title": "Rewind",
     "close": "Zamknij Rewind",
+    "replay": "Odtwórz Rewind ponownie",
     "Stories": {
       "goToStory": "Przejdź do relacji nr {index}",
       "previous": "Poprzednia",
@@ -900,6 +903,7 @@
       "untilThen": "A do tego czasu odkrywaj i ciesz się tym, co oferuje serwer {serverName}.",
       "watchAgain": "Obejrzyj ponownie",
       "backToHome": "Wróć na stronę główną",
+      "seePage": "Zobacz wszystko na jednej stronie",
       "journey": {
         "movies": "Te <movies>filmy</movies> na długo zostaną w pamięci.",
         "shows": "Te <shows>seriale</shows> na długo zostaną w pamięci.",

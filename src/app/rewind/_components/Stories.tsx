@@ -41,10 +41,13 @@ import { getStepMusic, StepMusic } from './storyMusic'
 import useAutoplay from './useAutoplay'
 import useSlideFade from './useSlideFade'
 
-type StoryStep = {
+export type StoryStep = {
   // The latest statement shown, by its step in the story
   step: number
   registerStep: (step: number) => () => void
+  // On the page that shows every story at once, which nothing waits for and
+  // nothing shrinks on
+  isPageView?: boolean
 }
 
 // The story's current step, which each statement reads to know whether to
@@ -56,6 +59,10 @@ export const StoryStepContext = createContext<StoryStep>({
 
 // Lets the last story offer to start over
 export const StoryRestartContext = createContext<() => void>(() => {})
+
+// Where the last story leads the viewer of their own Rewind: to it as one
+// page
+export const RewindPageContext = createContext<string | null>(null)
 
 export type Story = {
   // Names the story in analytics

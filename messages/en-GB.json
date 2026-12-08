@@ -301,6 +301,8 @@
       "title": "Rewind settings",
       "startsOnRewind": "Users go straight to Rewind, as it's the only page open to them.",
       "startsOnHome": "Users start on the home page. To send them straight to Rewind, turn off or set to admins only: <pages></pages>.",
+      "rewindHome": "Open Rewind first",
+      "rewindHomeDescription": "Signed-in users who aren't admins go straight to their Rewind from the home page",
       "cards": "Stories",
       "hiddenStories": "Hidden stories",
       "stories": {
@@ -557,6 +559,7 @@
   "Rewind": {
     "title": "Rewind",
     "close": "Close Rewind",
+    "replay": "Replay Rewind",
     "Stories": {
       "goToStory": "Go to story {index}",
       "previous": "Previous",
@@ -900,6 +903,7 @@
       "untilThen": "Until then, keep exploring and enjoying all that {serverName} has to offer.",
       "watchAgain": "Watch again",
       "backToHome": "Back to home",
+      "seePage": "See it all on one page",
       "journey": {
         "movies": "From your favourite <movies>movies</movies>, it's been a journey to remember.",
         "shows": "From the most entertaining <shows>shows</shows>, it's been a journey to remember.",

@@ -119,6 +119,9 @@ export default function RewindSettingsForm({
   const [isAdminOnly, setIsAdminOnly] = useState<boolean>(
     settings.rewind.isAdminOnly,
   )
+  const [isRewindHome, setIsRewindHome] = useState<boolean>(
+    settings.rewind.isRewindHome,
+  )
   const t = useTranslations('Settings.Rewind')
   const tCommon = useTranslations('Common')
   const tNav = useTranslations('Settings.Nav')
@@ -184,9 +187,24 @@ export default function RewindSettingsForm({
             </span>
           </Switch>
         )}
-        {/* Where users start depends on the other pages too, so it's spelled
-            out here */}
         {isActive && !isAdminOnly && (
+          <Switch
+            key={`rewind-home-${rewindSettings.isRewindHome}`}
+            className='switch items-start'
+            name='isRewindHome'
+            isSelected={isRewindHome}
+            onChange={setIsRewindHome}
+          >
+            <div className='indicator' />
+            <span className='label'>
+              <span className='label-wrapper'>{t('rewindHome')}</span>
+              <small>{t('rewindHomeDescription')}</small>
+            </span>
+          </Switch>
+        )}
+        {/* Where users start depends on the other pages too, so it's spelled
+            out here, unless they're sent to Rewind anyway */}
+        {isActive && !isAdminOnly && !isRewindHome && (
           <p className='text-xs text-neutral-400 sm:pl-50'>
             {openPages.length
               ? t.rich('startsOnHome', {

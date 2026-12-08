@@ -301,6 +301,8 @@
       "title": "Rewind seaded",
       "startsOnRewind": "Kasutajad jõuavad otse Rewindi, sest see on ainus neile avatud leht.",
       "startsOnHome": "Kasutajad alustavad avalehelt. Et nad jõuaksid otse Rewindi, lülita välja või tee ainult administraatoritele: <pages></pages>.",
+      "rewindHome": "Ava kõigepealt Rewind",
+      "rewindHomeDescription": "Sisse logitud kasutajad, kes pole administraatorid, jõuavad avalehelt otse oma Rewindi",
       "cards": "Lood",
       "hiddenStories": "Peidetud lood",
       "stories": {
@@ -557,6 +559,7 @@
   "Rewind": {
     "title": "Rewind",
     "close": "Sulge Rewind",
+    "replay": "Esita Rewind uuesti",
     "Stories": {
       "goToStory": "Mine loole {index}",
       "previous": "Eelmine",
@@ -900,6 +903,7 @@
       "untilThen": "Seniks, naudi kogu sisu, mis {serverName}'il on pakkuda.",
       "watchAgain": "Vaata uuesti",
       "backToHome": "Tagasi avalehele",
+      "seePage": "Vaata kõike ühel lehel",
       "journey": {
         "movies": "Sinu lemmikutest <movies>filmidest</movies> alates on see olnud meeldejääv teekond.",
         "shows": "Kõige huvitavamatest <shows>seriaalidest</shows> alates on see olnud meeldejääv teekond.",

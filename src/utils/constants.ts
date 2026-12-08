@@ -108,6 +108,7 @@ export const DEFAULT_SETTINGS: Settings = {
   rewind: {
     isActive: true,
     isAdminOnly: false,
+    isRewindHome: false,
     hiddenStories: [],
     isThemeMusicActive: false,
     music: null,
