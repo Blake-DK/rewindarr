@@ -319,6 +319,7 @@
         "movies_actors": "Кіноактори",
         "movies_genres": "Жанри фільмів",
         "audio": "Музика",
+        "audio_discover": "Музика, яку варто відкрити",
         "audio_top": "Улюблені виконавці",
         "comfort_watch": "До чого ви поверталися",
         "time_travel": "Подорож у часі",
@@ -640,6 +641,13 @@
       "mostTimeTrackWithoutArtist": "Найдовше ви слухали <track>«{title}»</track>",
       "topTrackPlays": "Ви вмикали його <count>{countValue, plural, one {# раз} few {# рази} many {# разів} other {# разів}}</count>",
       "noData": "Ви не слухали <audio>музику</audio> на <from>{serverName}</from>"
+    },
+    "AudioDiscover": {
+      "noData": "Ви не слухали <audio>музику</audio> на {serverName}, а там на вас чекає чимало",
+      "counts": "Можна послухати: <stat>{artists, number}</stat> {artists, plural, one {виконавець} few {виконавці} many {виконавців} other {виконавця}}, <stat>{albums, number}</stat> {albums, plural, one {альбом} few {альбоми} many {альбомів} other {альбому}} і <stat>{tracks, number}</stat> {tracks, plural, one {трек} few {треки} many {треків} other {треку}}",
+      "tracks": "Можна послухати: <stat>{tracks, number}</stat> {tracks, plural, one {трек} few {треки} many {треків} other {треку}}",
+      "artists": "Почніть із того, що інші слухали найбільше:",
+      "artistsAllTime": "Почніть із того, що інші досі слухали найбільше:"
     },
     "ComfortWatch": {
       "movie": "Для <comfort>затишного перегляду</comfort> ви вибирали цей фільм <count>{countValue, plural, one {# раз} few {# рази} many {# разів} other {# разів}}</count>",

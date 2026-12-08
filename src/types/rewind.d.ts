@@ -1,4 +1,5 @@
 import { ItemRow, Library } from '@/types/statsSource'
+import { MusicDiscover } from '@/utils/musicDiscover'
 import { RewindMoments } from '@/utils/rewindMoments'
 import { RequestsWatched } from '@/utils/rewindSocial'
 import { RewindPersonality } from './rewindPersonality'
@@ -111,6 +112,9 @@ export type UserRewind = {
     // The user's most played track, null without any
     topTrack: TopTrack | null
   }
+  // What there is to listen to, for a viewer who played no music. Left out
+  // otherwise, without a music library or with the story hidden.
+  audioDiscover?: MusicDiscover | null
   titleMoments: TitleMoments
   // Null until the whole history has been read, or without enough plays before
   // the period to compare with

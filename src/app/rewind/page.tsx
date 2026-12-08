@@ -23,6 +23,7 @@ import {
 import {
   getArtistTopTracks,
   getGenres,
+  getMusicDiscover,
   getPlaybackHabits,
   getRequestsTotals,
   getTopMediaItems,
@@ -44,6 +45,7 @@ import {
   getOwnOnlyUserId,
   getViewer,
 } from '@/utils/helpers'
+import { isMusicDiscoverShown } from '@/utils/musicDiscover'
 import {
   PreviewItem,
   getPreviewUrl,
@@ -461,6 +463,12 @@ async function getRewind(
       plays,
       settings.general.minPlayPercent,
     ).slice(0, 3)
+  // Only read for a viewer who played no music, when its story shows
+  const musicDiscover =
+    isMusicDiscoverShown(libraries, topMediaItems.audio) &&
+    !settings.rewind.hiddenStories.includes('audio_discover')
+      ? await getMusicDiscover(libraries, period)
+      : null
   const t = await getTranslations()
   const userRewind: UserRewind = {
     duration: totals.duration,
@@ -470,6 +478,7 @@ async function getRewind(
     people,
     genres,
     audio: { top: topMediaItems.audio, ...totals.audio, topTrack },
+    audioDiscover: musicDiscover?.discover ?? null,
     titleMoments,
     yearOverYear,
     habits: habits,
@@ -646,6 +655,9 @@ async function getRewind(
     directorThemes: getPersonThemes(people.directors, getMovieThemes),
     topTrack: isThemeMusicActive ? getTrackMusic(topTrack) : [],
     artistTracks: artistTracks.map(getTrackMusic),
+    discoverTrack: isThemeMusicActive
+      ? getTrackMusic(musicDiscover?.topTrack)
+      : [],
     titleThemes: {
       comfortWatch: getCardMusic(titles.comfortWatch),
       timeTravel: getCardMusic(titles.timeTravel?.oldest),

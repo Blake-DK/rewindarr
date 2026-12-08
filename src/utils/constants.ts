@@ -274,6 +274,7 @@ export const REWIND_STORIES = [
   'movies_actors',
   'movies_genres',
   'audio',
+  'audio_discover',
   'audio_top',
   'comfort_watch',
   'time_travel',

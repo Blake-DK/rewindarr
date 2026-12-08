@@ -12,6 +12,8 @@ export type StepMusic = {
 export const TOP_TITLE_STEP = 3
 // The binge story's step that names the show
 export const BINGE_SHOW_STEP = 2
+// The music discovery story's step that names the artists to try
+export const DISCOVER_ARTISTS_STEP = 2
 
 // The steps of the stories about a single title that name it, so its theme
 // song waits for it

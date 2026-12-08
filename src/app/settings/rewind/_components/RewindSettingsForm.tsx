@@ -78,6 +78,7 @@ const STORY_ICONS: Record<
   movies_actors: UserIcon,
   movies_genres: TagIcon,
   audio: MEDIA_ICONS.artist,
+  audio_discover: MEDIA_ICONS.artist,
   audio_top: MEDIA_ICONS.artist,
   comfort_watch: HeartIcon,
   time_travel: ClockIcon,

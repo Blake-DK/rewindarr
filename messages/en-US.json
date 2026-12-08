@@ -319,6 +319,7 @@
         "movies_actors": "Movie actors",
         "movies_genres": "Movie genres",
         "audio": "Music",
+        "audio_discover": "Music to discover",
         "audio_top": "Top artists",
         "comfort_watch": "Comfort watch",
         "time_travel": "Time travel",
@@ -640,6 +641,13 @@
       "mostTimeTrackWithoutArtist": "The track you spent the most time listening to was <track>{title}</track>",
       "topTrackPlays": "You played it <count>{countValue, plural, one {once} other {# times}}</count>",
       "noData": "You didn't listen to any <audio>music</audio> on <from>{serverName}</from>"
+    },
+    "AudioDiscover": {
+      "noData": "You didn't listen to any <audio>music</audio> on {serverName}, but there's plenty waiting for you",
+      "counts": "You can listen to <stat>{artists, number}</stat> {artists, plural, one {artist} other {artists}}, <stat>{albums, number}</stat> {albums, plural, one {album} other {albums}} and <stat>{tracks, number}</stat> {tracks, plural, one {track} other {tracks}}",
+      "tracks": "You can listen to <stat>{tracks, number}</stat> {tracks, plural, one {track} other {tracks}}",
+      "artists": "Start with what everyone else listened to most:",
+      "artistsAllTime": "Start with what everyone else has listened to most:"
     },
     "ComfortWatch": {
       "movie": "Your <comfort>comfort watch</comfort> was a movie you watched <count>{countValue, plural, one {once} other {# times}}</count>",

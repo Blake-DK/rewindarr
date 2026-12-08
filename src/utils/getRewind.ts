@@ -19,6 +19,14 @@ import {
   isTracearrSource,
 } from './helpers'
 import { LibrariesSize } from './librariesSize'
+import {
+  DISCOVER_ARTIST_COUNT,
+  getMusicLibraries,
+  getMusicLibraryCounts,
+  mergeTopArtists,
+  MusicDiscover,
+  pickDiscoverArtists,
+} from './musicDiscover'
 import { isCountedPlay, isPlayOfItem } from './playStats'
 import { getRequestsWatched } from './rewindSocial'
 import { getStatsSource } from './statsSource'
@@ -406,5 +414,51 @@ export async function getRequestsTotals(
       // Tautulli's plays carry no TMDB ID
       isTracearrSource(settings),
     ),
+  }
+}
+
+// For a viewer who played no music: what the music libraries hold and the
+// server's most played artists, with the first one's most played track
+export async function getMusicDiscover(
+  libraries: Library[],
+  period: PlayPeriod,
+): Promise<{ discover: MusicDiscover; topTrack: TopTrack | null }> {
+  const source = getStatsSource()
+  const musicLibraries = getMusicLibraries(libraries)
+  const allTime = { since: new Date(0).toISOString(), until: period.until }
+  const rank = async ({ since, until }: PlayPeriod) => {
+    const tops = await Promise.all(
+      musicLibraries.map((library) =>
+        source.getTopItems(library, {
+          since,
+          until,
+          sortBy: 'plays',
+          count: DISCOVER_ARTIST_COUNT,
+        }),
+      ),
+    )
+
+    return mergeTopArtists(tops.map((top) => top.items))
+  }
+  const periodTop = await rank(period)
+  const { artists, isAllTime } = pickDiscoverArtists(
+    periodTop,
+    periodTop.length ? [] : await rank(allTime),
+  )
+  const plays = artists.length
+    ? await source.getHistoryPlays({
+        ...(isAllTime ? allTime : period),
+        libraries: musicLibraries,
+      })
+    : []
+  const [topTrack = null] = getArtistTopTracks(
+    plays,
+    artists.slice(0, 1),
+    getSettings().general.minPlayPercent,
+  )
+
+  return {
+    discover: { counts: getMusicLibraryCounts(libraries), artists, isAllTime },
+    topTrack,
   }
 }

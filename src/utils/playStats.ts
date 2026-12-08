@@ -455,11 +455,12 @@ export function createPlayStats(provider: PlaysProvider): PlayStats {
 
   async function getTopItems(
     library: Library,
-    { since, userId, sortBy, count }: TopItemsQuery,
+    { since, until, userId, sortBy, count }: TopItemsQuery,
   ): Promise<TopItems> {
     const mediaType = LIBRARY_PLAY_TYPES[library.section_type]
     const plays = await getPlays({
       since,
+      until,
       userId,
       libraries: [library],
     })

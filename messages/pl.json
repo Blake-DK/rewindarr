@@ -319,6 +319,7 @@
         "movies_actors": "Aktorzy filmowi",
         "movies_genres": "Gatunki filmów",
         "audio": "Muzyka",
+        "audio_discover": "Muzyka do odkrycia",
         "audio_top": "Najczęściej słuchani wykonawcy",
         "comfort_watch": "Tytuły, do których wracasz",
         "time_travel": "Podróż w czasie",
@@ -640,6 +641,13 @@
       "mostTimeTrackWithoutArtist": "Najdłużej grał u ciebie utwór <track>{title}</track>",
       "topTrackPlays": "Ten utwór zabrzmiał u ciebie <count>{countValue, plural, one {raz} other {# razy}}</count>",
       "noData": "Na serwerze <from>{serverName}</from> w twojej historii nie ma <audio>muzyki</audio>"
+    },
+    "AudioDiscover": {
+      "noData": "Na serwerze {serverName} nie ma w twojej historii <audio>muzyki</audio>, a czeka na ciebie mnóstwo",
+      "counts": "Do posłuchania: <stat>{artists, number}</stat> {artists, plural, one {wykonawca} few {wykonawców} many {wykonawców} other {wykonawcy}}, <stat>{albums, number}</stat> {albums, plural, one {album} few {albumy} many {albumów} other {albumu}} i <stat>{tracks, number}</stat> {tracks, plural, one {utwór} few {utwory} many {utworów} other {utworu}}",
+      "tracks": "Do posłuchania: <stat>{tracks, number}</stat> {tracks, plural, one {utwór} few {utwory} many {utworów} other {utworu}}",
+      "artists": "Zacznij od tego, czego inni słuchali najczęściej:",
+      "artistsAllTime": "Zacznij od tego, czego inni dotąd słuchali najczęściej:"
     },
     "ComfortWatch": {
       "movie": "<comfort>Film, do którego wracasz</comfort>, gościł na twoim ekranie <count>{countValue, plural, one {raz} other {# razy}}</count>",

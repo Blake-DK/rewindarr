@@ -248,6 +248,8 @@ export type TopItemsSort = 'duration' | 'plays' | 'users'
 export type TopItemsQuery = {
   // ISO 8601
   since: string
+  // Exclusive, to now when left out
+  until?: string
   userId?: string
   // Watch time when left out
   sortBy?: TopItemsSort

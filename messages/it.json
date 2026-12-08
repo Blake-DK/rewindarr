@@ -319,6 +319,7 @@
         "movies_actors": "Attori dei film",
         "movies_genres": "Generi dei film",
         "audio": "Musica",
+        "audio_discover": "Musica da scoprire",
         "audio_top": "Top degli artisti",
         "comfort_watch": "Titolo del cuore",
         "time_travel": "Viaggio nel tempo",
@@ -640,6 +641,13 @@
       "mostTimeTrackWithoutArtist": "Il brano che hai ascoltato più a lungo è stato <track>{title}</track>",
       "topTrackPlays": "L'hai ascoltato <count>{countValue, plural, one {una volta} other {# volte}}</count>",
       "noData": "Non hai ascoltato <audio>musica</audio> su <from>{serverName}</from>"
+    },
+    "AudioDiscover": {
+      "noData": "Non hai ascoltato <audio>musica</audio> su {serverName}, ma ce n'è tanta che ti aspetta",
+      "counts": "Puoi ascoltare <stat>{artists, number}</stat> {artists, plural, one {artista} other {artisti}}, <stat>{albums, number}</stat> {albums, plural, one {album} other {album}} e <stat>{tracks, number}</stat> {tracks, plural, one {brano} other {brani}}",
+      "tracks": "Puoi ascoltare <stat>{tracks, number}</stat> {tracks, plural, one {brano} other {brani}}",
+      "artists": "Inizia da ciò che gli altri hanno ascoltato di più:",
+      "artistsAllTime": "Inizia da ciò che gli altri hanno ascoltato di più finora:"
     },
     "ComfortWatch": {
       "movie": "Hai guardato il tuo <comfort>film del cuore</comfort> <count>{countValue, plural, one {una volta} other {# volte}}</count>",
