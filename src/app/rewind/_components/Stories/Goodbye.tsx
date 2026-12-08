@@ -1,11 +1,12 @@
 import { RewindStory } from '@/types/rewind'
-import { getViewer, hasRewindPlays, isRewindOnly } from '@/utils/helpers'
+import { getViewer, hasRewindPlays, startsOnRewind } from '@/utils/helpers'
 import { getServerName } from '@/utils/mediaServerName'
 import {
   ArrowPathIcon,
   FilmIcon,
   HomeIcon,
   MusicalNoteIcon,
+  NewspaperIcon,
   PlayCircleIcon,
 } from '@heroicons/react/24/outline'
 import { useSession } from 'next-auth/react'
@@ -14,7 +15,7 @@ import Link from 'next/link'
 import { useContext } from 'react'
 import RewindCat from '../RewindCat'
 import RewindStat from '../RewindStat'
-import { StoryRestartContext } from '../Stories'
+import { RewindPageContext, StoryRestartContext } from '../Stories'
 
 function getJourneyKey(
   hasMovies: boolean,
@@ -55,10 +56,11 @@ function getJourneyKey(
 export default function StoryGoodbye({ userRewind, settings }: RewindStory) {
   const t = useTranslations('Rewind.Goodbye')
   const restart = useContext(StoryRestartContext)
+  const pageHref = useContext(RewindPageContext)
   const hasPlays = hasRewindPlays(userRewind)
   const { data: session } = useSession()
   // Home would only lead back here
-  const isHome = isRewindOnly(settings, getViewer(session ?? null))
+  const isHome = startsOnRewind(settings, getViewer(session ?? null))
 
   return (
     <>
@@ -118,11 +120,19 @@ export default function StoryGoodbye({ userRewind, settings }: RewindStory) {
             <ArrowPathIcon className='size-5' />
             {t('watchAgain')}
           </button>
-          {!isHome && (
-            <Link href='/' className='button button--glass'>
-              <HomeIcon className='size-5' />
-              {t('backToHome')}
+          {/* The viewer's own Rewind goes on to it as one page */}
+          {pageHref ? (
+            <Link href={pageHref} className='button button--glass'>
+              <NewspaperIcon className='size-5' />
+              {t('seePage')}
             </Link>
+          ) : (
+            !isHome && (
+              <Link href='/' className='button button--glass'>
+                <HomeIcon className='size-5' />
+                {t('backToHome')}
+              </Link>
+            )
           )}
         </div>
       </RewindStat>

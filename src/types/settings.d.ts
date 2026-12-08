@@ -100,6 +100,8 @@ export type RewindMusic = {
 export type RewindSettings = {
   isActive: boolean
   isAdminOnly: boolean
+  // Signed-in users who aren't admins go from the home page to their Rewind
+  isRewindHome: boolean
   // Hidden rather than shown, so a story added later shows without a save
   hiddenStories: RewindStoryId[]
   // The theme songs of the viewer's top show, top movie and binged show, and

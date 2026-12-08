@@ -5,20 +5,19 @@ import { authOptions } from '@/lib/auth'
 import { TIME_ZONE_COOKIE_NAME } from '@/utils/constants'
 import getRewindEditions from '@/utils/getRewindEditions'
 import getSettings from '@/utils/getSettings'
-import { canViewFeature, getViewer, isRewindOnly } from '@/utils/helpers'
+import { canViewFeature, getViewer, startsOnRewind } from '@/utils/helpers'
 import { getLatestEditionYear, getRewindPeriodType } from '@/utils/rewindPeriod'
 import { REWIND_SHARE_HEADER } from '@/utils/rewindShare'
 import { getRewindUserName } from '@/utils/rewindUser'
 import { getActiveUsers } from '@/utils/statsSource'
 import { toTimeZone } from '@/utils/timeZone'
-import { XMarkIcon } from '@heroicons/react/24/outline'
 import { Viewport } from 'next'
 import { getServerSession } from 'next-auth'
 import { getTranslations } from 'next-intl/server'
 import { cookies, headers } from 'next/headers'
-import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { cache, ReactNode, Suspense } from 'react'
+import RewindClose from './_components/RewindClose'
 import UserSelect from './_components/UserSelect'
 import YearSelect from './_components/YearSelect'
 
@@ -50,7 +49,7 @@ export default async function RewindLayout({ children }: Props) {
   const t = await getTranslations('Rewind')
   const isAdmin = !!session?.user.isAdmin
   // Rewind is then the home page, so there's no home to go back to
-  const isHome = isRewindOnly(settings, getViewer(session))
+  const isHome = startsOnRewind(settings, getViewer(session))
   const hasEditions = getRewindPeriodType(settings) === 'calendarYear'
   // A shared Rewind's years are the user's, whoever opens it
   const userId = (!isAdmin && sharedUserId) || session?.user.id
@@ -96,17 +95,10 @@ export default async function RewindLayout({ children }: Props) {
         <div className='relative z-40 mb-6 flex min-h-10 items-center gap-3 sm:hidden'>
           <h1 className='sr-only'>{t('title')}</h1>
           {selects}
-          {isHome ? (
-            <HeaderControls className='ml-auto shrink-0' />
-          ) : (
-            <Link
-              href='/'
-              className='icon-button icon-button--glass ml-auto shrink-0'
-              aria-label={t('close')}
-            >
-              <XMarkIcon />
-            </Link>
-          )}
+          {/* It reads the address in the browser, which needs a boundary */}
+          <Suspense>
+            <RewindClose isHome={isHome} isSignedIn={!!session} />
+          </Suspense>
         </div>
         {children}
       </CardWrapper>

@@ -36,6 +36,7 @@ export default async function saveRewindSettings(
     .object({
       isActive: z.boolean(),
       isAdminOnly: z.boolean().optional(),
+      isRewindHome: z.boolean().optional(),
       isShareLoginRequired: z.boolean().optional(),
       hiddenStories: z.array(z.enum(REWIND_STORIES)).optional(),
       isThemeMusicActive: z.boolean().optional(),
@@ -92,6 +93,7 @@ export default async function saveRewindSettings(
     // lead to
     if (!data.isAdminOnly) {
       data.isShareLoginRequired = formData.get('isShareLoginRequired') === 'on'
+      data.isRewindHome = formData.get('isRewindHome') === 'on'
     }
 
     data.hiddenStories = formData.getAll('hiddenStories') as RewindStoryId[]

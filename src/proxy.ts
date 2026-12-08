@@ -12,8 +12,8 @@ import {
   isInitialSetup,
   isLoginRequired,
   isPostUpdateMissingSettings,
-  isRewindOnly,
   isSettingsPath,
+  startsOnRewind,
 } from './utils/helpers'
 import {
   canOpenRewindShare,
@@ -259,7 +259,7 @@ export default async function proxy(req: NextRequest) {
     req.method === 'GET' &&
     settings &&
     !missingSetting &&
-    isRewindOnly(settings, { isLoggedIn: true, isAdmin: !!token.isAdmin })
+    startsOnRewind(settings, { isLoggedIn: true, isAdmin: !!token.isAdmin })
   ) {
     return NextResponse.redirect(new URL('/rewind', req.nextUrl))
   }

@@ -62,9 +62,16 @@ import {
   getPersonalitySignals,
   getPlaySignals,
 } from '@/utils/rewindPersonality'
+import { hasSeenRewind } from '@/utils/rewindSeen'
 import { canOpenRewindShare, isRewindShareKey } from '@/utils/rewindShare'
 import { getTopPercent } from '@/utils/rewindTotal'
 import { getRewindUserName } from '@/utils/rewindUser'
+import {
+  getRewindEdition,
+  getRewindView,
+  getRewindViewHref,
+  RewindView,
+} from '@/utils/rewindView'
 import {
   getActiveUsers,
   getHistoryProgress,
@@ -82,7 +89,7 @@ import { Metadata } from 'next'
 import { getServerSession } from 'next-auth'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { cookies } from 'next/headers'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { Suspense } from 'react'
 import RewindStories, {
   RewindData,
@@ -98,15 +105,23 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
+type ContentProps = {
+  userId?: string
+  shareKey?: string
+  year?: string
+  view: RewindView
+  ownHrefs: Record<RewindView, string> | null
+  unseenEdition: string | null
+}
+
 async function RewindContent({
   userId,
   shareKey,
   year,
-}: {
-  userId?: string
-  shareKey?: string
-  year?: string
-}) {
+  view,
+  ownHrefs,
+  unseenEdition,
+}: ContentProps) {
   const session = await getServerSession(authOptions)
   const settings = getSettings()
   // A user's shared link opens their Rewind for anyone, signed in or not,
@@ -152,13 +167,7 @@ async function RewindContent({
     return notFound()
   }
 
-  const timeZone = toTimeZone(
-    (await cookies()).get(TIME_ZONE_COOKIE_NAME)?.value,
-  )
-  const period = getRewindPeriod(settings, {
-    year: parseEditionYear(year, getLatestEditionYear(settings, timeZone)),
-    timeZone,
-  })
+  const { timeZone, period } = await readPeriod(year)
   // The user's own, as a shared Rewind opens without anyone signed in. An
   // admin's stay their own, as the years they pick from are read from them.
   const libraries = await getLibraries(
@@ -199,8 +208,26 @@ async function RewindContent({
       track={getMusicUrl(settings)}
       totals={totals}
       rewind={rewind}
+      view={view}
+      ownHrefs={ownHrefs}
+      unseenEdition={unseenEdition}
     />
   )
+}
+
+// The edition the address picks, the latest without one, in the viewer's
+// timezone
+async function readPeriod(year: string | undefined) {
+  const settings = getSettings()
+  const timeZone = toTimeZone(
+    (await cookies()).get(TIME_ZONE_COOKIE_NAME)?.value,
+  )
+  const period = getRewindPeriod(settings, {
+    year: parseEditionYear(year, getLatestEditionYear(settings, timeZone)),
+    timeZone,
+  })
+
+  return { timeZone, period }
 }
 
 // As the user picker names them. Excluded users are looked up too, as they
@@ -613,15 +640,49 @@ type Props = {
     key?: string
     // A calendar year's edition, the latest without one
     year?: string
+    // `stories` to play the viewer's own Rewind, `page` to show it as one
+    // page. Without one, it plays only the first time.
+    view?: string
   }>
 }
 
 export default async function RewindPage({ searchParams }: Props) {
-  const { userId, key, year } = await searchParams
+  const { userId, key, year, view } = await searchParams
+  const session = await getServerSession(authOptions)
+  // Not a shared link or another user's, which always play
+  const isOwn = !!session && !key && !userId
+  const edition = isOwn
+    ? getRewindEdition((await readPeriod(year)).period)
+    : null
+  const isSeen =
+    edition !== null && hasSeenRewind(String(session?.user.id), edition)
+  const rewindView = getRewindView({ view, isOwn, isSeen })
+
+  // The address names the page, so closing the stories knows where it is
+  if (rewindView === 'page' && view !== 'page') {
+    redirect(getRewindViewHref('page', year))
+  }
 
   return (
-    <Suspense fallback={<Loading />} key={`${userId}|${key}|${year}`}>
-      <RewindContent userId={userId} shareKey={key} year={year} />
+    <Suspense
+      fallback={<Loading />}
+      key={`${userId}|${key}|${year}|${rewindView}`}
+    >
+      <RewindContent
+        userId={userId}
+        shareKey={key}
+        year={year}
+        view={rewindView}
+        ownHrefs={
+          isOwn
+            ? {
+                stories: getRewindViewHref('stories', year),
+                page: getRewindViewHref('page', year),
+              }
+            : null
+        }
+        unseenEdition={isSeen ? null : edition}
+      />
     </Suspense>
   )
 }

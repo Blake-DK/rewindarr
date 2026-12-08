@@ -10,10 +10,12 @@ import {
 import { PublicSettings } from '@/types/settings'
 import { RewindStoryId } from '@/utils/constants'
 import { hasRewindPlays } from '@/utils/helpers'
-import { FC } from 'react'
+import { RewindView } from '@/utils/rewindView'
+import { FC, useEffect } from 'react'
+import markRewindSeen from '../_actions/markRewindSeen'
 import { isTopLeftForCountdown } from './countdown'
 import Snow from './Snow'
-import Stories, { Story } from './Stories'
+import Stories, { RewindPageContext, Story } from './Stories'
 import StoryAudio from './Stories/Audio'
 import StoryAudioTop from './Stories/AudioTop'
 import StoryBiggestDay from './Stories/BiggestDay'
@@ -48,6 +50,7 @@ import StoryTotal from './Stories/Total'
 import StoryUsersTop from './Stories/UsersTop'
 import StoryWelcome from './Stories/Welcome'
 import StoryYearOverYear from './Stories/YearOverYear'
+import StoriesPage from './StoriesPage'
 import { getStoryArt } from './storyArt'
 import {
   BINGE_SHOW_STEP,
@@ -100,6 +103,12 @@ type Props = {
   // Read while the welcome shows, the total first
   totals: Promise<RewindTotals>
   rewind: Promise<RewindData>
+  view: RewindView
+  // The viewer's own Rewind's views, null for anyone else's
+  ownHrefs: Record<RewindView, string> | null
+  // Remembered once the player starts, so the viewer's own Rewind opens as
+  // a page next time. Null once it has been.
+  unseenEdition: string | null
 }
 
 export default function RewindStories({
@@ -109,6 +118,9 @@ export default function RewindStories({
   track,
   totals: totalsRequest,
   rewind: rewindRequest,
+  view,
+  ownHrefs,
+  unseenEdition,
 }: Props) {
   const totals = usePromiseValue(totalsRequest)
   const rewind = usePromiseValue(rewindRequest)
@@ -138,15 +150,26 @@ export default function RewindStories({
     settings.rewind.hiddenStories,
   )
 
+  // A failed save only plays it again next time
+  useEffect(() => {
+    if (unseenEdition && view === 'stories') {
+      markRewindSeen(unseenEdition).catch(() => {})
+    }
+  }, [unseenEdition, view])
+
+  if (view === 'page' && ownHrefs) {
+    return <StoriesPage stories={stories} replayHref={ownHrefs.stories} />
+  }
+
   return (
-    <>
+    <RewindPageContext value={ownHrefs?.page ?? null}>
       {settings.rewind.isSnowActive && <Snow />}
       <Stories
         stories={stories}
         isAutoplayDefault={settings.rewind.isAutoplayActive}
         autoplaySpeed={settings.rewind.autoplaySpeed}
       />
-    </>
+    </RewindPageContext>
   )
 }
 

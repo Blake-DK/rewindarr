@@ -203,6 +203,21 @@ export function isRewindOnly(
   return pages.length === 1 && pages[0] === 'rewind'
 }
 
+// Where the home page sends a signed-in viewer to their Rewind: when it's all
+// they can open, or when the admin starts users who aren't admins there
+export function startsOnRewind(
+  settings: Pick<PublicSettings, 'general' | Feature>,
+  viewer: Viewer,
+): boolean {
+  return (
+    isRewindOnly(settings, viewer) ||
+    (settings.rewind.isRewindHome &&
+      viewer.isLoggedIn &&
+      !viewer.isAdmin &&
+      canViewFeature(settings, 'rewind', viewer))
+  )
+}
+
 export function checkRequiredSettings(settings: Settings): string | null {
   const sourceRequiredSettings = isTracearrSource(settings)
     ? SOURCE_REQUIRED_SETTINGS.tracearr

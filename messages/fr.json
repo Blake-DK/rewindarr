@@ -298,6 +298,8 @@
       "title": "Paramètres Rewind",
       "startsOnRewind": "Les utilisateurs arrivent directement sur Rewind, la seule page qui leur est ouverte.",
       "startsOnHome": "Les utilisateurs arrivent sur l'accueil. Pour les envoyer directement sur Rewind, désactivez ou réservez aux administrateurs : <pages></pages>.",
+      "rewindHome": "Ouvrir Rewind en premier",
+      "rewindHomeDescription": "Les utilisateurs connectés qui ne sont pas administrateurs arrivent directement sur leur Rewind depuis la page d'accueil",
       "cards": "Histoires",
       "hiddenStories": "Histoires masquées",
       "stories": {
@@ -553,6 +555,7 @@
   "Rewind": {
     "title": "Rewind",
     "close": "Fermer Rewind",
+    "replay": "Revoir le Rewind",
     "Stories": {
       "goToStory": "Aller à l'histoire {index}",
       "previous": "Précédent",
@@ -891,6 +894,7 @@
       "untilThen": "D'ici là, continuez à explorer et à profiter de tout ce que {serverName} a à offrir.",
       "watchAgain": "Revoir",
       "backToHome": "Retour à l'accueil",
+      "seePage": "Tout voir sur une seule page",
       "journey": {
         "movies": "De vos <movies>films</movies> préférés, ce fut un voyage inoubliable.",
         "shows": "Des <shows>séries</shows> les plus divertissantes, ce fut un voyage inoubliable.",
