@@ -334,6 +334,7 @@
         "requests": "Solicitudes",
         "requests_reach": "Alcance de las solicitudes",
         "server_year": "El año del servidor",
+        "data_streamed": "Datos transmitidos",
         "libraries": "Tamaño y recuento de bibliotecas",
         "first_play": "Primera reproducción",
         "personality": "Perfil de espectador",
@@ -656,6 +657,16 @@
       "movies": "{count, plural, one {película} other {películas}}",
       "episodes": "{count, plural, one {episodio} other {episodios}}",
       "tracks": "{count, plural, one {canción} other {canciones}}"
+    },
+    "DataStreamed": {
+      "user": "Transmitiste <size>{sizeValue}</size> de <data>datos</data> desde {serverName}",
+      "server": "Entre todos se transmitieron <size>{sizeValue}</size>"
+    },
+    "DataComparison": {
+      "phone": "Eso llenaría unos {count, plural, one {# móvil} other {# móviles}} de 128 GB",
+      "bluray": "Eso llenaría unos {count, plural, one {# disco Blu-ray} other {# discos Blu-ray}}",
+      "dvd": "Eso llenaría unos {count, plural, one {# DVD} other {# DVD}}",
+      "cd": "Eso llenaría unos {count, plural, one {# CD} other {# CD}}"
     },
     "Shows": {
       "duration": "Las <library>series</library> ocuparon <duration>{durationValue}</duration> de tu tiempo en {serverName}",

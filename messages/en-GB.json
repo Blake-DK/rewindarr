@@ -334,6 +334,7 @@
         "requests": "Requests",
         "requests_reach": "Request reach",
         "server_year": "The server's year",
+        "data_streamed": "Data streamed",
         "libraries": "Library size and count",
         "first_play": "First play",
         "personality": "Viewing personality",
@@ -656,6 +657,16 @@
       "movies": "{count, plural, one {movie} other {movies}}",
       "episodes": "{count, plural, one {episode} other {episodes}}",
       "tracks": "{count, plural, one {track} other {tracks}}"
+    },
+    "DataStreamed": {
+      "user": "You streamed <size>{sizeValue}</size> of <data>data</data> from {serverName}",
+      "server": "Everyone together streamed <size>{sizeValue}</size>"
+    },
+    "DataComparison": {
+      "phone": "That would fill about {count, plural, one {# phone} other {# phones}}, at 128 GB each",
+      "bluray": "That would fill about {count, plural, one {# Blu-ray disc} other {# Blu-ray discs}}",
+      "dvd": "That would fill about {count, plural, one {# DVD} other {# DVDs}}",
+      "cd": "That would fill about {count, plural, one {# CD} other {# CDs}}"
     },
     "Shows": {
       "duration": "<library>Shows</library> took up <duration>{durationValue}</duration> of your time on {serverName}",

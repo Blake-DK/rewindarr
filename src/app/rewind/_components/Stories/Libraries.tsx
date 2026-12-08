@@ -4,6 +4,7 @@ import { bytesToSize } from '@/utils/formatting'
 import { getServerName } from '@/utils/mediaServerName'
 import { useTranslations } from 'next-intl'
 import { ComponentProps } from 'react'
+import DataComparisonText from '../DataComparisonText'
 import RewindCat from '../RewindCat'
 import RewindStat from '../RewindStat'
 import StatListItem from '../StatListItem'
@@ -61,6 +62,7 @@ export default function StoryLibraries({ userRewind, settings }: RewindStory) {
               ) || '',
           })}
         </p>
+        <DataComparisonText bytes={userRewind.libraries_total_size} />
         {userRewind.libraries_size_is_partial && (
           <p className='mt-2 text-base text-neutral-300 not-italic'>
             {t(

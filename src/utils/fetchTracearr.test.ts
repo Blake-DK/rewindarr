@@ -1456,6 +1456,7 @@ describe('getTracearrPlays', () => {
       duration_ms: 60_000,
       percent_complete: 80,
       total_duration_ms: 75_000,
+      bitrate: 6298,
       poster_url: null,
       user: { id: 'u1', avatar_url: null },
     }
@@ -1533,6 +1534,7 @@ describe('getTracearrPlays', () => {
     expect(yearPlays).toHaveLength(1460)
     expect(yearPlays[0].percentComplete).toBe(80)
     expect(yearPlays[0].lengthMs).toBe(75_000)
+    expect(yearPlays[0].bitrate).toBe(6298)
     expect(yearPlays.every((play) => play.startedAt >= yearAgo.getTime())).toBe(
       true,
     )

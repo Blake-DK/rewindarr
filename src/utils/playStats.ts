@@ -167,6 +167,14 @@ function getDuration(plays: Play[]): number {
   return Math.round(sumBy(plays, 'durationMs') / 1000)
 }
 
+// Roughly how many bytes the plays streamed, from their bitrate in kbps and
+// their time. Plays without a bitrate add nothing, so it's 0 without any.
+export function getStreamedBytes(plays: Play[]): number {
+  return Math.round(
+    sumBy(plays, (play) => ((play.bitrate ?? 0) * play.durationMs) / 8),
+  )
+}
+
 // Without the item's length, only where a play stopped is known, and reopening
 // an item at its end logs a play near 100% that lasted seconds. So without it,
 // a play also needs this long.

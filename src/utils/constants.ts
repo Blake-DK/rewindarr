@@ -289,6 +289,7 @@ export const REWIND_STORIES = [
   'requests',
   'requests_reach',
   'server_year',
+  'data_streamed',
   'libraries',
   'first_play',
   'personality',

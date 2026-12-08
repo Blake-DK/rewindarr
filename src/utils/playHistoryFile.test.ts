@@ -47,7 +47,12 @@ function play(overrides: Partial<Play>): Play {
 
 const snapshot: PlaysSnapshot = {
   plays: [
-    play({ id: 'p3', identityId: 'alice', avatar: 'http://avatar/alice-new' }),
+    play({
+      id: 'p3',
+      identityId: 'alice',
+      avatar: 'http://avatar/alice-new',
+      bitrate: 6298,
+    }),
     play({
       id: 'p2',
       identityId: 'bob',
@@ -167,7 +172,7 @@ describe('playHistoryFile', () => {
 
     const file = readFile() as { histories: { plays: object[] }[] }
 
-    writeFile({ ...file, version: 6 })
+    writeFile({ ...file, version: 7 })
 
     await expect(readHistoryFile()).resolves.toEqual(new Map())
 
@@ -260,6 +265,16 @@ describe('playHistoryFile', () => {
     const history = (await readHistoryFile()).get(KEY)
 
     expect(history?.plays.every((item) => item.lengthMs === null)).toBe(true)
+    expect(history?.rebuildAt).toBe(0)
+  })
+
+  it("reads a history without Tracearr's bitrates again soon", async () => {
+    await writeHistoryFile([[KEY, snapshot]])
+    writeFile({ ...(readFile() as object), version: 5 })
+
+    const history = (await readHistoryFile()).get(KEY)
+
+    expect(history?.plays).toHaveLength(snapshot.plays.length)
     expect(history?.rebuildAt).toBe(0)
   })
 

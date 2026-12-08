@@ -22,6 +22,7 @@ import StoryBiggestDay from './Stories/BiggestDay'
 import StoryBinge from './Stories/Binge'
 import StoryCollections from './Stories/Collections'
 import StoryComfortWatch from './Stories/ComfortWatch'
+import StoryDataStreamed from './Stories/DataStreamed'
 import StoryDiscoveries from './Stories/Discoveries'
 import StoryFirstPlay from './Stories/FirstPlay'
 import StoryGoodbye from './Stories/Goodbye'
@@ -386,6 +387,9 @@ function getStories(
       : []),
     ...(userRewind.social.serverYear
       ? [createStory('server_year', StoryServerYear)]
+      : []),
+    ...(userRewind.social.dataStreamed
+      ? [createStory('data_streamed', StoryDataStreamed)]
       : []),
     ...(userRewind.libraries_total_size
       ? [createStory('libraries', StoryLibraries)]

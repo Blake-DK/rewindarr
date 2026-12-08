@@ -43,4 +43,10 @@ export type RewindSocial = {
     movie: SocialItem | null
     show: SocialItem | null
   } | null
+  // Roughly how much the user streamed in bytes, and everyone together when
+  // there's a server's year. Null without bitrates, which only Tracearr gives.
+  dataStreamed: {
+    user: number
+    server: number | null
+  } | null
 }

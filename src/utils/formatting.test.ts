@@ -27,8 +27,8 @@ const HOUR = 60 * MINUTE
 const DAY = 24 * HOUR
 
 describe('bytesToSize', () => {
-  const GB = 1024 ** 3
-  const TB = 1024 ** 4
+  const GB = 1000 ** 3
+  const TB = 1000 ** 4
 
   it('keeps values under 1000 in their unit', () => {
     expect(bytesToSize(999 * GB, 2, t)).toBe('999 GB')
@@ -37,18 +37,18 @@ describe('bytesToSize', () => {
   })
 
   it('moves to the next unit from 1000', () => {
-    expect(bytesToSize(1004.39 * GB, 2, t)).toBe('0.98 TB')
-    expect(bytesToSize(1000 * GB, 2, t)).toBe('0.98 TB')
-    expect(bytesToSize(1010 * 1024 ** 2, 0, t)).toBe('1 GB')
-    expect(bytesToSize(1000, 2, t)).toBe('0.98 KB')
+    expect(bytesToSize(1004.39 * GB, 2, t)).toBe('1 TB')
+    expect(bytesToSize(1000 * GB, 2, t)).toBe('1 TB')
+    expect(bytesToSize(1010 * 1000 ** 2, 0, t)).toBe('1 GB')
+    expect(bytesToSize(1000, 2, t)).toBe('1 KB')
   })
 
   it('moves on when rounding reaches 1000', () => {
-    expect(bytesToSize(999.996 * GB, 2, t)).toBe('0.98 TB')
+    expect(bytesToSize(999.996 * GB, 2, t)).toBe('1 TB')
   })
 
   it('stops at the largest unit', () => {
-    expect(bytesToSize(1024 ** 9, 2, t)).toBe('1,024 YB')
+    expect(bytesToSize(1000 ** 9, 2, t)).toBe('1,000 YB')
   })
 
   it('returns nothing for no size or a size that makes no sense', () => {

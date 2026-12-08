@@ -909,6 +909,12 @@ function toPlay(record: TracearrHistoryRecord, baseUrl: string): Play | null {
     episodeNumber:
       record.media_type === 'episode' ? record.episode_number : null,
     transcodeDecision: getTranscodeDecision(record),
+    bitrate:
+      typeof record.bitrate === 'number' &&
+      Number.isFinite(record.bitrate) &&
+      record.bitrate > 0
+        ? record.bitrate
+        : null,
   }
 }
 

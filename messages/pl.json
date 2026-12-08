@@ -334,6 +334,7 @@
         "requests": "Prośby",
         "requests_reach": "Kto skorzystał z Twoich próśb",
         "server_year": "Rok na serwerze",
+        "data_streamed": "Przesłane dane",
         "libraries": "Rozmiar i zawartość bibliotek",
         "first_play": "Pierwsze odtworzenie",
         "personality": "Twój typ widza",
@@ -656,6 +657,16 @@
       "movies": "{count, plural, one {film} few {filmy} many {filmów} other {filmu}}",
       "episodes": "{count, plural, one {odcinek} few {odcinki} many {odcinków} other {odcinka}}",
       "tracks": "{count, plural, one {utwór} few {utwory} many {utworów} other {utworu}}"
+    },
+    "DataStreamed": {
+      "user": "Z serwera {serverName} trafiło do Ciebie <size>{sizeValue}</size> <data>danych</data>",
+      "server": "Łącznie do wszystkich trafiło <size>{sizeValue}</size>"
+    },
+    "DataComparison": {
+      "phone": "To wystarczy, by zapełnić około {count, plural, one {# telefon} few {# telefony} many {# telefonów} other {# telefonu}} po 128 GB",
+      "bluray": "To wystarczy, by zapełnić około {count, plural, one {# płytę Blu-ray} few {# płyty Blu-ray} many {# płyt Blu-ray} other {# płyty Blu-ray}}",
+      "dvd": "To wystarczy, by zapełnić około {count, plural, one {# płytę DVD} few {# płyty DVD} many {# płyt DVD} other {# płyty DVD}}",
+      "cd": "To wystarczy, by zapełnić około {count, plural, one {# płytę CD} few {# płyty CD} many {# płyt CD} other {# płyty CD}}"
     },
     "Shows": {
       "duration": "Na serwerze {serverName} czas spędzony na oglądaniu <library>seriali</library> to <duration>{durationValue}</duration>",
