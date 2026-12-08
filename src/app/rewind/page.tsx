@@ -81,6 +81,7 @@ import {
   RewindView,
 } from '@/utils/rewindView'
 import {
+  getLastWatched,
   getTopMovieTmdbIds,
   seededShuffle,
   SOUNDTRACK_POOL,
@@ -632,6 +633,36 @@ async function getRewind(
   const soundtrackItems = movieTmdbIds.length
     ? movieTmdbIds.map((tmdbId) => toSoundtrackItem('movie', tmdbId))
     : topMediaItems.shows.map((show) => toSoundtrackItem('show', show.tmdb_id))
+  // Which film each soundtrack playing is from, for the phone's Now Playing
+  const lastWatched = getLastWatched(allPlays ?? plays)
+  const soundtracks: RewindThemes['soundtracks'] = {}
+
+  if (isThemeMusicActive) {
+    const tmdbIds = [
+      ...(backingSongs.length ? [] : movieTmdbIds),
+      ...topMediaItems.movies.map((movie) => movie.tmdb_id),
+    ]
+
+    for (const tmdbId of tmdbIds) {
+      const film = tmdbId ? lastWatched.get(tmdbId) : undefined
+      const item = toSoundtrackItem('movie', tmdbId)
+      const url = item && getPreviewUrl(item)
+
+      if (film && url) {
+        soundtracks[url] = film
+      }
+    }
+
+    for (const movie of topMediaItems.movies) {
+      const film = movie.tmdb_id ? lastWatched.get(movie.tmdb_id) : undefined
+      const url = getPlexThemeUrl(settings, movie.rating_key)
+
+      if (film && url) {
+        soundtracks[url] = film
+      }
+    }
+  }
+
   const artistTracks = isThemeMusicActive
     ? getArtistTopTracks(
         plays,
@@ -679,6 +710,7 @@ async function getRewind(
           .map(getPreview)
           .filter((url) => url !== null)
       : [],
+    soundtracks,
     showActorThemes: getPersonThemes(people.showActors, getShowThemes),
     movieActorThemes: getPersonThemes(people.movieActors, getMovieThemes),
     directorThemes: getPersonThemes(people.directors, getMovieThemes),

@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { getTopMovieTmdbIds, seededShuffle } from './soundtrackPool'
+import {
+  getLastWatched,
+  getTopMovieTmdbIds,
+  seededShuffle,
+} from './soundtrackPool'
 
 describe('getTopMovieTmdbIds', () => {
   it('ranks films by the time spent on them, across their plays', () => {
@@ -73,5 +77,26 @@ describe('seededShuffle', () => {
   it('handles empty and single lists', () => {
     expect(seededShuffle([], 'seed')).toEqual([])
     expect(seededShuffle(['a'], 'seed')).toEqual(['a'])
+  })
+})
+
+describe('getLastWatched', () => {
+  it('keeps the latest play of each film', () => {
+    const film = (tmdbId: number | null, startedAt: number) => ({
+      mediaType: 'movie' as const,
+      tmdbId,
+      title: `Film ${tmdbId}`,
+      startedAt,
+    })
+
+    expect(
+      getLastWatched([
+        film(1, 100),
+        film(1, 300),
+        film(1, 200),
+        film(null, 400),
+        { ...film(2, 500), mediaType: 'episode' as const },
+      ]),
+    ).toEqual(new Map([[1, { title: 'Film 1', watchedAt: 300 }]]))
   })
 })

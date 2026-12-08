@@ -11,6 +11,7 @@ import { PublicSettings } from '@/types/settings'
 import { RewindStoryId } from '@/utils/constants'
 import { hasRewindPlays } from '@/utils/helpers'
 import { RewindView } from '@/utils/rewindView'
+import { WatchedFilm } from '@/utils/soundtrackPool'
 import { FC, useEffect } from 'react'
 import markRewindSeen from '../_actions/markRewindSeen'
 import { isTopLeftForCountdown } from './countdown'
@@ -88,6 +89,9 @@ export type RewindThemes = {
   // One playlist, shuffled for the viewer, for whenever a story has no music
   // of its own: an artist's tracks or the viewer's films' soundtracks
   backing: string[]
+  // The film each soundtrack is from and when the viewer last watched it,
+  // by the track's address, for the phone's Now Playing
+  soundtracks: Record<string, WatchedFilm>
   // The theme songs of the titles the other stories name, or an artist's
   // most played track
   titleThemes: Record<TitleSlot, string[]>
@@ -139,6 +143,7 @@ export default function RewindStories({
   // it's known, and the track until then
   const backing = rewind?.themes.backing ?? NO_MUSIC
   const fallback = track ? [track] : NO_MUSIC
+  const soundtracks = rewind?.themes.soundtracks
   const welcome: Story = {
     id: 'welcome',
     type: 'component',
@@ -187,6 +192,7 @@ export default function RewindStories({
         stories={stories}
         backing={backing}
         fallback={fallback}
+        soundtracks={soundtracks}
         isAutoplayDefault={settings.rewind.isAutoplayActive}
         autoplaySpeed={settings.rewind.autoplaySpeed}
       />

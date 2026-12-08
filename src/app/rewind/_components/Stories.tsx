@@ -9,6 +9,7 @@ import useFullscreen from '@/hooks/useFullscreen'
 import useStoryMusic from '@/hooks/useStoryMusic'
 import { trackEvent } from '@/utils/analytics'
 import { AutoplaySpeed } from '@/utils/constants'
+import { WatchedFilm } from '@/utils/soundtrackPool'
 import {
   ArrowsPointingInIcon,
   ArrowsPointingOutIcon,
@@ -21,7 +22,7 @@ import {
 } from '@heroicons/react/24/outline'
 import clsx from 'clsx'
 import { motion, MotionConfig } from 'motion/react'
-import { useTranslations } from 'next-intl'
+import { useFormatter, useTranslations } from 'next-intl'
 import {
   createContext,
   FocusEvent,
@@ -92,6 +93,8 @@ type Props = {
   backing?: string[]
   // What plays when nothing else can, such as the admin's own track
   fallback?: string[]
+  // The film each soundtrack is from, by the track's address
+  soundtracks?: Record<string, WatchedFilm>
   // The admin's, until the viewer turns autoplay on or off themselves
   isAutoplayDefault?: boolean
   autoplaySpeed?: AutoplaySpeed
@@ -153,10 +156,12 @@ export default function Stories({
   stories,
   backing = NO_MUSIC,
   fallback = NO_MUSIC,
+  soundtracks,
   isAutoplayDefault = false,
   autoplaySpeed = 'normal',
 }: Props) {
   const t = useTranslations('Rewind.Stories')
+  const format = useFormatter()
   const [currentIndex, setCurrentIndex] = useState(0)
   // Unknown until mounted, so the first story waits for it
   const [isIntroShown, setIsIntroShown] = useState<boolean | null>(null)
@@ -221,6 +226,22 @@ export default function Stories({
         !!story.stepMusic?.some(({ music }) => music.length > 0),
     )
   const waitForInteraction = useCallback(() => setIsSoundBlocked(true), [])
+  // The phone's Now Playing names the film a soundtrack is from
+  const getNowPlaying = useCallback(
+    (url: string) => {
+      const film = soundtracks?.[url]
+
+      return film
+        ? {
+            title: film.title,
+            artist: t('watchedOn', {
+              date: format.dateTime(film.watchedAt, { dateStyle: 'long' }),
+            }),
+          }
+        : null
+    },
+    [soundtracks, t, format],
+  )
   const { unlock } = useStoryMusic({
     sources: getStepMusic(
       currentStory?.music ?? NO_MUSIC,
@@ -233,6 +254,7 @@ export default function Stories({
     isPlaying:
       isSoundOn && !isHidden && isIntroShown === false && !isSeekingToEnd,
     onBlocked: waitForInteraction,
+    getNowPlaying,
   })
   const unlockMusic = useCallback(() => {
     unlock()

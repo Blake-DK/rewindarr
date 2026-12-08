@@ -1,4 +1,8 @@
-import { clearNowPlaying, showAppInNowPlaying } from '@/utils/mediaSession'
+import {
+  clearNowPlaying,
+  NowPlaying,
+  showAppInNowPlaying,
+} from '@/utils/mediaSession'
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 type Player = {
@@ -29,6 +33,8 @@ type Options = {
   isPlaying: boolean
   // When the browser won't play before the visitor interacts with the page
   onBlocked: () => void
+  // What the phone's Now Playing shows for a track, when it's known
+  getNowPlaying?: (url: string) => NowPlaying | null
 }
 
 export type StoryMusicControllerOptions = {
@@ -37,7 +43,7 @@ export type StoryMusicControllerOptions = {
   onFailed: (url: string) => void
   // A track that doesn't loop came to its end
   onEnded?: (url: string) => void
-  onPlay?: () => void
+  onPlay?: (url: string) => void
   onDispose?: () => void
 }
 
@@ -329,7 +335,7 @@ export function createStoryMusicController({
     }
 
     player.audio.loop = desiredLoop
-    onPlay()
+    onPlay(url)
 
     if (forcePlay || player.audio.paused) {
       const attempt = ++player.playAttempt
@@ -574,9 +580,11 @@ export default function useStoryMusic({
   upcoming = NO_UPCOMING,
   isPlaying,
   onBlocked,
+  getNowPlaying,
 }: Options) {
   const controllerRef = useRef<StoryMusicController | null>(null)
   const onBlockedRef = useRef(onBlocked)
+  const getNowPlayingRef = useRef(getNowPlaying)
   const [failed, setFailed] = useState<string[]>([])
   const [played, setPlayed] = useState<string[]>([])
   const listsRef = useRef({ backing, failed })
@@ -591,7 +599,8 @@ export default function useStoryMusic({
 
   useEffect(() => {
     onBlockedRef.current = onBlocked
-  }, [onBlocked])
+    getNowPlayingRef.current = getNowPlaying
+  }, [onBlocked, getNowPlaying])
 
   useEffect(() => {
     listsRef.current = { backing, failed }
@@ -600,6 +609,7 @@ export default function useStoryMusic({
   const getController = useCallback(() => {
     controllerRef.current ??= createStoryMusicController({
       onBlocked: () => onBlockedRef.current(),
+      onPlay: (url) => showAppInNowPlaying(getNowPlayingRef.current?.(url)),
       onFailed: (failedUrl) =>
         setFailed((prev) =>
           prev.includes(failedUrl) ? prev : [...prev, failedUrl],

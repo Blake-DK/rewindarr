@@ -580,6 +580,7 @@
     "pageTitle": "Rewind: {name}",
     "pageTitleEdition": "Rewind {year}: {name}",
     "Stories": {
+      "watchedOn": "Переглянуто {date}",
       "goToStory": "Перейти до історії {index}",
       "previous": "Назад",
       "next": "Далі",
@@ -946,6 +947,8 @@
       "weWillBeHere": "Хай там як, ми знову будемо тут",
       "insightsAndStats": "і підготуємо ще більше <insightsAndStats>цікавих фактів і статистики.</insightsAndStats>",
       "untilThen": "А поки відкривайте для себе все цікаве на {serverName}.",
+      "signIn": "Увійти",
+      "signInForMore": "Увійдіть, щоб побачити всю свою статистику, історію та те, що дивляться інші.",
       "watchAgain": "Переглянути ще раз",
       "backToHome": "На головну",
       "seePage": "Усе на одній сторінці",

@@ -580,6 +580,7 @@
     "pageTitle": "Rewind: {name}",
     "pageTitleEdition": "Rewind {year}: {name}",
     "Stories": {
+      "watchedOn": "Obejrzano {date}",
       "goToStory": "Przejdź do relacji nr {index}",
       "previous": "Poprzednia",
       "next": "Następna",
@@ -946,6 +947,8 @@
       "weWillBeHere": "Tak czy inaczej, będziemy tu",
       "insightsAndStats": "z jeszcze większą porcją <insightsAndStats>ciekawostek i statystyk.</insightsAndStats>",
       "untilThen": "A do tego czasu odkrywaj i ciesz się tym, co oferuje serwer {serverName}.",
+      "signIn": "Zaloguj się",
+      "signInForMore": "Zaloguj się, by zobaczyć wszystkie swoje statystyki, historię i to, co oglądają inni.",
       "watchAgain": "Obejrzyj ponownie",
       "backToHome": "Wróć na stronę główną",
       "seePage": "Zobacz wszystko na jednej stronie",

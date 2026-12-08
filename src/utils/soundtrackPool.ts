@@ -6,6 +6,29 @@ export const SOUNDTRACK_POOL = 50
 
 type MoviePlay = Pick<Play, 'mediaType' | 'tmdbId' | 'durationMs'>
 
+export type WatchedFilm = { title: string; watchedAt: number }
+
+// Each film's title and when the viewer last watched it, by TMDB ID
+export function getLastWatched(
+  plays: Pick<Play, 'mediaType' | 'tmdbId' | 'title' | 'startedAt'>[],
+): Map<number, WatchedFilm> {
+  const films = new Map<number, WatchedFilm>()
+
+  for (const play of plays) {
+    if (play.mediaType !== 'movie' || !play.tmdbId) {
+      continue
+    }
+
+    const seen = films.get(play.tmdbId)
+
+    if (!seen || play.startedAt > seen.watchedAt) {
+      films.set(play.tmdbId, { title: play.title, watchedAt: play.startedAt })
+    }
+  }
+
+  return films
+}
+
 // The films the viewer spent the most time on, by TMDB ID, the most first.
 // With fewer than the count in the period, the rest are their most watched
 // from before it.
