@@ -63,3 +63,15 @@ export function getCountdownMusic(places: string[][]): StepMusic[] {
     music: places[getCountdownStart(places.length, step)],
   }))
 }
+
+// The list from one place on, wrapping round, so stories in turn start on
+// different music
+export function rotate<T>(list: readonly T[], start: number): T[] {
+  if (!list.length) {
+    return []
+  }
+
+  const from = start % list.length
+
+  return [...list.slice(from), ...list.slice(0, from)]
+}
