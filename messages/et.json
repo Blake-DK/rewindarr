@@ -404,6 +404,9 @@
       "shareLinksResetDescription": "Kõik seni jagatud lingid lakkavad töötamast",
       "shareLinksResetDone": "Varem jagatud lingid enam ei tööta",
       "shareLinksResetError": "Linke ei õnnestunud lähtestada",
+      "shareLinksResetTitle": "Kas lähtestada kõik lingid?",
+      "shareLinksResetConfirm": "Kõik seni jagatud Rewindi lingid lakkavad töötamast, ka kutsekirjades olevad. Iga kasutaja vajab uut linki.",
+      "shareLinksResetKeep": "Jäta lingid alles",
       "shareLinksUsers": "Kasutajad",
       "linkOpened": "Avatud {date}, {count, plural, one {üks kord} other {# korda}}{isFinished, select, true {, vaadatud lõpuni} other {}}",
       "linkNotOpened": "Pole veel avatud"
