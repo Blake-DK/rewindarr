@@ -62,6 +62,21 @@ describe('getDueReleaseYear', () => {
   })
 })
 
+describe('getDueReleaseYear with a release time', () => {
+  const timed = {
+    rewind: { ...SETTINGS.rewind, releaseDate: '12-08', releaseTime: '20:00' },
+  }
+
+  it('is due as the edition comes out', () => {
+    expect(
+      getDueReleaseYear(timed, 2025, new Date(2026, 11, 8, 19, 59)),
+    ).toBeNull()
+    expect(getDueReleaseYear(timed, 2025, new Date(2026, 11, 8, 20, 0))).toBe(
+      2026,
+    )
+  })
+})
+
 describe('getNextReleaseEmailTime', () => {
   it('is the next release day once this one was handled', () => {
     expect(

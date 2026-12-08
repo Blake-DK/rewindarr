@@ -70,7 +70,8 @@ async function writeRewindEmailsState(state: RewindEmailsState) {
 }
 
 // An edition that came out before they were turned on isn't sent late, so the
-// first invites go out with the next one
+// first invites go out with the next one. A release moved to later lets the
+// edition's invites go out then, unless they already went.
 export async function passOverReleasedRewind(
   settings: ReleaseSettings,
   now: Date = new Date(),
@@ -80,7 +81,7 @@ export async function passOverReleasedRewind(
   await writeRewindEmailsState({
     ...state,
     handledYear: laterYear(
-      state.handledYear,
+      state.lastRun?.year ?? null,
       getLatestReleaseYear(settings, now),
     ),
   })

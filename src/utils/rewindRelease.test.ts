@@ -1,11 +1,13 @@
 import { Settings } from '@/types/settings'
+import fs from 'fs/promises'
 import { cloneDeep } from 'lodash'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { DEFAULT_SETTINGS } from './constants'
 import { EmailRecipient, getEmailRecipients } from './emailRecipients'
 import { sendRewindEmails } from './emailSend'
+import { replaceFile } from './files'
 import getSettings from './getSettings'
-import { checkRewindRelease } from './rewindRelease'
+import { checkRewindRelease, passOverReleasedRewind } from './rewindRelease'
 
 vi.mock('./getSettings', () => ({ default: vi.fn() }))
 vi.mock('./emailRecipients', () => ({ getEmailRecipients: vi.fn() }))
@@ -63,5 +65,40 @@ describe('checkRewindRelease', () => {
     await checkRewindRelease(new Date(2026, 11, 2, 12))
 
     expect(sendRewindEmails).toHaveBeenCalledWith(settings, ['1', '4'])
+  })
+})
+
+describe('passOverReleasedRewind', () => {
+  function savedState() {
+    const calls = vi.mocked(replaceFile).mock.calls
+
+    return JSON.parse(String(calls[calls.length - 1][1]))
+  }
+
+  it('lets the invites go out when the release moves to later', async () => {
+    vi.mocked(fs.readFile).mockResolvedValueOnce(
+      JSON.stringify({ handledYear: 2026, lastRun: null }),
+    )
+    settings.rewind.releaseDate = '12-08'
+    settings.rewind.releaseTime = '20:00'
+
+    await passOverReleasedRewind(settings, new Date(2026, 11, 8, 15))
+
+    expect(savedState().handledYear).toBe(2025)
+  })
+
+  it("doesn't send an edition again whose invites went out", async () => {
+    vi.mocked(fs.readFile).mockResolvedValueOnce(
+      JSON.stringify({
+        handledYear: 2026,
+        lastRun: { at: '', year: 2026, sent: 3, failed: 0, skipped: 0 },
+      }),
+    )
+    settings.rewind.releaseDate = '12-08'
+    settings.rewind.releaseTime = '20:00'
+
+    await passOverReleasedRewind(settings, new Date(2026, 11, 8, 15))
+
+    expect(savedState().handledYear).toBe(2026)
   })
 })

@@ -13,7 +13,7 @@ import {
   RewindStoryId,
 } from '@/utils/constants'
 import getSettings from '@/utils/getSettings'
-import { FIRST_YEAR, isReleaseDate } from '@/utils/rewindPeriod'
+import { FIRST_YEAR, isReleaseDate, isReleaseTime } from '@/utils/rewindPeriod'
 import { passOverReleasedRewind } from '@/utils/rewindRelease'
 import { isReleaseEmailOn } from '@/utils/rewindReleaseSchedule'
 import { isCalendarDate } from '@/utils/timeZone'
@@ -50,6 +50,12 @@ export default async function saveRewindSettings(
       releaseDate: z
         .string()
         .refine(isReleaseDate, { message: t('releaseDateError') })
+        .optional(),
+      releaseTime: z
+        .string()
+        .refine((value) => !value || isReleaseTime(value), {
+          message: t('releaseTimeError'),
+        })
         .optional(),
       year: z
         .number()
@@ -113,6 +119,7 @@ export default async function saveRewindSettings(
     // The picker's date has a year, which the release date leaves out
     if (data.period === 'calendarYear') {
       data.releaseDate = String(formData.get('releaseDate')).slice(5)
+      data.releaseTime = String(formData.get('releaseTime') ?? '')
     }
 
     if (data.period === 'specificYear') {
@@ -131,7 +138,8 @@ export default async function saveRewindSettings(
     state.status === 'success' &&
     isReleaseEmailOn({ rewind: updated }) &&
     (!isReleaseEmailOn({ rewind: saved }) ||
-      saved.releaseDate !== updated.releaseDate)
+      saved.releaseDate !== updated.releaseDate ||
+      saved.releaseTime !== updated.releaseTime)
   ) {
     await passOverReleasedRewind({ rewind: updated }).catch((error) => {
       console.error('[REWIND EMAILS] - Unable to save the release!', error)

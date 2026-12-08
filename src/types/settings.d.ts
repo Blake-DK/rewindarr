@@ -120,6 +120,9 @@ export type RewindSettings = {
   // MM-DD, when each calendar year's edition comes out. A date before July is
   // in the year after.
   releaseDate: string
+  // HH:MM, when on the release day it comes out, in the server's time zone,
+  // for everyone at once. Empty for each viewer's midnight.
+  releaseTime?: string
   // Emails every user with an address an invite on the release day, apart
   // from the ones in the email settings' inviteUnsubscribed
   isReleaseEmailActive: boolean
