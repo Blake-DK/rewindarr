@@ -103,7 +103,7 @@ type Props = {
 
 export default async function RootLayout({ children }: Props) {
   const settings = getSettings()
-  const version = await getVersion({ wait: false })
+  const version = getVersion()
   const locale = await getLocale()
   const missingSetting = checkRequiredSettings(settings)
   const session = await getAppSession()

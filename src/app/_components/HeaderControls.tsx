@@ -2,11 +2,7 @@
 
 import { Version } from '@/types'
 import { SETTINGS_HREF } from '@/utils/constants'
-import {
-  ArrowPathIcon,
-  Cog6ToothIcon,
-  XMarkIcon,
-} from '@heroicons/react/24/outline'
+import { Cog6ToothIcon, XMarkIcon } from '@heroicons/react/24/outline'
 import clsx from 'clsx'
 import { useSession } from 'next-auth/react'
 import { useTranslations } from 'next-intl'
@@ -23,8 +19,6 @@ type AppInfo = {
 export const AppInfoContext = createContext<AppInfo>({
   missingSetting: null,
   version: {
-    hasUpdate: false,
-    latestVersion: '',
     currentVersion: '',
     channel: 'stable',
   },
@@ -49,7 +43,7 @@ function getSettingsReturn() {
 }
 
 export default function HeaderControls({ className }: Props) {
-  const { missingSetting, version } = useContext(AppInfoContext)
+  const { missingSetting } = useContext(AppInfoContext)
   const pathname = usePathname()
   const { data: session, status } = useSession()
   const t = useTranslations('AppProvider')
@@ -67,17 +61,6 @@ export default function HeaderControls({ className }: Props) {
 
   return (
     <div className={clsx('icon-button-group', className)}>
-      {version.hasUpdate && isAdmin && (
-        <a
-          href='https://github.com/RaunoT/rewindarr/releases'
-          aria-label={t('updateAvailable')}
-          target='_blank'
-          rel='noopener noreferrer'
-          className='icon-button'
-        >
-          <ArrowPathIcon className='size-5' />
-        </a>
-      )}
       {!missingSetting && isAdmin && (
         <Link
           href={isSettings ? settingsReturn : SETTINGS_HREF}
