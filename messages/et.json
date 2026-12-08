@@ -504,6 +504,14 @@
   "UserSelect": {
     "label": "Vali kasutaja"
   },
+  "ViewAs": {
+    "menuItem": "Vaata kui…",
+    "title": "Vaata kui",
+    "description": "Näed rakendust nii, nagu see kasutaja seda näeb, kuni lõpetad. Midagi, mida avad, ei märgita tema jaoks nähtuks.",
+    "error": "Kasutajaid ei õnnestunud laadida. Proovi hiljem uuesti.",
+    "banner": "Vaatad kui {name}",
+    "stop": "Lõpeta"
+  },
   "YearSelect": {
     "label": "Vali aasta"
   },

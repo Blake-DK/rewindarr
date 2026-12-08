@@ -1,5 +1,5 @@
 import HistoryReading from '@/components/HistoryReading'
-import { authOptions } from '@/lib/auth'
+import { getAppSession } from '@/lib/viewAs'
 import { DashboardSearchParams } from '@/types/dashboard'
 import { Settings } from '@/types/settings'
 import {
@@ -19,7 +19,6 @@ import {
   getUsersCount,
 } from '@/utils/statsSource'
 import { Metadata } from 'next'
-import { getServerSession } from 'next-auth'
 import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
@@ -55,7 +54,7 @@ async function DashboardUsersContent({
   limit: number
 }) {
   const settings = getSettings()
-  const session = await getServerSession(authOptions)
+  const session = await getAppSession()
 
   if (
     !isUsersPageVisible(settings, session) ||
@@ -112,7 +111,7 @@ type Props = {
 export default async function DashboardUsersPage({ searchParams }: Props) {
   const { period, limit } = await searchParams
   const fullSettings = getSettings()
-  const session = await getServerSession(authOptions)
+  const session = await getAppSession()
 
   // Before the toolbar and loader, so a viewer it's hidden from gets nothing
   if (

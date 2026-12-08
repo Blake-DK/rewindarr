@@ -1,5 +1,5 @@
 import HistoryReading from '@/components/HistoryReading'
-import { authOptions } from '@/lib/auth'
+import { getAppSession } from '@/lib/viewAs'
 import { DashboardSearchParams } from '@/types/dashboard'
 import { PublicSettings, Settings } from '@/types/settings'
 import {
@@ -19,7 +19,7 @@ import {
   getStatsSource,
 } from '@/utils/statsSource'
 import { Metadata } from 'next'
-import { getServerSession, Session } from 'next-auth'
+import { Session } from 'next-auth'
 import { getTranslations } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
@@ -63,7 +63,7 @@ async function DashboardCollectionsContent({
   limit: number
 }) {
   const settings = getSettings()
-  const session = await getServerSession(authOptions)
+  const session = await getAppSession()
   const collectionSettings = toCollectionSettings(settings)
 
   if (!isCollectionsViewer(settings, session)) {
@@ -128,7 +128,7 @@ export default async function DashboardCollectionsPage({
 }: Props) {
   const { period, limit } = await searchParams
   const fullSettings = getSettings()
-  const session = await getServerSession(authOptions)
+  const session = await getAppSession()
 
   // Before the toolbar and loader, so a viewer it's hidden from gets nothing
   if (

@@ -1,7 +1,7 @@
 'use server'
 
 import { TitleDetailsData } from '@/components/MediaItem/TitleDetails'
-import { authOptions } from '@/lib/auth'
+import { getAppSession } from '@/lib/viewAs'
 import { ItemRow } from '@/types/statsSource'
 import { LinkedItem } from '@/utils/externalLinks'
 import fetchTmdb from '@/utils/fetchTmdb'
@@ -11,7 +11,6 @@ import getMediaAdditionalData, {
 } from '@/utils/getMediaAdditionalData'
 import getSettings from '@/utils/getSettings'
 import { canViewFeature, getViewer } from '@/utils/helpers'
-import { getServerSession } from 'next-auth'
 
 // With the IDs for the title's links, like a dashboard item's
 export type MediaDetails = TitleDetailsData &
@@ -90,7 +89,7 @@ export default async function getMediaDetails({
   }
 
   const settings = getSettings()
-  const viewer = await getServerSession(authOptions)
+  const viewer = await getAppSession()
 
   if (!canViewFeature(settings, 'activity', getViewer(viewer))) {
     return null

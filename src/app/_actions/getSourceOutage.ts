@@ -1,13 +1,12 @@
 'use server'
 
-import { authOptions } from '@/lib/auth'
+import { getAppSession } from '@/lib/viewAs'
 import getSettings from '@/utils/getSettings'
 import { checkRequiredSettings } from '@/utils/helpers'
 import {
   getSourceOutage as fetchSourceOutage,
   SourceOutage,
 } from '@/utils/statsSource'
-import { getServerSession } from 'next-auth'
 
 // Null for anyone who can't browse the stats
 export default async function getSourceOutage(): Promise<SourceOutage | null> {
@@ -17,7 +16,7 @@ export default async function getSourceOutage(): Promise<SourceOutage | null> {
     return null
   }
 
-  const session = await getServerSession(authOptions)
+  const session = await getAppSession()
 
   if (!session && !settings.general.isOutsideAccess) {
     return null

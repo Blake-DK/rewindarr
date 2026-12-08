@@ -504,6 +504,14 @@
   "UserSelect": {
     "label": "Sélectionner l'utilisateur"
   },
+  "ViewAs": {
+    "menuItem": "Voir en tant que…",
+    "title": "Voir en tant que",
+    "description": "Voyez l'application comme cet utilisateur la voit, jusqu'à ce que vous arrêtiez. Rien de ce que vous ouvrez n'est marqué comme vu pour lui.",
+    "error": "Impossible de charger les utilisateurs. Réessayez plus tard.",
+    "banner": "Vous voyez en tant que {name}",
+    "stop": "Arrêter"
+  },
   "YearSelect": {
     "label": "Sélectionner l'année"
   },

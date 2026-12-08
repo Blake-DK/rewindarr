@@ -504,6 +504,14 @@
   "UserSelect": {
     "label": "Seleccionar usuario"
   },
+  "ViewAs": {
+    "menuItem": "Ver como…",
+    "title": "Ver como",
+    "description": "Mira la aplicación como la ve este usuario, hasta que pares. Nada de lo que abras se marca como visto para él.",
+    "error": "No se pudieron cargar los usuarios. Inténtalo más tarde.",
+    "banner": "Viendo como {name}",
+    "stop": "Parar"
+  },
   "YearSelect": {
     "label": "Seleccionar año"
   },

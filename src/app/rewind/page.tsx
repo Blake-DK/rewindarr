@@ -1,5 +1,5 @@
 import HistoryReading from '@/components/HistoryReading'
-import { authOptions } from '@/lib/auth'
+import { getAppSession } from '@/lib/viewAs'
 import {
   RewindPeriod,
   RewindTotals,
@@ -90,7 +90,6 @@ import { getTitleMoments, getTopHeadlines } from '@/utils/titleMoments'
 import { getYearOverYear } from '@/utils/yearOverYear'
 import { sumBy } from 'lodash'
 import { Metadata } from 'next'
-import { getServerSession } from 'next-auth'
 import { getLocale, getTranslations } from 'next-intl/server'
 import { cookies } from 'next/headers'
 import { notFound, redirect } from 'next/navigation'
@@ -127,7 +126,7 @@ async function RewindContent({
   ownHrefs,
   unseenEdition,
 }: ContentProps) {
-  const session = await getServerSession(authOptions)
+  const session = await getAppSession()
   const settings = getSettings()
   // A user's shared link opens their Rewind for anyone, signed in or not,
   // unless the links ask to sign in
@@ -687,7 +686,7 @@ type Props = {
 
 export default async function RewindPage({ searchParams }: Props) {
   const { userId, key, year, view } = await searchParams
-  const session = await getServerSession(authOptions)
+  const session = await getAppSession()
   // Not a shared link or another user's, which always play
   const isOwn = !!session && !key && !userId
   const edition = isOwn

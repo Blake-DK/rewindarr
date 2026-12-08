@@ -504,6 +504,14 @@
   "UserSelect": {
     "label": "Benutzer Auswählen"
   },
+  "ViewAs": {
+    "menuItem": "Ansehen als…",
+    "title": "Ansehen als",
+    "description": "Sieh die App so, wie dieser Benutzer sie sieht, bis du aufhörst. Nichts, was du öffnest, wird für ihn als gesehen markiert.",
+    "error": "Die Benutzer konnten nicht geladen werden. Versuche es später erneut.",
+    "banner": "Ansicht als {name}",
+    "stop": "Beenden"
+  },
   "YearSelect": {
     "label": "Jahr auswählen"
   },

@@ -504,6 +504,14 @@
   "UserSelect": {
     "label": "Wybierz użytkownika"
   },
+  "ViewAs": {
+    "menuItem": "Wyświetl jako…",
+    "title": "Wyświetl jako",
+    "description": "Zobacz aplikację tak, jak widzi ją ten użytkownik, dopóki nie przestaniesz. Nic, co otworzysz, nie zostanie dla niego oznaczone jako obejrzane.",
+    "error": "Nie udało się wczytać użytkowników. Spróbuj ponownie później.",
+    "banner": "Wyświetlasz jako {name}",
+    "stop": "Zakończ"
+  },
   "YearSelect": {
     "label": "Wybierz rok"
   },

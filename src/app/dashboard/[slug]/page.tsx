@@ -1,5 +1,5 @@
 import HistoryReading from '@/components/HistoryReading'
-import { authOptions } from '@/lib/auth'
+import { getAppSession } from '@/lib/viewAs'
 import { DashboardSearchParams } from '@/types/dashboard'
 import {
   getItems,
@@ -27,7 +27,6 @@ import {
   getMediaServer,
 } from '@/utils/statsSource'
 import { Metadata } from 'next'
-import { getServerSession } from 'next-auth'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import Dashboard from '../_components/Dashboard'
@@ -43,7 +42,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params
   const settings = getSettings()
-  const session = await getServerSession(authOptions)
+  const session = await getAppSession()
 
   if (!canViewFeature(settings, 'dashboard', getViewer(session))) {
     return {}
@@ -82,7 +81,7 @@ async function DashboardContent({
     return notFound()
   }
 
-  const session = await getServerSession(authOptions)
+  const session = await getAppSession()
 
   if (!canViewFeature(settings, 'dashboard', getViewer(session))) {
     return notFound()
@@ -158,7 +157,7 @@ export default async function DashboardPage({ searchParams, params }: Props) {
   const { period, personal, sortBy, limit } = await searchParams
   const { slug } = await params
   const settings = getSettings()
-  const session = await getServerSession(authOptions)
+  const session = await getAppSession()
 
   if (!canViewFeature(settings, 'dashboard', getViewer(session))) {
     return notFound()

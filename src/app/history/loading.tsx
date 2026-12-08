@@ -1,12 +1,11 @@
 import CardWrapper from '@/app/_components/CardWrapper'
 import { TotalsSkeleton, TotalSkeleton } from '@/components/Totals'
-import { authOptions } from '@/lib/auth'
+import { getAppSession } from '@/lib/viewAs'
 import { HISTORY_PAGE_SIZE_COOKIE_NAME } from '@/utils/constants'
 import { parsePageSize } from '@/utils/getHistory'
 import getSettings from '@/utils/getSettings'
 import { getOwnOnlyUserId } from '@/utils/helpers'
 import { isSeerrActive } from '@/utils/historyRequests'
-import { getServerSession } from 'next-auth'
 import { getTranslations } from 'next-intl/server'
 import { cookies } from 'next/headers'
 import HistorySkeleton from './_components/HistorySkeleton'
@@ -15,7 +14,7 @@ import HistorySkeleton from './_components/HistorySkeleton'
 export default async function Loading() {
   const settings = getSettings()
   const [session, cookieStore, t] = await Promise.all([
-    getServerSession(authOptions),
+    getAppSession(),
     cookies(),
     getTranslations(),
   ])

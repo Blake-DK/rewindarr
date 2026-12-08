@@ -504,6 +504,14 @@
   "UserSelect": {
     "label": "Seleziona l'utente"
   },
+  "ViewAs": {
+    "menuItem": "Visualizza come…",
+    "title": "Visualizza come",
+    "description": "Vedi l'app come la vede questo utente, finché non smetti. Niente di ciò che apri viene segnato come visto per lui.",
+    "error": "Impossibile caricare gli utenti. Riprova più tardi.",
+    "banner": "Stai visualizzando come {name}",
+    "stop": "Interrompi"
+  },
   "YearSelect": {
     "label": "Seleziona l'anno"
   },

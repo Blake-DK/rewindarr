@@ -9,6 +9,7 @@ import {
   ArrowRightStartOnRectangleIcon,
   CheckIcon,
   ChevronUpDownIcon,
+  EyeIcon,
 } from '@heroicons/react/24/outline'
 import clsx from 'clsx'
 import {
@@ -24,7 +25,7 @@ import {
 } from 'country-flag-icons/react/1x1'
 import { useSession } from 'next-auth/react'
 import { useLocale, useTranslations } from 'next-intl'
-import { startTransition } from 'react'
+import { startTransition, useState } from 'react'
 import {
   Button,
   Header,
@@ -36,6 +37,7 @@ import {
   Separator,
 } from 'react-aria-components'
 import signOutInPlace from './signOutInPlace'
+import { ViewAsDialog } from './ViewAs'
 
 type Props = {
   // An avatar-only button, for the header on small screens
@@ -67,6 +69,7 @@ export default function AccountMenu({ isCompact }: Props) {
   const locale = useLocale()
   const t = useTranslations()
   const user = status === 'authenticated' ? session?.user : undefined
+  const [isViewAsOpen, setIsViewAsOpen] = useState(false)
 
   function changeLocale(code: Locale) {
     startTransition(() => {
@@ -75,84 +78,98 @@ export default function AccountMenu({ isCompact }: Props) {
   }
 
   return (
-    <MenuTrigger>
-      <Button
-        className={isCompact ? 'icon-button' : 'sidebar-link w-full'}
-        aria-label={
-          isCompact ? user?.name || t('LocaleSelect.label') : undefined
-        }
-      >
-        {user ? (
-          <span className='relative size-7 shrink-0 overflow-hidden rounded-full ring-1 ring-white/15'>
-            <Avatar src={user.image} name={user.name ?? ''} sizes='4rem' />
-          </span>
-        ) : (
-          <LocaleFlag code={locale} />
-        )}
-        {!isCompact && (
-          <>
-            <span className='min-w-0 flex-1 truncate text-left'>
-              {user ? user.name : getLocaleName(locale)}
+    <>
+      <MenuTrigger>
+        <Button
+          className={isCompact ? 'icon-button' : 'sidebar-link w-full'}
+          aria-label={
+            isCompact ? user?.name || t('LocaleSelect.label') : undefined
+          }
+        >
+          {user ? (
+            <span className='relative size-7 shrink-0 overflow-hidden rounded-full ring-1 ring-white/15'>
+              <Avatar src={user.image} name={user.name ?? ''} sizes='4rem' />
             </span>
-            <ChevronUpDownIcon className='size-4!' />
-          </>
-        )}
-      </Button>
-      <Popover
-        placement={isCompact ? 'bottom end' : 'top start'}
-        offset={8}
-        className={clsx(
-          'glass-sheet menu',
-          isCompact ? 'w-56' : 'w-(--trigger-width)',
-        )}
-      >
-        <Menu className='outline-none'>
-          <MenuSection
-            selectionMode='single'
-            selectedKeys={[locale]}
-            disallowEmptySelection
-            onSelectionChange={(keys) => {
-              const [code] = [...keys]
-
-              if (code) {
-                changeLocale(code as Locale)
-              }
-            }}
-          >
-            <Header className='px-3 pt-1.5 pb-1 text-xs font-semibold text-neutral-400'>
-              {t('LocaleSelect.label')}
-            </Header>
-            {LOCALES.map((code) => (
-              <MenuItem
-                key={code}
-                id={code}
-                textValue={getLocaleName(code)}
-                className='menu-item'
-              >
-                {({ isSelected }) => (
-                  <>
-                    <LocaleFlag code={code} />
-                    <span lang={code}>{getLocaleName(code)}</span>
-                    {isSelected && <CheckIcon className='ml-auto size-4!' />}
-                  </>
-                )}
-              </MenuItem>
-            ))}
-          </MenuSection>
-          {user && (
+          ) : (
+            <LocaleFlag code={locale} />
+          )}
+          {!isCompact && (
             <>
-              <Separator className='mx-2 my-1 h-px border-0 bg-white/10' />
-              <MenuItem
-                onAction={() => guardLeave(signOutInPlace)}
-                className='menu-item'
-              >
-                <ArrowRightStartOnRectangleIcon />
-                {t('Home.signOut')}
-              </MenuItem>
+              <span className='min-w-0 flex-1 truncate text-left'>
+                {user ? user.name : getLocaleName(locale)}
+              </span>
+              <ChevronUpDownIcon className='size-4!' />
             </>
           )}
-        </Menu>
-      </Popover>
-    </MenuTrigger>
+        </Button>
+        <Popover
+          placement={isCompact ? 'bottom end' : 'top start'}
+          offset={8}
+          className={clsx(
+            'glass-sheet menu',
+            isCompact ? 'w-56' : 'w-(--trigger-width)',
+          )}
+        >
+          <Menu className='outline-none'>
+            <MenuSection
+              selectionMode='single'
+              selectedKeys={[locale]}
+              disallowEmptySelection
+              onSelectionChange={(keys) => {
+                const [code] = [...keys]
+
+                if (code) {
+                  changeLocale(code as Locale)
+                }
+              }}
+            >
+              <Header className='px-3 pt-1.5 pb-1 text-xs font-semibold text-neutral-400'>
+                {t('LocaleSelect.label')}
+              </Header>
+              {LOCALES.map((code) => (
+                <MenuItem
+                  key={code}
+                  id={code}
+                  textValue={getLocaleName(code)}
+                  className='menu-item'
+                >
+                  {({ isSelected }) => (
+                    <>
+                      <LocaleFlag code={code} />
+                      <span lang={code}>{getLocaleName(code)}</span>
+                      {isSelected && <CheckIcon className='ml-auto size-4!' />}
+                    </>
+                  )}
+                </MenuItem>
+              ))}
+            </MenuSection>
+            {user && (
+              <>
+                <Separator className='mx-2 my-1 h-px border-0 bg-white/10' />
+                {/* While viewing as someone, the session is theirs, who is never
+                  an admin, so this only shows for the admin's own */}
+                {user.isAdmin && (
+                  <MenuItem
+                    onAction={() => setIsViewAsOpen(true)}
+                    className='menu-item'
+                  >
+                    <EyeIcon />
+                    {t('ViewAs.menuItem')}
+                  </MenuItem>
+                )}
+                <MenuItem
+                  onAction={() => guardLeave(signOutInPlace)}
+                  className='menu-item'
+                >
+                  <ArrowRightStartOnRectangleIcon />
+                  {t('Home.signOut')}
+                </MenuItem>
+              </>
+            )}
+          </Menu>
+        </Popover>
+      </MenuTrigger>
+      <ViewAsDialog isOpen={isViewAsOpen} onOpenChange={setIsViewAsOpen} />
+    </>
   )
 }

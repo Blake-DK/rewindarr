@@ -1,4 +1,4 @@
-import { authOptions } from '@/lib/auth'
+import { getAppSession } from '@/lib/viewAs'
 import { Settings } from '@/types/settings'
 import {
   Activity,
@@ -13,7 +13,6 @@ import {
 } from '@/types/statsSource'
 import { TautulliHistoryRow, TautulliMetadata } from '@/types/tautulli'
 import { pick } from 'lodash'
-import { getServerSession } from 'next-auth'
 import { cache } from 'react'
 import fetchTautulli, { TautulliResponse } from './fetchTautulli'
 import {
@@ -238,7 +237,7 @@ async function filterBySharedLibraries(
     return libraries
   }
 
-  const userId = ofUserId ?? (await getServerSession(authOptions))?.user.id
+  const userId = ofUserId ?? (await getAppSession())?.user.id
 
   if (!userId) {
     console.error('[TAUTULLI] - No user ID found!')
