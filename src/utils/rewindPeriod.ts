@@ -82,19 +82,52 @@ export function getReleaseDay(year: number, releaseDate: string): CalendarDate {
   )
 }
 
+// Whether an HH:MM release time is a time of day
+export function isReleaseTime(value: string): boolean {
+  return /^([01]\d|2[0-3]):[0-5]\d$/.test(value)
+}
+
+// When a year's edition comes out with a release time: at that time on the
+// release day, in the server's time zone, for everyone at once. Null without
+// one, when it comes out at each viewer's midnight.
+export function getReleaseMoment(
+  year: number,
+  {
+    releaseDate,
+    releaseTime,
+  }: Pick<Settings['rewind'], 'releaseDate' | 'releaseTime'>,
+): Date | null {
+  if (!releaseTime || !isReleaseTime(releaseTime)) {
+    return null
+  }
+
+  const day = getReleaseDay(year, releaseDate)
+  const [hour, minute] = releaseTime.split(':').map(Number)
+
+  return new Date(day.year, day.month - 1, day.day, hour, minute)
+}
+
 // The newest edition that's out, which stays the latest until the next one
-// comes out. Dates are the viewer's, in their timezone, or the server's
-// without one.
+// comes out. Without a release time, dates are the viewer's, in their
+// timezone, or the server's without one.
 export function getLatestEditionYear(
   settings: RewindSettings,
   timeZone?: string,
   now: Date = new Date(),
 ): number {
   const today = getToday(timeZone, now)
+  const isOut = (year: number) => {
+    const moment = getReleaseMoment(year, settings.rewind)
 
-  let year = today.year
+    return moment
+      ? moment <= now
+      : getReleaseDay(year, settings.rewind.releaseDate).compare(today) <= 0
+  }
 
-  while (getReleaseDay(year, settings.rewind.releaseDate).compare(today) > 0) {
+  // The year after's can come out first in another time zone
+  let year = today.year + 1
+
+  while (!isOut(year)) {
     year--
   }
 

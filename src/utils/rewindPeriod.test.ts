@@ -10,6 +10,7 @@ import {
   getLatestEditionYear,
   getNewEditionYear,
   getPreviousEdition,
+  getReleaseMoment,
   getRewindPeriod,
   getRewindPeriodType,
   isEditionOngoing,
@@ -91,6 +92,37 @@ describe('isReleaseDate', () => {
     for (const value of ['02-29', '04-31', '13-01', '00-10', '12-00', '1-1']) {
       expect(isReleaseDate(value)).toBe(false)
     }
+  })
+})
+
+describe('getLatestEditionYear with a release time', () => {
+  const settings = rewindSettings('calendarYear', { releaseDate: '12-08' })
+
+  settings.rewind.releaseTime = '20:00'
+
+  it('comes out at that time on the server, for every viewer', () => {
+    const before = new Date(2026, 11, 8, 19, 59)
+    const after = new Date(2026, 11, 8, 20, 0)
+
+    expect(getLatestEditionYear(settings, 'UTC', before)).toBe(2025)
+    expect(getLatestEditionYear(settings, TALLINN, before)).toBe(2025)
+    expect(getLatestEditionYear(settings, 'UTC', after)).toBe(2026)
+    expect(getLatestEditionYear(settings, TALLINN, after)).toBe(2026)
+  })
+
+  it('is the release day at that time', () => {
+    expect(getReleaseMoment(2026, settings.rewind)).toEqual(
+      new Date(2026, 11, 8, 20, 0),
+    )
+  })
+
+  it('goes by the day alone without a valid time', () => {
+    expect(
+      getReleaseMoment(2026, { releaseDate: '12-08', releaseTime: '' }),
+    ).toBeNull()
+    expect(
+      getReleaseMoment(2026, { releaseDate: '12-08', releaseTime: '25:00' }),
+    ).toBeNull()
   })
 })
 

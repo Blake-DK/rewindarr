@@ -2,20 +2,27 @@ import { Settings } from '@/types/settings'
 import {
   getLatestEditionYear,
   getReleaseDay,
+  getReleaseMoment,
   getRewindPeriodType,
 } from './rewindPeriod'
 
-// On the release day, in the server's time. Rewind is out from midnight, but
-// an email then would wake people.
+// On the release day, in the server's time, without a release time. Rewind is
+// out from midnight, but an email then would wake people.
 export const RELEASE_EMAIL_HOUR = 9
 
 export type ReleaseSettings = Pick<Settings, 'rewind'>
 
-// When a year's invites go out
+// When a year's invites go out: as it comes out with a release time
 export function getReleaseEmailTime(
   settings: ReleaseSettings,
   year: number,
 ): Date {
+  const moment = getReleaseMoment(year, settings.rewind)
+
+  if (moment) {
+    return moment
+  }
+
   const day = getReleaseDay(year, settings.rewind.releaseDate)
 
   return new Date(day.year, day.month - 1, day.day, RELEASE_EMAIL_HOUR)

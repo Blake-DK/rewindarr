@@ -118,6 +118,7 @@ export const DEFAULT_SETTINGS: Settings = {
     autoplaySpeed: 'normal',
     period: 'calendarYear',
     releaseDate: '12-01',
+    releaseTime: '',
     isReleaseEmailActive: false,
     startDate: '',
     shareVersion: 0,

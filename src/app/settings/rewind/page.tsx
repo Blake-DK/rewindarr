@@ -60,6 +60,7 @@ export default async function RewindSettingsPage() {
     <RewindSettingsForm
       settings={toPublicSettings(settings)}
       currentYear={currentYear}
+      serverTimeZone={Intl.DateTimeFormat().resolvedOptions().timeZone}
       // Not waited for, so the form shows while they're read
       shareUsers={canShare ? getShareUsers() : undefined}
     />

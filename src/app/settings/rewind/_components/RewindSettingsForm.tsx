@@ -48,6 +48,8 @@ import RewindShareLinks, { ShareUser } from './RewindShareLinks'
 type Props = {
   settings: PublicSettings
   currentYear: number
+  // Where a release time is read in
+  serverTimeZone: string
   // Each user's shared link, while users can see their own Rewind
   shareUsers?: Promise<ShareUser[] | null>
 }
@@ -113,6 +115,7 @@ const USER: Viewer = { isLoggedIn: true, isAdmin: false }
 export default function RewindSettingsForm({
   settings,
   currentYear,
+  serverTimeZone,
   shareUsers,
 }: Props) {
   const [isActive, setIsActive] = useState<boolean>(settings.rewind.isActive)
@@ -343,6 +346,23 @@ export default function RewindSettingsForm({
                 defaultValue={rewindSettings.releaseDate}
                 year={currentYear}
               />
+            )}
+            {period === 'calendarYear' && (
+              <label className='input-wrapper'>
+                <input
+                  key={`release-time-${rewindSettings.releaseTime}`}
+                  type='time'
+                  className='input'
+                  name='releaseTime'
+                  defaultValue={rewindSettings.releaseTime}
+                />
+                <span className='label'>
+                  <span className='label-wrapper'>{t('releaseTime')}</span>
+                  <small>
+                    {t('releaseTimeDescription', { zone: serverTimeZone })}
+                  </small>
+                </span>
+              </label>
             )}
             {period === 'specificYear' && (
               <label className='input-wrapper'>
