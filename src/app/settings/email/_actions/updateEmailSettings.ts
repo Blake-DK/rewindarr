@@ -126,9 +126,16 @@ async function validateAndSave(
       message: t('fromAddressError'),
     }),
     fromName: z.string(),
+    replyTo: z
+      .string()
+      .refine((value) => !value || isEmailAddress(value), {
+        message: t('replyToError'),
+      })
+      .optional(),
     appUrl: z.string().refine((value) => !value || isWebUrl(value), {
       message: t('appUrlError'),
     }),
+    rewindSubject: z.string().max(200).optional(),
     locale: z.enum(LOCALES as [string, ...string[]]),
     addresses: z
       .record(

@@ -242,6 +242,20 @@ export default function EmailSettingsForm({
             <span className='label-wrapper'>{t('fromName')}</span>
           </span>
         </label>
+        <label className='input-wrapper'>
+          <input
+            key={`reply-to-${emailSettings.replyTo}`}
+            type='email'
+            className='input'
+            name='replyTo'
+            placeholder='you@example.com'
+            defaultValue={emailSettings.replyTo}
+          />
+          <span className='label'>
+            <span className='label-wrapper'>{t('replyTo')}</span>
+            <small>{t('replyToDescription')}</small>
+          </span>
+        </label>
         <EmailTest defaultAddress={adminAddress} />
       </section>
       <section className='group-settings group'>
@@ -277,6 +291,30 @@ export default function EmailSettingsForm({
           </span>
           <span className='label'>
             <span className='label-wrapper'>{t('language')}</span>
+          </span>
+        </label>
+        <label className='input-wrapper'>
+          <input
+            key={`rewind-subject-${emailSettings.rewindSubject}`}
+            type='text'
+            className='input'
+            name='rewindSubject'
+            maxLength={200}
+            placeholder={t('rewindSubjectPlaceholder', {
+              year: '{year}',
+              server: '{server}',
+            })}
+            defaultValue={emailSettings.rewindSubject}
+          />
+          <span className='label'>
+            <span className='label-wrapper'>{t('rewindSubject')}</span>
+            <small>
+              {t('rewindSubjectDescription', {
+                year: '{year}',
+                server: '{server}',
+                name: '{name}',
+              })}
+            </small>
           </span>
         </label>
       </section>

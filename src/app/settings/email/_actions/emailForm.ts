@@ -38,6 +38,7 @@ export function readMailServerForm(formData: FormData): MailServer {
     smtpPassword: String(formData.get('smtpPassword') ?? ''),
     fromAddress: readText(formData, 'fromAddress'),
     fromName: readText(formData, 'fromName'),
+    replyTo: readText(formData, 'replyTo'),
   }
 }
 
@@ -83,6 +84,7 @@ export function readEmailForm(
   const data: Partial<EmailSettings> = {
     ...readMailServerForm(formData),
     appUrl: normalizeUrl(readText(formData, 'appUrl')),
+    rewindSubject: readText(formData, 'rewindSubject'),
     locale: readText(formData, 'locale'),
     isNewsletterActive,
     complete: true,

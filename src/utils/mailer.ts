@@ -12,6 +12,7 @@ export type MailServer = Pick<
   | 'smtpPassword'
   | 'fromAddress'
   | 'fromName'
+  | 'replyTo'
 >
 
 export type OutgoingEmail = {
@@ -123,7 +124,11 @@ export async function sendEmails(
   try {
     for (const email of emails) {
       try {
-        await transport.sendMail({ from, ...email })
+        await transport.sendMail({
+          from,
+          ...(server.replyTo?.trim() && { replyTo: server.replyTo.trim() }),
+          ...email,
+        })
         results.push({ status: 'sent' })
       } catch (error) {
         console.error(`[EMAIL] - Unable to send an email!`, error)
