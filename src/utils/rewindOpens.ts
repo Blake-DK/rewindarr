@@ -45,17 +45,21 @@ export function readRewindOpens(): RewindOpens {
 
     // Anything else in it is left out rather than trusted
     return Object.fromEntries(
-      Object.entries(data).flatMap(([userId, editions]) =>
-        typeof editions === 'object' && editions !== null
-          ? [
-              [
-                userId,
-                Object.fromEntries(
-                  Object.entries(editions).filter(([, open]) => isOpen(open)),
-                ),
-              ],
-            ]
-          : [],
+      Object.entries(data).flatMap(
+        ([userId, editions]): [string, Record<string, RewindOpen>][] =>
+          typeof editions === 'object' && editions !== null
+            ? [
+                [
+                  userId,
+                  Object.fromEntries(
+                    Object.entries(editions).filter(
+                      (entry): entry is [string, RewindOpen] =>
+                        isOpen(entry[1]),
+                    ),
+                  ),
+                ],
+              ]
+            : [],
       ),
     )
   } catch (error) {
