@@ -716,7 +716,10 @@
     "TasteMatch": {
       "closest": "На {serverName} найближчі до ваших смаки має <user>{userValue}</user>",
       "score": "Ваші улюблені жанри збігаються на <score>{scoreValue}</score>",
-      "genres": "Вам обом подобаються <genres>{genresValue}</genres>"
+      "genres": "Вам обом подобаються <genres>{genresValue}</genres>",
+      "shows": "Ви обоє дивилися <shows>{showsValue}</shows>",
+      "moreShows": "{count, plural, one {ще # серіал} few {ще # серіали} many {ще # серіалів} other {ще # серіалу}}",
+      "sharedTime": "Разом це <duration>{durationValue}</duration> за тими самими серіалами"
     },
     "Recommendations": {
       "intro": "Перш ніж піти: кілька речей, які <enjoy>можуть тобі сподобатися</enjoy>, вже чекають на {serverName}",

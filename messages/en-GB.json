@@ -716,7 +716,10 @@
     "TasteMatch": {
       "closest": "Of everyone on {serverName}, <user>{userValue}</user> shares your taste the most",
       "score": "Your genres are a <score>{scoreValue}</score> match",
-      "genres": "You both love <genres>{genresValue}</genres>"
+      "genres": "You both love <genres>{genresValue}</genres>",
+      "shows": "You've both watched <shows>{showsValue}</shows>",
+      "moreShows": "{count, plural, one {# more show} other {# more shows}}",
+      "sharedTime": "Between you, that's <duration>{durationValue}</duration> on the same shows"
     },
     "Recommendations": {
       "intro": "Before you go: a few things <enjoy>you might enjoy</enjoy>, already waiting on {serverName}",

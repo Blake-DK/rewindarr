@@ -1,13 +1,18 @@
 import Avatar from '@/components/Avatar'
 import { RewindStory } from '@/types/rewind'
+import { secondsToTime } from '@/utils/formatting'
 import { getServerName } from '@/utils/mediaServerName'
 import { UserIcon } from '@heroicons/react/24/outline'
 import { useFormatter, useTranslations } from 'next-intl'
 import RewindCat from '../RewindCat'
 import RewindStat from '../RewindStat'
 
+// The rest are counted
+const SHOWN_SHOWS = 3
+
 export default function StoryTasteMatch({ userRewind, settings }: RewindStory) {
   const t = useTranslations('Rewind.TasteMatch')
+  const tRoot = useTranslations()
   const format = useFormatter()
   const match = userRewind.genres.match
 
@@ -16,6 +21,10 @@ export default function StoryTasteMatch({ userRewind, settings }: RewindStory) {
   }
 
   const hasGenres = match.genres.length > 0
+  const shows = match.sharedShows ?? []
+  const shownShows = shows.slice(0, SHOWN_SHOWS)
+  const moreShows = shows.length - shownShows.length
+  const showsStep = hasGenres ? 3 : 2
 
   return (
     <>
@@ -50,6 +59,35 @@ export default function StoryTasteMatch({ userRewind, settings }: RewindStory) {
               genresValue: format.list(match.genres, { type: 'conjunction' }),
               // An icon would end up apart from a list that wraps
               genres: (chunks) => <span className='rewind-cat'>{chunks}</span>,
+            })}
+          </p>
+        </RewindStat>
+      )}
+
+      {shownShows.length > 0 && (
+        <RewindStat step={showsStep} noScale>
+          <p>
+            {t.rich('shows', {
+              showsValue: format.list(
+                moreShows > 0
+                  ? [...shownShows, t('moreShows', { count: moreShows })]
+                  : shownShows,
+                { type: 'conjunction' },
+              ),
+              shows: (chunks) => <span className='rewind-cat'>{chunks}</span>,
+            })}
+          </p>
+        </RewindStat>
+      )}
+
+      {match.sharedDuration > 0 && (
+        <RewindStat step={showsStep + 1}>
+          <p>
+            {t.rich('sharedTime', {
+              durationValue: secondsToTime(match.sharedDuration, tRoot),
+              duration: (chunks) => (
+                <span className='rewind-stat'>{chunks}</span>
+              ),
             })}
           </p>
         </RewindStat>

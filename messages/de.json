@@ -716,7 +716,10 @@
     "TasteMatch": {
       "closest": "Von allen auf {serverName} teilt <user>{userValue}</user> deinen Geschmack am meisten",
       "score": "Eure Genres stimmen zu <score>{scoreValue}</score> überein",
-      "genres": "Ihr beide liebt <genres>{genresValue}</genres>"
+      "genres": "Ihr beide liebt <genres>{genresValue}</genres>",
+      "shows": "Ihr habt beide <shows>{showsValue}</shows> geschaut",
+      "moreShows": "{count, plural, one {# weitere Serie} other {# weitere Serien}}",
+      "sharedTime": "Zusammen sind das <duration>{durationValue}</duration> mit denselben Serien"
     },
     "Recommendations": {
       "intro": "Bevor du gehst: ein paar Dinge, die <enjoy>dir gefallen könnten</enjoy> und schon auf {serverName} warten",
