@@ -4,3 +4,9 @@ allowBuilds:
   esbuild: true
   sharp: true
   unrs-resolver: true
+
+# Blake-DK: patched versions of dev-only transitive dependencies (Dependabot alerts)
+overrides:
+  'minimatch@>=11.0.6 <11.0.10': ^11.0.10
+  'cross-spawn@>=7.0.0 <7.1.1': ^7.1.1
+  'tmp@<0.2.6': ^0.2.6
