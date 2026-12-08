@@ -344,6 +344,8 @@
       },
       "themeMusic": "Sintonías",
       "themeMusicDescription": "Reproduce música de los favoritos del espectador",
+      "backingArtist": "Artista de la música de fondo",
+      "backingArtistDescription": "Con las sintonías activadas, las historias sin música propia reproducen las canciones más populares de este artista, como Hans Zimmer. Déjalo vacío para las bandas sonoras de las películas del espectador.",
       "musicTrack": "Música de fondo",
       "musicTrackDescription": "Hasta {size}",
       "musicFileDetails": "{format} · {size}",

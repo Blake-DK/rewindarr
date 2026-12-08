@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getTopMovieTmdbIds } from './soundtrackPool'
+import { getTopMovieTmdbIds, seededShuffle } from './soundtrackPool'
 
 describe('getTopMovieTmdbIds', () => {
   it('ranks films by the time spent on them, across their plays', () => {
@@ -22,5 +22,38 @@ describe('getTopMovieTmdbIds', () => {
     }))
 
     expect(getTopMovieTmdbIds(plays, 2)).toEqual([3, 2])
+  })
+})
+
+describe('seededShuffle', () => {
+  const list = Array.from({ length: 20 }, (_, i) => i)
+
+  it('gives the same order for the same seed', () => {
+    expect(seededShuffle(list, 'user:2025')).toEqual(
+      seededShuffle(list, 'user:2025'),
+    )
+  })
+
+  it('gives another order for another seed', () => {
+    expect(seededShuffle(list, 'user:2025')).not.toEqual(
+      seededShuffle(list, 'other:2025'),
+    )
+    expect(seededShuffle(list, 'user:2025')).not.toEqual(
+      seededShuffle(list, 'user:2026'),
+    )
+  })
+
+  it('keeps every item once and leaves the list as it was', () => {
+    const before = [...list]
+    const shuffled = seededShuffle(list, 'user:2025')
+
+    expect(shuffled).not.toEqual(list)
+    expect([...shuffled].sort((a, b) => a - b)).toEqual(list)
+    expect(list).toEqual(before)
+  })
+
+  it('handles empty and single lists', () => {
+    expect(seededShuffle([], 'seed')).toEqual([])
+    expect(seededShuffle(['a'], 'seed')).toEqual(['a'])
   })
 })

@@ -344,6 +344,8 @@
       },
       "themeMusic": "Sigle",
       "themeMusicDescription": "Riproduce la musica dei preferiti dello spettatore",
+      "backingArtist": "Artista della musica di sottofondo",
+      "backingArtistDescription": "Con le sigle attive, le storie senza musica propria riproducono i brani più popolari di questo artista, ad esempio Hans Zimmer. Lascia vuoto per le colonne sonore dei film dello spettatore.",
       "musicTrack": "Musica di sottofondo",
       "musicTrackDescription": "Fino a {size}",
       "musicFileDetails": "{format} · {size}",

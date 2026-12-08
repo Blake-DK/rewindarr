@@ -111,6 +111,7 @@ export const DEFAULT_SETTINGS: Settings = {
     isRewindHome: false,
     hiddenStories: [],
     isThemeMusicActive: false,
+    backingArtist: '',
     music: null,
     isSnowActive: true,
     isAutoplayActive: false,

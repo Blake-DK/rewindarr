@@ -1,9 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import {
+  chooseMusic,
   createStoryMusicController,
   fadeTo,
   FADE_DURATION,
+  getNextBacking,
   HANDOFF_TIMEOUT_MS,
+  markPlayed,
   probeSources,
   pickPlayerSlot,
   shouldFadeOut,
@@ -15,6 +18,7 @@ class FakeAudio extends EventTarget {
   loop = false
   preload = ''
   paused = true
+  ended = false
   readyState = 0
   currentTime = 0
   duration = 60
@@ -313,6 +317,7 @@ describe('createStoryMusicController', () => {
     const onFailed = vi.fn()
     const onPlay = vi.fn()
     const onDispose = vi.fn()
+    const onEnded = vi.fn()
     const controller = createStoryMusicController({
       createAudio: () => {
         const audio = new FakeAudio({ readOnlyVolume })
@@ -323,12 +328,74 @@ describe('createStoryMusicController', () => {
       },
       onBlocked,
       onFailed,
+      onEnded,
       onPlay,
       onDispose,
     })
 
-    return { controller, created, onBlocked, onFailed, onPlay, onDispose }
+    return {
+      controller,
+      created,
+      onBlocked,
+      onFailed,
+      onEnded,
+      onPlay,
+      onDispose,
+    }
   }
+
+  it('plays backing tracks once and the others on a loop', () => {
+    const { controller, created } = setup()
+
+    controller.sync('backing', true, false)
+
+    const [slot0, slot1] = created
+
+    expect(slot0.loop).toBe(false)
+
+    controller.sync('theme', true)
+    expect(slot1.loop).toBe(true)
+    controller.dispose()
+  })
+
+  it('reports a backing track that ended and starts it again from the top', () => {
+    const { controller, created, onEnded } = setup()
+
+    controller.sync('a', true, false)
+
+    const [slot0, slot1] = created
+
+    slot0.readyState = 4
+    slot0.currentTime = 30
+    slot0.ended = true
+    slot0.paused = true
+    slot0.emit('ended')
+    expect(onEnded).toHaveBeenCalledWith('a')
+
+    // A playlist of one plays it again
+    const playCalls = slot0.playCalls
+
+    controller.sync('a', true, false)
+    expect(slot0.playCalls).toBe(playCalls + 1)
+
+    // Once it's been swapped out, it doesn't resume from its end
+    slot0.currentTime = 30
+    slot0.paused = true
+    controller.sync('b', true, false)
+    slot1.readyState = 4
+    slot1.emit('canplay')
+    controller.sync('c', true, false)
+    expect(slot0.src).toBe('c')
+    slot1.paused = true
+    controller.sync('a', true, false)
+
+    const again = created.find((slot) => slot.src === 'a') as FakeAudio
+
+    again.readyState = 4
+    again.emit('canplay')
+    expect(again.currentTime).toBe(0)
+    controller.dispose()
+  })
 
   it('explicitly calls play() on a buffering active slot during unlock and ignores stale rejections', async () => {
     const { controller, created, onBlocked } = setup()
@@ -624,5 +691,85 @@ describe('probeSources', () => {
 
     expect(request).toHaveBeenCalledTimes(1)
     expect(onMissing).not.toHaveBeenCalled()
+  })
+})
+
+describe('chooseMusic', () => {
+  it("plays the story's own music before the backing playlist", () => {
+    expect(chooseMusic(['theme'], ['a', 'b'], ['track'], [], [])).toEqual({
+      url: 'theme',
+      isBacking: false,
+    })
+  })
+
+  it('plays the backing playlist when the own music failed or there is none', () => {
+    expect(chooseMusic(['theme'], ['a', 'b'], [], ['theme'], [])).toEqual({
+      url: 'a',
+      isBacking: true,
+    })
+    expect(chooseMusic([], ['a', 'b'], [], [], [])).toEqual({
+      url: 'a',
+      isBacking: true,
+    })
+  })
+
+  it('moves on past backing tracks that ended or failed', () => {
+    expect(chooseMusic([], ['a', 'b', 'c'], [], ['b'], ['a'])).toEqual({
+      url: 'c',
+      isBacking: true,
+    })
+  })
+
+  it('starts the playlist again once every track has ended', () => {
+    expect(chooseMusic([], ['a', 'b'], [], [], ['a', 'b'])).toEqual({
+      url: 'a',
+      isBacking: true,
+    })
+  })
+
+  it('plays the fallback when nothing else can', () => {
+    expect(
+      chooseMusic(['theme'], ['a'], ['track'], ['theme', 'a'], []),
+    ).toEqual({ url: 'track', isBacking: false })
+    expect(chooseMusic([], [], [], [], [])).toEqual({
+      url: null,
+      isBacking: false,
+    })
+  })
+})
+
+describe('markPlayed', () => {
+  it('adds the track that ended', () => {
+    expect(markPlayed([], 'a', ['a', 'b', 'c'], [])).toEqual(['a'])
+    expect(markPlayed(['a'], 'a', ['a', 'b', 'c'], [])).toEqual(['a'])
+  })
+
+  it('wraps round once every track has ended or failed', () => {
+    expect(markPlayed(['a'], 'b', ['a', 'b', 'c'], ['c'])).toEqual([])
+    expect(markPlayed([], 'a', ['a'], [])).toEqual([])
+  })
+
+  it('advances through the playlist and back to its start', () => {
+    const backing = ['a', 'b', 'c']
+    const order: (string | null)[] = []
+
+    let played: string[] = []
+
+    for (let i = 0; i < 4; i++) {
+      const { url } = chooseMusic([], backing, [], [], played)
+
+      order.push(url)
+      played = markPlayed(played, url as string, backing, [])
+    }
+
+    expect(order).toEqual(['a', 'b', 'c', 'a'])
+  })
+})
+
+describe('getNextBacking', () => {
+  it('lists the tracks still to come after the one playing', () => {
+    expect(getNextBacking(['a', 'b', 'c', 'd'], ['a'], ['c'], 'b')).toEqual([
+      'd',
+    ])
   })
 })

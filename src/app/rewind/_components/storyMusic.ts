@@ -66,27 +66,6 @@ export function getCountdownMusic(places: string[][]): StepMusic[] {
   }))
 }
 
-// The list from one place on, wrapping round, so stories in turn start on
-// different music
-export function rotate<T>(list: readonly T[], start: number): T[] {
-  if (!list.length) {
-    return []
-  }
-
-  const from = start % list.length
-
-  return [...list.slice(from), ...list.slice(0, from)]
-}
-
-// What a story without music of its own plays: the viewer's soundtracks, once
-// they're known, then the admin's own track
-export function getFillerMusic(
-  soundtracks: readonly string[] | undefined,
-  track: string | null,
-): string[] {
-  return [...(soundtracks ?? []), ...(track ? [track] : [])]
-}
-
 // What the current story's later steps and the next story will play, so it
 // can be checked ahead of the press that plays it
 export function getUpcomingMusic(

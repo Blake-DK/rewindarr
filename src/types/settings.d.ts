@@ -107,6 +107,9 @@ export type RewindSettings = {
   // The theme songs of the viewer's top show, top movie and binged show, and
   // their top track, play during their stories
   isThemeMusicActive: boolean
+  // The artist whose most popular tracks play while a story has no music of
+  // its own, in place of the viewer's films' soundtracks. Empty for those.
+  backingArtist: string
   music: RewindMusic | null
   isSnowActive: boolean
   // Whether the stories move on by themselves until the viewer pauses them.

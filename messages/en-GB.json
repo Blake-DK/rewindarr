@@ -344,6 +344,8 @@
       },
       "themeMusic": "Theme songs",
       "themeMusicDescription": "Plays music from the viewer's favourites",
+      "backingArtist": "Backing music artist",
+      "backingArtistDescription": "With theme songs on, stories without music of their own play this artist's most popular tracks, such as Hans Zimmer. Leave it empty for the viewer's film soundtracks.",
       "musicTrack": "Background track",
       "musicTrackDescription": "Up to {size}",
       "musicFileDetails": "{format} · {size}",

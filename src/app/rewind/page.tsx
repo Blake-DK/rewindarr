@@ -53,6 +53,8 @@ import {
   toSoundtrackItem,
   warmPreviews,
 } from '@/utils/musicPreview'
+import { Song } from '@/utils/musicPreviewMatch'
+import { findArtistSongs } from '@/utils/musicPreviewSources'
 import { getPlexThemeUrl, getPlexTrackUrl } from '@/utils/plexAudio'
 import { toPublicSettings } from '@/utils/publicSettings'
 import getRecommendations from '@/utils/recommendations'
@@ -78,7 +80,7 @@ import {
   getRewindViewHref,
   RewindView,
 } from '@/utils/rewindView'
-import { getTopMovieTmdbIds } from '@/utils/soundtrackPool'
+import { getTopMovieTmdbIds, seededShuffle } from '@/utils/soundtrackPool'
 import {
   getActiveUsers,
   getHistoryProgress,
@@ -358,6 +360,20 @@ async function getRewind(
 ): Promise<RewindData> {
   const settings = getSettings()
   const { since, until } = period
+  const { backingArtist } = settings.rewind
+  // Looked up while the stats are read. Without any, the stories play the
+  // viewer's films' soundtracks instead.
+  const backingSongsRequest: Promise<Song[]> =
+    settings.rewind.isThemeMusicActive && backingArtist
+      ? findArtistSongs(backingArtist).catch((error: unknown) => {
+          console.warn(
+            `[REWIND MUSIC] - Unable to find ${backingArtist}'s tracks`,
+            error,
+          )
+
+          return []
+        })
+      : Promise.resolve([])
   // Read once, for every stat from the user's own plays
   const userPlaysRequest = getStatsSource(settings).getHistoryPlays({
     since,
@@ -602,6 +618,11 @@ async function getRewind(
       getPreview(toSongItem(track)),
     ].filter((url) => url !== null)
   const movieTmdbIds = getTopMovieTmdbIds(plays)
+  const backingSongs = await backingSongsRequest
+  // The viewer's films' scores, their top shows' when they watched no films
+  const soundtrackItems = movieTmdbIds.length
+    ? movieTmdbIds.map((tmdbId) => toSoundtrackItem('movie', tmdbId))
+    : topMediaItems.shows.map((show) => toSoundtrackItem('show', show.tmdb_id))
   const artistTracks = isThemeMusicActive
     ? getArtistTopTracks(
         plays,
@@ -638,14 +659,13 @@ async function getRewind(
     showThemes: topMediaItems.shows.map((show) => getShowThemes(show)),
     bingeThemes: getShowThemes(userRewind.moments.binge?.item),
     movieThemes: topMediaItems.movies.map(getMovieThemes),
-    // The scores of the viewer's top 50 films play where a story has no music
-    // of its own, their top shows' when they watched no films
-    soundtracks: isThemeMusicActive
-      ? (movieTmdbIds.length
-          ? movieTmdbIds.map((tmdbId) => toSoundtrackItem('movie', tmdbId))
-          : topMediaItems.shows.map((show) =>
-              toSoundtrackItem('show', show.tmdb_id),
-            )
+    // Plays where a story has no music of its own: the artist's tracks, or
+    // the soundtracks, in an order of the viewer's own that stays the same
+    // for the edition
+    backing: isThemeMusicActive
+      ? seededShuffle(
+          backingSongs.length ? backingSongs.map(toSongItem) : soundtrackItems,
+          `${user.id}:${period.year ?? period.since}`,
         )
           .map(getPreview)
           .filter((url) => url !== null)

@@ -344,6 +344,8 @@
       },
       "themeMusic": "Titelmelodien",
       "themeMusicDescription": "Spielt Musik aus den Favoriten des Zuschauers",
+      "backingArtist": "Künstler für die Hintergrundmusik",
+      "backingArtistDescription": "Bei aktivierten Titelmelodien spielen Storys ohne eigene Musik die beliebtesten Titel dieses Künstlers, etwa Hans Zimmer. Leer lassen für die Filmsoundtracks des Zuschauers.",
       "musicTrack": "Hintergrundmusik",
       "musicTrackDescription": "Bis zu {size}",
       "musicFileDetails": "{format} · {size}",

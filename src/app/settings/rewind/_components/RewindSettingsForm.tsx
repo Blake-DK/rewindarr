@@ -264,6 +264,20 @@ export default function RewindSettingsForm({
                 <small>{t('themeMusicDescription')}</small>
               </span>
             </Switch>
+            <label className='input-wrapper'>
+              <input
+                key={`backing-artist-${rewindSettings.backingArtist}`}
+                type='text'
+                className='input'
+                name='backingArtist'
+                defaultValue={rewindSettings.backingArtist}
+                maxLength={200}
+              />
+              <span className='label'>
+                <span className='label-wrapper'>{t('backingArtist')}</span>
+                <small>{t('backingArtistDescription')}</small>
+              </span>
+            </label>
             <RewindMusicUpload initialMusic={settings.rewind.music} />
           </section>
           <section className='group-settings group'>

@@ -18,6 +18,11 @@ type Player = {
 type Options = {
   // What the current story plays, in order of preference
   sources: string[]
+  // One playlist for the whole Rewind, played through in turn when the story
+  // has nothing of its own, and kept playing from story to story
+  backing?: string[]
+  // What plays when nothing else can, such as the admin's own track
+  fallback?: string[]
   // What the next steps and story will play, checked ahead so a press
   // doesn't wait on sources that turn out to be missing
   upcoming?: string[][]
@@ -30,13 +35,16 @@ export type StoryMusicControllerOptions = {
   createAudio?: () => HTMLAudioElement
   onBlocked: () => void
   onFailed: (url: string) => void
+  // A track that doesn't loop came to its end
+  onEnded?: (url: string) => void
   onPlay?: () => void
   onDispose?: () => void
 }
 
 export type StoryMusicController = {
-  sync: (current: string | null, isPlaying: boolean) => void
-  unlock: (current: string | null) => void
+  // A track that loops plays on until it changes, one that doesn't ends
+  sync: (current: string | null, isPlaying: boolean, loop?: boolean) => void
+  unlock: (current: string | null, loop?: boolean) => void
   dispose: () => void
   getSlots: () => Player[]
 }
@@ -83,6 +91,7 @@ export function createStoryMusicController({
   createAudio = () => new Audio(),
   onBlocked,
   onFailed,
+  onEnded = () => {},
   onPlay = showAppInNowPlaying,
   onDispose = clearNowPlaying,
 }: StoryMusicControllerOptions): StoryMusicController {
@@ -92,10 +101,13 @@ export function createStoryMusicController({
   let useOrder = 0
   let desiredUrl: string | null = null
   let desiredPlaying = false
+  let desiredLoop = true
 
+  // A track that ended starts again from the beginning
   function savePosition(player: Player) {
     if (
       player.url &&
+      !player.audio.ended &&
       Number.isFinite(player.audio.currentTime) &&
       player.audio.currentTime > 0
     ) {
@@ -160,6 +172,20 @@ export function createStoryMusicController({
           player.loadListeners?.abort()
           player.loadListeners = null
           onFailed(failedUrl)
+        },
+        { signal: listeners.signal },
+      )
+      audio.addEventListener(
+        'ended',
+        () => {
+          const endedUrl = player.url
+
+          if (!endedUrl) {
+            return
+          }
+
+          positions.delete(endedUrl)
+          onEnded(endedUrl)
         },
         { signal: listeners.signal },
       )
@@ -302,6 +328,7 @@ export function createStoryMusicController({
       loadTrack(player, url)
     }
 
+    player.audio.loop = desiredLoop
     onPlay()
 
     if (forcePlay || player.audio.paused) {
@@ -332,9 +359,10 @@ export function createStoryMusicController({
     }
   }
 
-  function sync(current: string | null, isPlaying: boolean) {
+  function sync(current: string | null, isPlaying: boolean, loop = true) {
     desiredUrl = current
     desiredPlaying = isPlaying
+    desiredLoop = loop
 
     if (!isPlaying || !current) {
       stopOtherSlots(null)
@@ -405,7 +433,7 @@ export function createStoryMusicController({
     }
   }
 
-  function unlock(current: string | null) {
+  function unlock(current: string | null, loop = desiredLoop) {
     const allSlots = ensureSlots()
     const active = current ? pickPlayerSlot(allSlots, current) : null
     const hasOtherPlaying = allSlots.some(
@@ -422,6 +450,7 @@ export function createStoryMusicController({
         } else {
           desiredUrl = current
           desiredPlaying = true
+          desiredLoop = loop
           startSlotPlay(slot, current, { forcePlay: true })
         }
       } else if (!slot.isUnlocked) {
@@ -473,12 +502,75 @@ export function createStoryMusicController({
   }
 }
 
+// What plays: the first of the story's own sources that hasn't failed, else
+// the backing playlist's next track, else the fallback. Backing tracks that
+// ended are left for the next, and the playlist starts again once each has
+// ended or failed.
+export function chooseMusic(
+  sources: readonly string[],
+  backing: readonly string[],
+  fallback: readonly string[],
+  failed: readonly string[],
+  played: readonly string[],
+): { url: string | null; isBacking: boolean } {
+  const own = sources.find((url) => !failed.includes(url))
+
+  if (own) {
+    return { url: own, isBacking: false }
+  }
+
+  const left = backing.filter((url) => !failed.includes(url))
+  const next = left.find((url) => !played.includes(url)) ?? left[0]
+
+  if (next) {
+    return { url: next, isBacking: true }
+  }
+
+  return {
+    url: fallback.find((url) => !failed.includes(url)) ?? null,
+    isBacking: false,
+  }
+}
+
+// The backing tracks that ended once this one has, cleared when none is left
+// so the playlist wraps round
+export function markPlayed(
+  played: readonly string[],
+  url: string,
+  backing: readonly string[],
+  failed: readonly string[],
+): string[] {
+  const next = played.includes(url) ? [...played] : [...played, url]
+
+  return backing.every(
+    (other) => next.includes(other) || failed.includes(other),
+  )
+    ? []
+    : next
+}
+
+// The backing tracks still to come after the one playing, checked ahead so a
+// missing preview is skipped before it's needed
+export function getNextBacking(
+  backing: readonly string[],
+  played: readonly string[],
+  failed: readonly string[],
+  current: string | null,
+): string[] {
+  return backing.filter(
+    (url) => url !== current && !played.includes(url) && !failed.includes(url),
+  )
+}
+
 // Plays the first of the story's sources that loads, fading between tracks
 // across a small pool of elements. Each track picks up where it left off.
 const NO_UPCOMING: string[][] = []
+const NO_MUSIC: string[] = []
 
 export default function useStoryMusic({
   sources,
+  backing = NO_MUSIC,
+  fallback = NO_MUSIC,
   upcoming = NO_UPCOMING,
   isPlaying,
   onBlocked,
@@ -486,11 +578,24 @@ export default function useStoryMusic({
   const controllerRef = useRef<StoryMusicController | null>(null)
   const onBlockedRef = useRef(onBlocked)
   const [failed, setFailed] = useState<string[]>([])
-  const current = sources.find((url) => !failed.includes(url)) ?? null
+  const [played, setPlayed] = useState<string[]>([])
+  const listsRef = useRef({ backing, failed })
+  const { url: current, isBacking } = chooseMusic(
+    sources,
+    backing,
+    fallback,
+    failed,
+    played,
+  )
+  const loop = !isBacking
 
   useEffect(() => {
     onBlockedRef.current = onBlocked
   }, [onBlocked])
+
+  useEffect(() => {
+    listsRef.current = { backing, failed }
+  }, [backing, failed])
 
   const getController = useCallback(() => {
     controllerRef.current ??= createStoryMusicController({
@@ -498,6 +603,15 @@ export default function useStoryMusic({
       onFailed: (failedUrl) =>
         setFailed((prev) =>
           prev.includes(failedUrl) ? prev : [...prev, failedUrl],
+        ),
+      onEnded: (endedUrl) =>
+        setPlayed((prev) =>
+          markPlayed(
+            prev,
+            endedUrl,
+            listsRef.current.backing,
+            listsRef.current.failed,
+          ),
         ),
     })
 
@@ -507,16 +621,20 @@ export default function useStoryMusic({
   // start on a click, and Safari remembers it per element, so every pool slot
   // is started here without fetching every track up front.
   const unlock = useCallback(() => {
-    getController().unlock(current)
-  }, [current, getController])
+    getController().unlock(current, loop)
+  }, [current, loop, getController])
 
+  // A playlist of one track starts it again once it ends
   useEffect(() => {
-    getController().sync(current, isPlaying)
-  }, [current, isPlaying, getController])
+    getController().sync(current, isPlaying, loop)
+  }, [current, isPlaying, loop, played, getController])
 
   const probedRef = useRef(new Map<string, boolean>())
   // The lists change identity on every render, so they're compared as text
-  const upcomingKey = JSON.stringify(upcoming)
+  const upcomingKey = JSON.stringify([
+    ...upcoming,
+    getNextBacking(backing, played, failed, current),
+  ])
 
   useEffect(() => {
     const lists = JSON.parse(upcomingKey) as string[][]
