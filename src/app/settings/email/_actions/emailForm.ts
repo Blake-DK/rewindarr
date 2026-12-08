@@ -38,6 +38,7 @@ export function readMailServerForm(formData: FormData): MailServer {
     smtpPassword: String(formData.get('smtpPassword') ?? ''),
     fromAddress: readText(formData, 'fromAddress'),
     fromName: readText(formData, 'fromName'),
+    replyTo: readText(formData, 'replyTo'),
   }
 }
 

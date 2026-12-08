@@ -157,6 +157,7 @@ export const DEFAULT_SETTINGS: Settings = {
     smtpPassword: '',
     fromAddress: '',
     fromName: APP_NAME,
+    replyTo: '',
     appUrl: '',
     locale: 'en-GB',
     addresses: {},

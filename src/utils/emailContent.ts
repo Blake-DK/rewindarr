@@ -30,14 +30,20 @@ export type BuiltEmail =
   | { status: 'skipped'; reason: SkipReason }
 
 const LIST_LENGTH = 3
-// From the project's site, not the app: mail apps load images through their
-// own servers, which can't reach an app that's only open at home or on a VPN
-const LOGO_URL = 'https://rewindarr.eu/assets/apple-icon.png'
+// Mail apps load images through their own servers, which can't reach an app
+// that's only open at home or on a VPN. Those get the project's site's copies.
+const FALLBACK_ASSET_URL = 'https://rewindarr.eu/assets'
 
-function getBranding(settings: Settings) {
+// The app's own copies keep the pictures on the sender's own site, which
+// spam filters trust more than another one's
+function getAssetUrl(appUrl: string): string {
+  return isPublicUrl(appUrl) ? appUrl.replace(/\/+$/, '') : FALLBACK_ASSET_URL
+}
+
+function getBranding(settings: Settings, appUrl: string) {
   return {
     serverName: settings.general.serverName || APP_NAME,
-    logoUrl: LOGO_URL,
+    assetUrl: getAssetUrl(appUrl),
   }
 }
 
@@ -166,25 +172,6 @@ function formatDuration(seconds: number, intl: EmailIntl): string {
   return secondsToTime(seconds, intl.t)
 }
 
-// What the Rewind has in store, without giving any of it away. Stories the
-// admin hid aren't promised.
-const REWIND_TEASERS = [
-  { story: 'total', key: 'watchTime' },
-  { story: 'shows_top', key: 'topShow' },
-  { story: 'personality', key: 'personality' },
-] as const
-
-function getRewindTeaser(settings: Settings, intl: EmailIntl): EmailBlock[] {
-  const tiles = REWIND_TEASERS.filter(
-    ({ story }) => !settings.rewind.hiddenStories.includes(story),
-  ).map(({ key }) => ({
-    label: intl.t(`Email.Rewind.teaser.${key}`),
-    value: '?',
-  }))
-
-  return tiles.length ? [{ type: 'tiles', tiles }] : []
-}
-
 // An invitation to the reader's Rewind, from its latest edition
 export async function buildRewindEmail(
   settings: Settings,
@@ -216,21 +203,21 @@ export async function buildRewindEmail(
     return { status: 'skipped', reason: 'noPlays' }
   }
 
-  const { serverName, logoUrl } = getBranding(settings)
+  const { serverName, assetUrl } = getBranding(settings, appUrl)
   const year = period.year
   const name = recipient.name
   // Stops the ones on the release day. One sent from the settings still goes.
   const unsubscribeUrl = getUnsubscribeUrl(appUrl, recipient.id, 'invite')
   const subject =
     year === null
-      ? t('Email.Rewind.subject', { name })
-      : t('Email.Rewind.subjectYear', { name, year })
+      ? t('Email.Rewind.subject', { server: serverName })
+      : t('Email.Rewind.subjectYear', { server: serverName, year })
   const { html, text } = renderEmail({
     locale: intl.locale,
     subject,
     preheader: t('Email.Rewind.preheader'),
     serverName,
-    logoUrl,
+    assetUrl,
     panels: [
       [
         {
@@ -242,7 +229,6 @@ export async function buildRewindEmail(
         },
         { type: 'title', text: t('Email.Rewind.title', { name }) },
         { type: 'paragraph', text: t('Email.Rewind.intro') },
-        ...getRewindTeaser(settings, intl),
         { type: 'button', href: shareUrl, label: t('Email.Rewind.button') },
       ],
     ],
@@ -374,7 +360,7 @@ export async function buildNewsletter(
   const isServerShown = isOthersShown && sections.includes('server')
   const isRanksShown = isOthersShown && sections.includes('topUsers')
   const serverTotals = getTotals(server.stats)
-  const { serverName, logoUrl } = getBranding(settings)
+  const { serverName, assetUrl } = getBranding(settings, appUrl)
   const pictures = getPictures(appUrl)
   const panels: EmailBlock[][] = []
   const month = format.dateTime(new Date(period.since), { month: 'long' })
@@ -552,7 +538,7 @@ export async function buildNewsletter(
     subject,
     preheader: t('Email.Newsletter.preheader', { server: serverName }),
     serverName,
-    logoUrl,
+    assetUrl,
     panels,
     footerButton: {
       // The home page's overview, as each library has a dashboard of its own
@@ -591,7 +577,7 @@ export function buildTestEmail(
     subject,
     preheader: t('Email.Test.body'),
     serverName,
-    logoUrl: LOGO_URL,
+    assetUrl: getAssetUrl(settings.email.appUrl),
     panels: [
       [
         { type: 'eyebrow', text: APP_NAME },

@@ -291,7 +291,7 @@ export function title(text: string): Html {
 }
 
 // The app's icons for the headings, as pictures, since mail apps don't show
-// SVG. On the project's site, like the logo, so any mail app can load them.
+// SVG. From the same place as the logo, so any mail app can load them.
 export type EmailIcon = 'movie' | 'show' | 'artist' | 'users'
 
 const ICON_SIZE = 20
@@ -299,18 +299,23 @@ const ICON_SIZE = 20
 // keeps what it fetched for a URL, including a failure from before.
 const ICON_VERSION = 2
 
-function iconUrl(icon: EmailIcon): string {
-  return `https://rewindarr.eu/assets/email/${icon}.png?v=${ICON_VERSION}`
+function iconUrl(icon: EmailIcon, assetUrl: string): string {
+  return `${assetUrl}/email/${icon}.png?v=${ICON_VERSION}`
 }
 
-export function heading(text: string, icon?: EmailIcon): Html {
+// The icon shows only with somewhere to load it from
+export function heading(
+  text: string,
+  icon?: EmailIcon,
+  assetUrl?: string,
+): Html {
   const h2 = html`<h2
     style="margin: 0; color: ${COLORS.text}; font-size: 18px; line-height: 24px; font-weight: 600;"
   >
     ${text}
   </h2>`
 
-  if (!icon) {
+  if (!icon || !assetUrl) {
     return h2
   }
 
@@ -323,7 +328,7 @@ export function heading(text: string, icon?: EmailIcon): Html {
     <tr>
       <td style="padding-right: 8px; vertical-align: middle;">
         <img
-          src="${iconUrl(icon)}"
+          src="${iconUrl(icon, assetUrl)}"
           width="${ICON_SIZE}"
           height="${ICON_SIZE}"
           alt=""
@@ -647,7 +652,8 @@ export type EmailDocument = {
   subject: string
   preheader: string
   serverName: string
-  logoUrl: string | null
+  // Where the logo and icons load from, with no slash at the end
+  assetUrl: string
   // Each is a panel of its own
   panels: EmailBlock[][]
   // Under the panels, centred over the footer
@@ -656,14 +662,14 @@ export type EmailDocument = {
   footerLink?: { href: string; label: string }
 }
 
-function blockToHtml(block: EmailBlock): Html {
+function blockToHtml(block: EmailBlock, assetUrl?: string): Html {
   switch (block.type) {
     case 'eyebrow':
       return eyebrow(block.text)
     case 'title':
       return title(block.text)
     case 'heading':
-      return heading(block.text, block.icon)
+      return heading(block.text, block.icon, assetUrl)
     case 'paragraph':
       return paragraph(block.text, block.isMuted)
     case 'tiles':
@@ -673,7 +679,10 @@ function blockToHtml(block: EmailBlock): Html {
     case 'ranks':
       return rankList(block.rows)
     case 'columns':
-      return columns(renderBlocks(block.left), renderBlocks(block.right))
+      return columns(
+        renderBlocks(block.left, assetUrl),
+        renderBlocks(block.right, assetUrl),
+      )
     case 'button':
       return button(block.href, block.label)
     case 'form':
@@ -724,10 +733,10 @@ function spacer(height: number): Html {
 }
 
 // Blocks one under the other, with the same gaps everywhere
-export function renderBlocks(blocks: EmailBlock[]): Html {
+export function renderBlocks(blocks: EmailBlock[], assetUrl?: string): Html {
   return html`${blocks.map(
     (block, i) =>
-      html`${i > 0 && spacer(getGap(blocks[i - 1], block))}${blockToHtml(block)}`,
+      html`${i > 0 && spacer(getGap(blocks[i - 1], block))}${blockToHtml(block, assetUrl)}`,
   )}`
 }
 
@@ -796,9 +805,9 @@ export function renderEmail(document: EmailDocument): {
       title: document.subject,
       preheader: document.preheader,
       serverName: document.serverName,
-      logoUrl: document.logoUrl,
+      logoUrl: `${document.assetUrl}/apple-icon.png`,
       content: html`${document.panels.map((blocks) =>
-        panel(renderBlocks(blocks)),
+        panel(renderBlocks(blocks, document.assetUrl)),
       )}`,
       footer,
     }),

@@ -242,6 +242,20 @@ export default function EmailSettingsForm({
             <span className='label-wrapper'>{t('fromName')}</span>
           </span>
         </label>
+        <label className='input-wrapper'>
+          <input
+            key={`reply-to-${emailSettings.replyTo}`}
+            type='email'
+            className='input'
+            name='replyTo'
+            placeholder='you@example.com'
+            defaultValue={emailSettings.replyTo}
+          />
+          <span className='label'>
+            <span className='label-wrapper'>{t('replyTo')}</span>
+            <small>{t('replyToDescription')}</small>
+          </span>
+        </label>
         <EmailTest defaultAddress={adminAddress} />
       </section>
       <section className='group-settings group'>

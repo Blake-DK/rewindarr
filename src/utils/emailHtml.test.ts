@@ -29,10 +29,11 @@ describe('renderEmail', () => {
     subject: 'Your week',
     preheader: 'What you played',
     serverName: 'Home <Server>',
-    logoUrl: 'https://rewind.example.com/icon-192x192.png',
+    assetUrl: 'https://rewind.example.com',
     panels: [
       [
         { type: 'title', text: 'Your week, Alex' },
+        { type: 'heading', text: 'Top movies', icon: 'movie' },
         {
           type: 'tiles',
           tiles: [
@@ -80,6 +81,11 @@ describe('renderEmail', () => {
     expect(body.lastIndexOf('align="center"', buttonAt)).toBeGreaterThan(
       body.indexOf('Severance'),
     )
+  })
+
+  it('loads the logo and icons from the asset address', () => {
+    expect(body).toContain('src="https://rewind.example.com/apple-icon.png"')
+    expect(body).toContain('src="https://rewind.example.com/email/movie.png?v=')
   })
 
   it('only links to web addresses', () => {
